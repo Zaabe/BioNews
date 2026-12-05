@@ -1,11 +1,11 @@
 // Service worker: avvio rapido (cache dei file dell'app), dati sempre freschi quando c'è rete, notifiche push.
-const VERSION = 'bionews-v4';
+const VERSION = 'bionews-v5';
 const SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
   'css/app.css',
-  'js/app.js', 'js/util.js', 'js/i18n.js', 'js/store.js', 'js/data.js', 'js/ui.js', 'js/charts.js', 'js/notify.js', 'js/config.js',
+  'js/app.js', 'js/util.js', 'js/i18n.js', 'js/store.js', 'js/data.js', 'js/ui.js', 'js/charts.js', 'js/notify.js', 'js/config.js', 'js/search.js',
   'js/views/feed.js', 'js/views/article.js', 'js/views/pipeline.js', 'js/views/watch.js', 'js/views/digest.js', 'js/views/settings.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
 ];

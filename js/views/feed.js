@@ -4,10 +4,12 @@ import { t, lang, TYPES, AUTHORITIES, AREAS } from '../i18n.js';
 import { getDB, filterItems } from '../data.js';
 import { getState, setState } from '../store.js';
 import { newsCard, emptyState, openSheet } from '../ui.js';
+import { search } from '../search.js';
+import { drugCard } from './pipeline.js';
 
-// Stato della sessione (non salvato): tipo selezionato, testo di ricerca, quante notizie mostrare.
+// Stato della sessione (non salvato): tipo selezionato, ricerca, ordinamento, quante notizie mostrare.
 const PAGE = 30;
-const session = { type: 'all', query: '', limit: PAGE };
+const session = { type: 'all', query: '', sort: 'relevance', limit: PAGE };
 
 export function showMore() {
   session.limit += PAGE;
@@ -20,13 +22,78 @@ function counts(items) {
   return c;
 }
 
-function results() {
+/** Notizie dopo tipo, filtri e watchlist (senza la ricerca testuale). */
+function baseItems() {
   const s = getState();
-  return filterItems(getDB().items, { ...session, ...s.filters }, s.watch);
+  return filterItems(getDB().items, { ...session, ...s.filters, query: '' }, s.watch);
+}
+
+function searchState() {
+  if (!session.query.trim()) return null;
+  const db = getDB();
+  return search(session.query, baseItems(), db.drugs, db.drugsById);
+}
+
+function results() {
+  const r = searchState();
+  return r ? r.results.map((x) => x.item) : baseItems();
+}
+
+/* ---------- Risultati di ricerca ---------- */
+
+function searchHTML(r) {
+  const q = session.query.trim();
+  const ordered = session.sort === 'recent'
+    ? [...r.results].sort((a, b) => String(b.item.date).localeCompare(String(a.item.date)))
+    : r.results;
+  const shown = ordered.slice(0, session.limit);
+  const more = ordered.length - shown.length;
+
+  if (!ordered.length && !r.drugs.length) {
+    return emptyState(t('search.empty', { q }), t('search.empty.sub'));
+  }
+  return html`
+    ${r.areas.length ? html`
+      <div class="search-areas">
+        ${r.areas.map((a) => html`<button type="button" class="chip" data-action="search-area" data-key="${a}">${t('search.area', { area: t(`area.${a}`) })}</button>`)}
+      </div>` : ''}
+
+    ${r.drugs.length ? html`
+      <h2 class="section">${t('search.drugs')} <span class="section-count">${r.drugs.length}</span></h2>
+      ${r.drugs.map(drugCard)}` : ''}
+
+    ${ordered.length ? html`
+      <div class="search-head">
+        <h2 class="section">${t('search.news')} <span class="section-count">${ordered.length}</span></h2>
+        <div class="segmented compact" role="group" aria-label="${t('search.sort')}">
+          <button type="button" data-action="search-sort" data-sort="relevance" aria-pressed="${session.sort === 'relevance'}">${t('search.sort.relevance')}</button>
+          <button type="button" data-action="search-sort" data-sort="recent" aria-pressed="${session.sort === 'recent'}">${t('search.sort.recent')}</button>
+        </div>
+      </div>
+      ${r.partial ? html`<p class="section-sub">${t('search.partial')}</p>` : ''}
+      ${shown.map((x) => newsCard(x.item))}
+      ${more > 0 ? html`<button type="button" class="btn secondary block" style="margin-top:14px" data-action="feed-more">${t('feed.more', { n: Math.min(more, PAGE) })}</button>` : ''}
+    ` : html`<p class="section-sub" style="margin-top:16px">${t('search.nonews')}</p>`}
+  `;
+}
+
+export function setSort(sort) {
+  session.sort = sort;
+  session.limit = PAGE;
+  refreshList();
+}
+
+/** Dalla ricerca "cancro" al filtro "Oncologia": mostra tutta l'area, in ordine di data. */
+export function applySearchArea(area) {
+  session.query = '';
+  session.limit = PAGE;
+  setState((st) => ({ filters: { ...st.filters, areas: [area] } }));
 }
 
 function listHTML() {
-  const items = results();
+  const r = searchState();
+  if (r) return searchHTML(r);
+  const items = baseItems();
   const s = getState();
   if (!items.length) {
     if (session.type === 'foryou' && !s.watch.drugs.length && !s.watch.companies.length) {
@@ -113,6 +180,10 @@ export function setQuery(q) {
   session.query = q;
   session.limit = PAGE;
   refreshList();
+}
+
+export function getQuery() {
+  return session.query;
 }
 
 /* ---------- Foglio dei filtri ---------- */

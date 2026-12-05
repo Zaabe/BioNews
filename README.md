@@ -133,7 +133,11 @@ I testi ufficiali delle notizie automatiche sono in inglese: indicazioni, meccan
 
 ## Funzionalità
 
-- **Feed**: ricerca, filtri per tipo, autorità e area terapeutica, sezione "Per te" basata sulla watchlist
+- **Feed**: filtri per tipo, autorità e area terapeutica, sezione "Per te" basata sulla watchlist
+- **Ricerca** (`js/search.js`): accetta il nome di un farmaco (principio attivo o marchio), un'azienda, un target (GLP-1, HER2, PD-1, JAK, amiloide…) o una malattia o categoria (cancro, tumore al polmone, HIV, Alzheimer, obesità, terapia genica…), in italiano o in inglese.
+  - Un dizionario di sinonimi collega i termini italiani alle parole dei testi ufficiali in inglese e alle aree terapeutiche.
+  - Mostra prima i farmaci della Pipeline, poi le notizie, ordinate per pertinenza oppure per data.
+  - Per aggiungere sinonimi, modifica l'elenco `CONCEPTS` in `js/search.js`.
 - **Articolo**: livelli Semplice/Tecnico, glossario toccabile, grafici dei risultati, percorso di sviluppo, fonti primarie
 - **Pipeline**: scheda per ogni farmaco con fase, stato FDA/EMA, tappe e studi registrati
 - **Watchlist**: farmaci e aziende seguiti, badge con le novità, notifiche

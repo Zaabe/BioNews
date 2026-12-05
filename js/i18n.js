@@ -4,7 +4,11 @@ import { getState } from './store.js';
 const STR = {
   it: {
     'tab.feed': 'Feed', 'tab.pipeline': 'Pipeline', 'tab.watch': 'Watchlist', 'tab.digest': 'Digest', 'tab.settings': 'Impostazioni',
-    'feed.search': 'Farmaci, aziende, target, NCT…', 'feed.search.label': 'Cerca nelle notizie',
+    'feed.search': 'Farmaco, target o malattia (es. cancro, HIV, GLP-1)', 'feed.search.label': 'Cerca farmaci, target e malattie',
+    'search.drugs': 'Farmaci', 'search.news': 'Notizie', 'search.sort': 'Ordina i risultati', 'search.sort.relevance': 'Pertinenza', 'search.sort.recent': 'Più recenti',
+    'search.area': 'Tutta l’area {area}', 'search.partial': 'Nessuna notizia contiene tutte le parole cercate: ecco le più vicine.',
+    'search.empty': 'Nessun risultato per «{q}»', 'search.empty.sub': 'Prova con il nome del principio attivo, un target (es. HER2) o una malattia.',
+    'search.nonews': 'Nessuna notizia recente su questo argomento.',
     'feed.all': 'Tutto', 'feed.foryou': 'Per te', 'feed.latest': 'Ultimi aggiornamenti',
     'feed.filters': 'Filtri', 'feed.empty': 'Nessuna notizia con questi filtri', 'feed.empty.sub': 'Prova a togliere qualche filtro o a cambiare ricerca.',
     'feed.foryou.empty': 'La tua watchlist è vuota', 'feed.foryou.empty.sub': 'Segui farmaci e aziende per vedere qui solo ciò che ti interessa.',
@@ -57,7 +61,11 @@ const STR = {
   },
   en: {
     'tab.feed': 'Feed', 'tab.pipeline': 'Pipeline', 'tab.watch': 'Watchlist', 'tab.digest': 'Digest', 'tab.settings': 'Settings',
-    'feed.search': 'Drugs, companies, targets, NCT…', 'feed.search.label': 'Search news',
+    'feed.search': 'Drug, target or disease (e.g. cancer, HIV, GLP-1)', 'feed.search.label': 'Search drugs, targets and diseases',
+    'search.drugs': 'Drugs', 'search.news': 'News', 'search.sort': 'Sort results', 'search.sort.relevance': 'Relevance', 'search.sort.recent': 'Most recent',
+    'search.area': 'All of {area}', 'search.partial': 'No news contains every word you searched: here are the closest matches.',
+    'search.empty': 'No results for “{q}”', 'search.empty.sub': 'Try the active ingredient, a target (e.g. HER2) or a disease.',
+    'search.nonews': 'No recent news on this topic.',
     'feed.all': 'All', 'feed.foryou': 'For you', 'feed.latest': 'Latest updates',
     'feed.filters': 'Filters', 'feed.empty': 'No news matches these filters', 'feed.empty.sub': 'Try removing some filters or changing your search.',
     'feed.foryou.empty': 'Your watchlist is empty', 'feed.foryou.empty.sub': 'Follow drugs and companies to see only what matters to you here.',

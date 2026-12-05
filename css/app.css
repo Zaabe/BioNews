@@ -171,6 +171,13 @@ h1, h2, h3, p { margin: 0; }
 h2.section { font-size: 20px; font-weight: 700; margin: 24px 0 10px; }
 h2.section .section-count { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 4px; }
 .section-sub { font-size: 14px; line-height: 1.45; color: var(--muted); margin: -4px 0 12px; }
+
+/* Ricerca */
+.search-areas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.search-areas .chip { background: var(--accent-soft); color: var(--accent); }
+.search-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 24px 0 10px; }
+.search-head h2.section { margin: 0; }
+.segmented.compact button { min-height: 30px; padding: 0 10px; font-size: 13px; }
 .section-label { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
 
 /* ---------- Ricerca e chip ---------- */
