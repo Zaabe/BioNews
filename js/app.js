@@ -25,14 +25,38 @@ const TABS = [
 
 /* ---------- Router ---------- */
 
-function parseRoute() {
-  const [, name = 'feed', param] = (location.hash || '#/feed').split('/');
+function parseRoute(hash = location.hash) {
+  const [, name = 'feed', param] = (hash || '#/feed').split('/');
   return { name, param: param ? decodeURIComponent(param) : null };
 }
 
 const scrollMemory = new Map();
 let goingBack = false;
-let depth = 0;
+
+/*
+ * Cronologia di navigazione della sessione: parte da una scheda (Feed, Pipeline…) e arriva alla pagina
+ * attuale, es. ['#/pipeline', '#/drug/orforglipron', '#/article/pubmed-123'].
+ * "Indietro" torna alla pagina precedente di questa lista; se non c'è (app appena aperta su un link)
+ * torna alla scheda a cui la pagina appartiene.
+ */
+const TAB_KEYS = new Set(TABS.map((tab) => tab.key));
+const nav = [location.hash || '#/feed'];
+
+function trackNavigation(hash) {
+  if (nav.length >= 2 && nav[nav.length - 2] === hash) {
+    nav.pop(); // indietro: pulsante dell'app, gesto di iOS o tasto del browser
+    goingBack = true;
+  } else if (TAB_KEYS.has(parseRoute(hash).name)) {
+    nav.splice(0, nav.length, hash); // una scheda è sempre una nuova radice
+  } else if (nav[nav.length - 1] !== hash) {
+    nav.push(hash);
+  }
+}
+
+function parentTab(hash = location.hash) {
+  const { name } = parseRoute(hash);
+  return { article: 'feed', drug: 'pipeline' }[name] || name;
+}
 
 function render({ keepScroll = false } = {}) {
   const { name, param } = parseRoute();
@@ -61,8 +85,10 @@ function render({ keepScroll = false } = {}) {
   goingBack = false;
 }
 
-function renderTabbar(routeName) {
-  const active = { article: 'feed', drug: 'pipeline' }[routeName] || routeName;
+function renderTabbar() {
+  // Scheda attiva: quella da cui è partita la navigazione (un articolo aperto dalla Pipeline resta in Pipeline).
+  const root = parseRoute(nav[0]).name;
+  const active = TAB_KEYS.has(root) ? root : parentTab();
   const unseen = unseenWatchItems().length;
   tabbar.innerHTML = toString(TABS.map((tab) => html`
     <a href="#/${tab.key}" ${tab.key === active ? html`aria-current="page"` : ''}>
@@ -76,6 +102,7 @@ let lastHash = location.hash;
 window.addEventListener('hashchange', () => {
   scrollMemory.set(lastHash, window.scrollY);
   lastHash = location.hash;
+  trackNavigation(location.hash || '#/feed');
   closeSheet();
   render();
   view.focus({ preventScroll: true });
@@ -103,9 +130,12 @@ const actions = {
   term: (el) => openTerm(el.dataset.term),
   level: (el) => { setState({ level: el.dataset.level }); render({ keepScroll: true }); },
   back: () => {
-    goingBack = true;
-    if (depth > 0) history.back();
-    else location.hash = parseRoute().name === 'drug' ? '#/pipeline' : '#/feed';
+    if (nav.length >= 2) {
+      history.back(); // la pagina precedente è nella cronologia del browser: così anche il gesto di iOS resta coerente
+    } else {
+      goingBack = true;
+      location.hash = `#/${parentTab()}`;
+    }
   },
   share: async (el) => {
     const item = getDB().byId.get(el.dataset.id);
@@ -150,14 +180,6 @@ document.addEventListener('click', (e) => {
   const fn = actions[el.dataset.action];
   if (fn) { e.preventDefault(); fn(el); }
 });
-
-// Navigazione interna: conta la profondità per sapere se "Indietro" può usare la cronologia.
-document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href^="#/"]');
-  if (a && !a.closest('#tabbar')) depth += 1;
-  if (a && a.closest('#tabbar')) depth = 0;
-});
-window.addEventListener('popstate', () => { if (depth > 0) depth -= 1; });
 
 // Tocco sullo sfondo del bottom sheet → chiude.
 document.getElementById('sheet').addEventListener('click', (e) => {
