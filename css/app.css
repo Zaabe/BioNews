@@ -214,7 +214,11 @@ h2.section .section-count { font-size: 15px; font-weight: 600; color: var(--mute
 .card.feature .summary { font-size: 15px; line-height: 1.45; color: var(--text-2); }
 .card h3 { font-size: 16px; line-height: 1.3; font-weight: 600; margin: 6px 0 4px; }
 .card .meta { font-size: 13px; color: var(--muted); }
-.card-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+/* L'etichetta resta su una riga; se manca spazio si accorcia il testo accanto (azienda · data). */
+.card-row .tag { flex: none; white-space: nowrap; }
+.card-row .meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-row .meta.when { flex: none; overflow: visible; margin-left: -4px; }
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 
 .tag {

@@ -123,7 +123,7 @@ export function newsCard(item, { feature = false } = {}) {
   }
   return html`
     <a class="card" href="#/article/${encodeURIComponent(item.id)}">
-      <div class="card-row" style="justify-content:flex-start">${tagFor(item)}<span class="meta">${companiesLine(item) ? `${companiesLine(item)} · ` : ''}${date}</span></div>
+      <div class="card-row" style="justify-content:flex-start">${tagFor(item)}${companiesLine(item) ? html`<span class="meta">${companiesLine(item)}</span><span class="meta when">· ${date}</span>` : html`<span class="meta when">${date}</span>`}</div>
       <h3>${titleWithLang(item, L)}</h3>
       <div class="card-row">
         <span class="meta">${t('sources')}: ${[...new Set((item.sources || []).map((s) => s.name))].join(', ')}</span>
