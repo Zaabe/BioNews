@@ -111,21 +111,52 @@ def ymd_to_iso(s):
     return f"{s[:4]}-{s[4:6]}-{s[6:]}"
 
 
+# Parole (o inizi di parola) che assegnano un'area terapeutica. Si cercano a inizio parola,
+# così "hiv" non scatta dentro altre parole e "neovascular" non finisce in cardiologia.
 AREA_KEYWORDS = {
-    "oncology": ["neoplasm", "cancer", "carcinoma", "lymphoma", "leukemia", "leukaemia", "myeloma", "tumor", "tumour", "sarcoma", "melanoma", "glioma", "blastoma"],
-    "neurology": ["alzheimer", "parkinson", "epilep", "multiple sclerosis", "migraine", "dementia", "cognitive", "amyotrophic", "spinal muscular", "myasthenia", "schizophren", "depress", "neuropath", "huntington", "narcolep"],
-    "infectious": ["hiv", "infection", "viral", "virus", "bacteri", "hepatitis", "covid", "influenza", "vaccin", "immunization", "immunisation", "tuberculosis", "malaria", "respiratory syncytial", "rabies", "fung"],
-    "metabolic": ["diabetes", "obesity", "overweight", "lipid", "cholesterol", "metabolic", "thyroid", "growth hormone", "hypoglyc", "lipodystrophy", "phenylketon"],
-    "hematology": ["anemia", "anaemia", "thalass", "hemophilia", "haemophilia", "sickle", "thrombocytopen", "neutropen", "hemoglobin", "haemoglobin", "von willebrand", "paroxysmal nocturnal"],
-    "cardiovascular": ["heart", "cardiac", "hypertension", "cardiomyopathy", "atrial", "thrombo", "stroke", "coronary", "vascular", "embolism"],
-    "immunology": ["arthritis", "psoriasis", "lupus", "dermatitis", "colitis", "crohn", "autoimmun", "urticaria", "spondyl", "hidradenitis", "transplant"],
-    "respiratory": ["asthma", "pulmonary disease", "copd", "cystic fibrosis", "respiratory", "bronch", "idiopathic pulmonary"],
+    "oncology": ["neoplasm", "cancer", "carcinoma", "lymphoma", "leukemia", "leukaemia", "myeloma", "tumor", "tumour", "sarcoma",
+                 "melanoma", "glioma", "glioblastoma", "neuroblastoma", "nsclc", "sclc", "oncolog", "metasta", "mastocytosis",
+                 "myelodysplastic", "myelofibrosis", "mesothelioma", "brca", "her2", "egfr", "kras", "alk-positive", "radiotherapy",
+                 "radiation therapy", "chemotherapy", "mastectomy", "desmoid", "tenosynovial giant cell"],
+    "neurology": ["alzheimer", "parkinson", "epilep", "seizure", "multiple sclerosis", "migraine", "dementia", "cognitive",
+                  "amyotrophic", "spinal muscular", "myasthenia", "schizophren", "depress", "neuropath", "huntington", "narcolep",
+                  "anxiety", "obsessive", "bipolar", "psychiatr", "psychos", "agitation", "insomnia", "hypersomnia", "sleep",
+                  "autism", "adhd", "attention deficit", "duchenne", "muscular dystrophy", "neuromuscular", "ataxia", "dravet",
+                  "lennox", "tardive", "neuromyelitis", "postpartum depression"],
+    "infectious": ["hiv", "infection", "infectious", "viral", "virus", "bacteri", "hepatitis b", "hepatitis c", "hepatitis d",
+                   "covid", "sars-cov", "influenza", "vaccin", "immunization", "immunisation", "tuberculosis", "malaria",
+                   "respiratory syncytial", "rsv", "rabies", "fung", "meningit", "meningococc", "pneumococc", "antibiotic",
+                   "antimicrob", "herpes", "cytomegalovirus", "cmv", "sepsis", "clostridi", "gonorrh", "urinary tract infection"],
+    "metabolic": ["diabetes", "obesity", "overweight", "lipid", "cholesterol", "hypercholesterol", "triglycerid", "metabolic",
+                  "thyroid", "growth hormone", "hypoglyc", "lipodystrophy", "phenylketon", "hypophosphat", "cushing", "acromegaly",
+                  "adrenal", "hypoparathyroid", "lysosomal", "fabry", "gaucher", "pompe", "niemann", "glycogen storage"],
+    "hematology": ["anemia", "anaemia", "thalass", "hemophilia", "haemophilia", "sickle", "thrombocytopen", "neutropen",
+                   "hemoglobin", "haemoglobin", "von willebrand", "paroxysmal nocturnal", "pnh", "hemolytic", "haemolytic",
+                   "myeloproliferative", "polycythemia", "bleeding disorder", "iron deficiency"],
+    "cardiovascular": ["heart", "cardiac", "cardio", "hypertension", "cardiomyopathy", "atrial", "thrombo", "stroke", "coronary",
+                       "embolism", "arrhythm", "atheroscler", "myocardial", "aortic", "peripheral arter", "lipoprotein(a)"],
+    "immunology": ["arthritis", "psoriasis", "psoriatic", "lupus", "dermatitis", "eczema", "colitis", "crohn", "inflammatory bowel",
+                   "autoimmun", "urticaria", "spondyl", "hidradenitis", "transplant", "alopecia", "vitiligo", "pyoderma",
+                   "sarcoidosis", "vasculitis", "polyangiitis", "sjögren", "sjogren", "myositis", "scleroderma", "systemic sclerosis",
+                   "eosinophilic", "prurigo", "pemphig", "graft-versus-host", "immunoglobulin a", "iga nephropathy"],
+    "respiratory": ["asthma", "pulmonary", "copd", "cystic fibrosis", "respiratory", "bronch", "lung disease", "idiopathic pulmonary",
+                    "interstitial lung", "pulmonary arterial hypertension"],
+    "gastro": ["reflux", "gastro", "gastric", "esophag", "oesophag", "hepatic", "liver", "cirrhosis", "steatohepatitis", "mash",
+               "nash", "biliary", "cholang", "cholestasis", "bowel", "intestin", "irritable bowel", "celiac", "coeliac", "pancreatitis",
+               "constipation", "short bowel", "encephalopathy"],
+    "ophthalmology": ["ocular", "eye", "retina", "retinal", "macular", "glaucoma", "uveitis", "myopia", "keratitis", "dry eye",
+                      "conjunctiv", "ophthalm", "presbyopia", "geographic atrophy", "diabetic macular"],
+    "nephrology": ["kidney", "renal", "nephro", "nephritis", "dialysis", "urolog", "bladder", "overactive bladder", "prostat",
+                   "hyperkalemia", "hyperkalaemia"],
+    "musculoskeletal": ["osteoporosis", "bone", "fracture", "sprain", "contusion", "tendin", "osteoarthritis", "fibrodysplasia",
+                        "achondroplasia", "osteogenesis", "back pain", "musculoskeletal"],
 }
+_AREA_RE = {a: re.compile(r"(?<![a-z0-9])(" + "|".join(re.escape(k) for k in kws) + ")") for a, kws in AREA_KEYWORDS.items()}
 
 
 def areas_from(text, orphan=False):
     t = (text or "").lower()
-    found = [a for a, kws in AREA_KEYWORDS.items() if any(k in t for k in kws)]
+    found = [a for a, rx in _AREA_RE.items() if rx.search(t)]
     if orphan:
         found.append("rare")
     return found or ["other"]
@@ -535,7 +566,7 @@ STATUS_IT = {
 def ctgov_trials(term):
     params = {
         "query.intr": term,
-        "fields": "NCTId,Acronym,BriefTitle,Phase,OverallStatus,StartDate,PrimaryCompletionDate,LastUpdatePostDate,LeadSponsorName,Condition",
+        "fields": "NCTId,Acronym,BriefTitle,Phase,OverallStatus,StartDate,StartDateType,PrimaryCompletionDate,LastUpdatePostDate,LeadSponsorName,Condition",
         "pageSize": "100",
         "sort": "LastUpdatePostDate:desc",
     }
@@ -611,7 +642,7 @@ def ctgov_items(drug, trials, previous, since, today):
     return items
 
 
-CTGOV_FIELDS = ("NCTId,Acronym,BriefTitle,Phase,OverallStatus,StartDate,ResultsFirstPostDate,"
+CTGOV_FIELDS = ("NCTId,Acronym,BriefTitle,Phase,OverallStatus,StartDate,StartDateType,ResultsFirstPostDate,"
                 "LeadSponsorName,InterventionName,InterventionType,Condition,EnrollmentCount")
 DRUG_TYPES = {"DRUG", "BIOLOGICAL", "GENETIC", "COMBINATION_PRODUCT"}
 

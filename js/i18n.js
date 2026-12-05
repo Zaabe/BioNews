@@ -49,8 +49,9 @@ const STR = {
     'type.approval': 'Approvazione', 'type.opinion': 'Parere CHMP', 'type.phase': 'Fase clinica', 'type.publication': 'Pubblicazione', 'type.launch': 'Lancio',
     'type.approval.pl': 'Approvazioni', 'type.opinion.pl': 'Pareri EMA', 'type.phase.pl': 'Fasi cliniche', 'type.publication.pl': 'Pubblicazioni', 'type.launch.pl': 'Lanci',
     'phase.preclinical': 'Preclinica', 'phase.p1': 'Fase 1', 'phase.p2': 'Fase 2', 'phase.p3': 'Fase 3', 'phase.filed': 'Registrazione', 'phase.approved': 'Approvato',
-    'area.oncology': 'Oncologia', 'area.neurology': 'Neurologia', 'area.infectious': 'Malattie infettive', 'area.metabolic': 'Metabolismo', 'area.hematology': 'Ematologia',
+    'area.oncology': 'Oncologia', 'area.neurology': 'Neurologia e psichiatria', 'area.infectious': 'Malattie infettive', 'area.metabolic': 'Metabolismo', 'area.hematology': 'Ematologia',
     'area.cardiovascular': 'Cardiovascolare', 'area.immunology': 'Immunologia', 'area.respiratory': 'Respiratorio', 'area.rare': 'Malattie rare', 'area.other': 'Altro',
+    'area.gastro': 'Gastroenterologia ed epatologia', 'area.ophthalmology': 'Oftalmologia', 'area.nephrology': 'Nefrologia e urologia', 'area.musculoskeletal': 'Muscolo-scheletrico',
     'auth.FDA': 'FDA (USA)', 'auth.EMA': 'EMA (UE)', 'auth.MHRA': 'MHRA (UK)', 'auth.AIFA': 'AIFA (Italia)', 'auth.PMDA': 'PMDA (Giappone)', 'auth.CTGOV': 'ClinicalTrials.gov', 'auth.PUBMED': 'PubMed',
     'status.approved': 'Approvato', 'status.authorised': 'Autorizzato', 'status.opinion': 'Parere positivo', 'status.negative': 'Parere negativo', 'status.none': 'Non presentato / nessun dato',
   },
@@ -101,8 +102,9 @@ const STR = {
     'type.approval': 'Approval', 'type.opinion': 'CHMP opinion', 'type.phase': 'Clinical phase', 'type.publication': 'Publication', 'type.launch': 'Launch',
     'type.approval.pl': 'Approvals', 'type.opinion.pl': 'EMA opinions', 'type.phase.pl': 'Clinical phases', 'type.publication.pl': 'Publications', 'type.launch.pl': 'Launches',
     'phase.preclinical': 'Preclinical', 'phase.p1': 'Phase 1', 'phase.p2': 'Phase 2', 'phase.p3': 'Phase 3', 'phase.filed': 'Filed', 'phase.approved': 'Approved',
-    'area.oncology': 'Oncology', 'area.neurology': 'Neurology', 'area.infectious': 'Infectious diseases', 'area.metabolic': 'Metabolism', 'area.hematology': 'Hematology',
+    'area.oncology': 'Oncology', 'area.neurology': 'Neurology and psychiatry', 'area.infectious': 'Infectious diseases', 'area.metabolic': 'Metabolism', 'area.hematology': 'Hematology',
     'area.cardiovascular': 'Cardiovascular', 'area.immunology': 'Immunology', 'area.respiratory': 'Respiratory', 'area.rare': 'Rare diseases', 'area.other': 'Other',
+    'area.gastro': 'Gastroenterology and hepatology', 'area.ophthalmology': 'Ophthalmology', 'area.nephrology': 'Nephrology and urology', 'area.musculoskeletal': 'Musculoskeletal',
     'auth.FDA': 'FDA (US)', 'auth.EMA': 'EMA (EU)', 'auth.MHRA': 'MHRA (UK)', 'auth.AIFA': 'AIFA (Italy)', 'auth.PMDA': 'PMDA (Japan)', 'auth.CTGOV': 'ClinicalTrials.gov', 'auth.PUBMED': 'PubMed',
     'status.approved': 'Approved', 'status.authorised': 'Authorised', 'status.opinion': 'Positive opinion', 'status.negative': 'Negative opinion', 'status.none': 'Not filed / no data',
   },
@@ -117,5 +119,5 @@ export function t(key, vars) {
 
 export const TYPES = ['approval', 'opinion', 'phase', 'publication', 'launch'];
 export const AUTHORITIES = ['FDA', 'EMA', 'MHRA', 'AIFA', 'PMDA', 'CTGOV', 'PUBMED'];
-export const AREAS = ['oncology', 'neurology', 'infectious', 'metabolic', 'hematology', 'cardiovascular', 'immunology', 'respiratory', 'rare', 'other'];
+export const AREAS = ['oncology', 'neurology', 'infectious', 'metabolic', 'hematology', 'cardiovascular', 'immunology', 'respiratory', 'gastro', 'ophthalmology', 'nephrology', 'musculoskeletal', 'rare', 'other'];
 export const PHASES = ['preclinical', 'p1', 'p2', 'p3', 'filed', 'approved'];
