@@ -1,32 +1,122 @@
 // Schermate Pipeline (elenco farmaci monitorati) e scheda del singolo farmaco.
-import { html, icon, pick, formatDate } from '../util.js';
-import { t, lang, PHASES } from '../i18n.js';
+import { html, icon, pick, formatDate, toString } from '../util.js';
+import { t, lang, PHASES, AREAS } from '../i18n.js';
 import { getDB, itemsForDrug } from '../data.js';
 import { isWatchedDrug } from '../store.js';
 import { phaseBar, newsCard, emptyState, richText } from '../ui.js';
+import { search } from '../search.js';
 
 const byPhaseDesc = (a, b) => PHASES.indexOf(b.phase) - PHASES.indexOf(a.phase) || a.inn.localeCompare(b.inn);
+/** Data dell'ultima novità: per i farmaci scritti a mano è la notizia o la tappa più recente. */
+function activityOf(d) {
+  if (d.lastActivity) return d.lastActivity;
+  if (d._activity == null) {
+    const today = new Date().toISOString().slice(0, 10);
+    const dates = [...itemsForDrug(d.id).map((x) => x.date), ...(d.milestones || []).map((m) => m.date)]
+      .map(String).filter((x) => x <= today);
+    d._activity = dates.sort().pop() || '';
+  }
+  return d._activity;
+}
+const byActivity = (a, b) => activityOf(b).localeCompare(activityOf(a)) || byPhaseDesc(a, b);
 
 export function drugCard(d) {
   const L = lang();
+  const areas = (d.areas || []).filter((a) => a !== 'other').slice(0, 2).map((a) => t(`area.${a}`));
+  const name = d.brands?.[0] && d.brands[0].toLowerCase() !== d.inn.toLowerCase() ? `${d.brands[0]} · ${d.inn}` : d.inn;
+  const when = activityOf(d) || d.asOf;
   return html`
     <a class="card drug-card" href="#/drug/${d.id}">
       <div class="card-row">
-        <span class="name">${d.brands?.[0] ? `${d.brands[0]} · ${d.inn}` : d.inn}</span>
+        <span class="name">${name}</span>
         ${isWatchedDrug(d.id) ? html`<span class="star">${icon('star', { size: 16, fill: true, label: t('following') })}</span>` : ''}
       </div>
-      <div class="sub">${d.company} · ${(d.areas || []).map((a) => t(`area.${a}`)).join(', ')}${d.modality ? ` · ${pick(d.modality, L)}` : ''}</div>
+      <div class="sub">${[d.company, ...areas, d.modality ? pick(d.modality, L) : ''].filter(Boolean).join(' · ')}</div>
       ${phaseBar(d.phase)}
-      ${d.asOf ? html`<div class="asof">${t('pipeline.asof')}: ${formatDate(d.asOf, L)}</div>` : ''}
+      ${when ? html`<div class="asof">${t(activityOf(d) ? 'pipeline.activity' : 'pipeline.asof')}: ${formatDate(when, L)}</div>` : ''}
     </a>`;
 }
 
+/* ---------- Elenco con ricerca, filtri e pagine ---------- */
+
+const PAGE = 30;
+const PHASE_FILTERS = ['all', 'p1', 'p2', 'p3', 'filed', 'approved'];
+const pipe = { q: '', phase: 'all', area: '', sort: 'recent', limit: PAGE };
+
+function pipelineResults() {
+  const { drugs, items, drugsById } = getDB();
+  let list = drugs;
+  if (pipe.q.trim()) {
+    const r = search(pipe.q, items, drugs, drugsById);
+    list = r ? r.drugs : drugs;
+  }
+  const byArea = pipe.area ? list.filter((d) => (d.areas || []).includes(pipe.area)) : list;
+  const counts = Object.fromEntries(PHASE_FILTERS.map((p) => [p, p === 'all' ? byArea.length : byArea.filter((d) => d.phase === p).length]));
+  let shown = pipe.phase === 'all' ? byArea : byArea.filter((d) => d.phase === pipe.phase);
+  if (!pipe.q.trim()) shown = [...shown].sort(pipe.sort === 'phase' ? byPhaseDesc : byActivity);
+  return { shown, counts };
+}
+
+function pipelineListHTML() {
+  const { shown } = pipelineResults();
+  if (!shown.length) return emptyState(t('pipeline.empty'), t('pipeline.empty.sub'));
+  const page = shown.slice(0, pipe.limit);
+  const more = shown.length - page.length;
+  return html`
+    ${page.map(drugCard)}
+    ${more > 0 ? html`<button type="button" class="btn secondary block" style="margin-top:14px" data-action="pipe-more">${t('feed.more', { n: Math.min(more, PAGE) })}</button>` : ''}`;
+}
+
 export function renderPipeline() {
-  const drugs = [...getDB().drugs].sort(byPhaseDesc);
+  const { drugs } = getDB();
+  const { counts } = pipelineResults();
+  const areas = AREAS.filter((a) => a !== 'other' && drugs.some((d) => (d.areas || []).includes(a)));
   return html`
     <header class="page-head"><div><div class="eyebrow">${t('pipeline.sub')}</div><h1>${t('pipeline.title')}</h1></div></header>
-    ${drugs.length ? drugs.map(drugCard) : emptyState(t('feed.empty'), '')}
+
+    <label class="search">
+      ${icon('search', { size: 18, width: 2 })}
+      <span class="sr-only">${t('pipeline.search')}</span>
+      <input type="search" id="pipe-q" placeholder="${t('pipeline.search')}" value="${pipe.q}" autocomplete="off" enterkeyhint="search">
+    </label>
+
+    <div class="chips" role="group" aria-label="${t('pipeline.phase')}">
+      ${PHASE_FILTERS.filter((p) => p === 'all' || counts[p]).map((p) => html`
+        <button type="button" class="chip" data-action="pipe-phase" data-phase="${p}" aria-pressed="${pipe.phase === p}">
+          ${p === 'all' ? t('feed.all') : t(`phase.${p}`)} <span class="chip-count">${counts[p]}</span>
+        </button>`)}
+    </div>
+
+    <div class="pipe-tools">
+      <label class="pipe-area">
+        <span class="sr-only">${t('filters.area')}</span>
+        <select id="pipe-area" data-change="pipe-area">
+          <option value="">${t('pipeline.allareas')}</option>
+          ${areas.map((a) => html`<option value="${a}" ${pipe.area === a ? 'selected' : ''}>${t(`area.${a}`)}</option>`)}
+        </select>
+      </label>
+      <div class="segmented compact" role="group" aria-label="${t('search.sort')}">
+        <button type="button" data-action="pipe-sort" data-sort="recent" aria-pressed="${pipe.sort === 'recent'}">${t('search.sort.recent')}</button>
+        <button type="button" data-action="pipe-sort" data-sort="phase" aria-pressed="${pipe.sort === 'phase'}">${t('pipeline.sort.phase')}</button>
+      </div>
+    </div>
+
+    <div id="pipe-list">${pipelineListHTML()}</div>
   `;
+}
+
+export function refreshPipelineList() {
+  const el = document.getElementById('pipe-list');
+  if (el) el.innerHTML = toString(pipelineListHTML());
+}
+
+export function setPipeline(patch) {
+  Object.assign(pipe, patch, 'limit' in patch ? {} : { limit: PAGE });
+}
+
+export function pipelineMore() {
+  pipe.limit += PAGE;
+  refreshPipelineList();
 }
 
 const TRIAL_STATUS = {

@@ -16,6 +16,8 @@ services:
       GEMINI_TIMEOUT: ${GEMINI_TIMEOUT:-240}
       DEEPL_API_KEY: ${DEEPL_API_KEY:-}
       BIONEWS_TRANSLATOR: ${BIONEWS_TRANSLATOR:-}
+      # Facoltativa: chiave gratuita openFDA per alzare il limite di 1.000 richieste al giorno
+      OPENFDA_API_KEY: ${OPENFDA_API_KEY:-}
       UPDATE_EVERY_HOURS: ${UPDATE_EVERY_HOURS:-12}
       UPDATE_WINDOW_DAYS: ${UPDATE_WINDOW_DAYS:-90}
     volumes:

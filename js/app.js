@@ -6,7 +6,7 @@ import { getState, setState, toggleIn, isWatchedDrug, isWatchedCompany } from '.
 import { closeSheet, openTerm, toast } from './ui.js';
 import { renderFeed, setType, setQuery, openFilters, toggleFilter, resetFilters, showMore, setSort, applySearchArea } from './views/feed.js';
 import { renderArticle, toggleOriginal } from './views/article.js';
-import { renderPipeline, renderDrug } from './views/pipeline.js';
+import { renderPipeline, renderDrug, setPipeline, pipelineMore, refreshPipelineList } from './views/pipeline.js';
 import { renderWatch } from './views/watch.js';
 import { renderDigest, setDigestPeriod } from './views/digest.js';
 import { renderSettings } from './views/settings.js';
@@ -123,6 +123,9 @@ function applyPrefs() {
 const actions = {
   'feed-type': (el) => { setType(el.dataset.type); render({ keepScroll: true }); },
   'feed-more': () => showMore(),
+  'pipe-phase': (el) => { setPipeline({ phase: el.dataset.phase }); render({ keepScroll: true }); },
+  'pipe-sort': (el) => { setPipeline({ sort: el.dataset.sort }); render({ keepScroll: true }); },
+  'pipe-more': () => pipelineMore(),
   'search-sort': (el) => setSort(el.dataset.sort),
   'search-area': (el) => { applySearchArea(el.dataset.key); render(); },  'open-filters': () => openFilters(),
   'toggle-filter': (el) => { toggleFilter(el.dataset.group, el.dataset.key); rerenderBehindSheet(); },
@@ -188,8 +191,10 @@ document.getElementById('sheet').addEventListener('click', (e) => {
 });
 
 const onSearch = debounce((v) => setQuery(v), 150);
+const onPipeSearch = debounce((v) => { setPipeline({ q: v }); refreshPipelineList(); }, 150);
 document.addEventListener('input', (e) => {
   if (e.target.id === 'feed-q') onSearch(e.target.value);
+  if (e.target.id === 'pipe-q') onPipeSearch(e.target.value);
 });
 
 document.addEventListener('change', async (e) => {
@@ -201,6 +206,7 @@ document.addEventListener('change', async (e) => {
     case 'theme': setState({ theme: v }); break;
     case 'level': setState({ level: v }); break;
     case 'digest-freq': setState((s) => ({ digest: { ...s.digest, period: v } })); break;
+    case 'pipe-area': setPipeline({ area: v }); render({ keepScroll: true }); return;
     case 'digest-hour': setState((s) => ({ digest: { ...s.digest, hour: Number(v) } })); break;
     case 'notifications':
       if (el.checked) await enableNotifications();

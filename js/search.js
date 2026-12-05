@@ -238,7 +238,7 @@ export function search(query, items, drugs, drugsById) {
   // Farmaci della Pipeline: nome, marchi, azienda, target, tipo, meccanismo, aree.
   const drugHits = drugs.map((d) => {
     const f = {
-      name: norm([d.inn, ...(d.brands || []), d.id].join(' ')),
+      name: norm([d.inn, ...(d.brands || []), ...(d.aliases || []), d.id].join(' ')),
       company: norm((d.companies || [d.company]).join(' ')),
       body: norm([pick(d.target, 'it'), pick(d.target, 'en'), pick(d.modality, 'it'), pick(d.modality, 'en'),
         pick(d.mechanism, 'it'), pick(d.mechanism, 'en')].join(' ')),

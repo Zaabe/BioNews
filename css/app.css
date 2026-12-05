@@ -471,3 +471,8 @@ dl.facts { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Pipeline: filtri */
+.chip .chip-count { font-size: 12px; font-weight: 600; opacity: 0.65; }
+.pipe-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 14px; flex-wrap: wrap; }
+.pipe-area select { border: 0; background: var(--card); color: var(--text); border-radius: 10px; min-height: 36px; padding: 0 10px; font-size: 14px; max-width: 220px; }

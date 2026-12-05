@@ -139,7 +139,11 @@ I testi ufficiali delle notizie automatiche sono in inglese: indicazioni, meccan
   - Mostra prima i farmaci della Pipeline, poi le notizie, ordinate per pertinenza oppure per data.
   - Per aggiungere sinonimi, modifica l'elenco `CONCEPTS` in `js/search.js`.
 - **Articolo**: livelli Semplice/Tecnico, glossario toccabile, grafici dei risultati, percorso di sviluppo, fonti primarie
-- **Pipeline**: scheda per ogni farmaco con fase, stato FDA/EMA, tappe e studi registrati
+- **Pipeline**: circa 500 farmaci con ricerca, filtri per fase e area, ordinati per novità o per fase. Ogni farmaco ha una scheda con fase, stato FDA/EMA, tappe, studi registrati e notizie collegate.
+  - **Come si costruisce**: oltre agli 8 farmaci di `drugs.base.json`, lo script raccoglie in automatico i farmaci sperimentali degli studi industriali di Fase 2 e 3 attivi (fino a 700 studi) e i farmaci delle notizie FDA, EMA e ClinicalTrials.gov.
+  - **Farmaci esclusi**: placebo e farmaci di confronto. Esclusi anche i farmaci approvati prima del 2015 che compaiono solo come terapia di base.
+  - **Codici di sviluppo**: un codice (es. TAS6417) viene collegato al suo nome ufficiale (zipalertinib) quando il registro lo indica.
+  - **Stato regolatorio**: viene dal dataset EMA e da openFDA. Le verifiche su openFDA sono salvate per 30 giorni in `state/fda_status.json`, al massimo 250 nuove per aggiornamento. Con la variabile `OPENFDA_API_KEY` (gratuita su open.fda.gov) i limiti di openFDA si alzano.
 - **Watchlist**: farmaci e aziende seguiti, badge con le novità, notifiche
 - **Digest**: riepilogo di oggi, degli ultimi 7 o 30 giorni
 - **Impostazioni**: lingua italiano/inglese, tema chiaro/scuro/sistema, livello di spiegazione predefinito, fonti dei dati

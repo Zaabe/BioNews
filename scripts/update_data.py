@@ -28,6 +28,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -210,6 +211,7 @@ def ema_items(records, since, include_generics=False):
         group = clean(r.get("pharmacotherapeutic_group_human"))
         base = {
             "authority": "EMA",
+            "brand": name,
             "areas": areas_from(f"{mesh} {indication}", orphan),
             "drugs": [],
             "companies": [holder] if holder else [],
@@ -330,6 +332,9 @@ def ema_status_for(records, inn):
 def fda_query(search, limit=100, skip=0):
     q = urllib.parse.quote(search, safe=':+[]"')
     url = f"{FDA_URL}?search={q}&limit={limit}&skip={skip}"
+    # Senza chiave openFDA concede 1.000 richieste al giorno; con una chiave gratuita molte di più.
+    if os.environ.get("OPENFDA_API_KEY"):
+        url += f"&api_key={os.environ['OPENFDA_API_KEY'].strip()}"
     return get_json(url) or {"results": [], "meta": {"results": {"total": 0}}}
 
 
@@ -428,6 +433,7 @@ def fda_items(since, until):
         item = {
             "id": f"fda-{slug(appno)}-{d}",
             "key": f"fda:{generic}:{d}",
+            "brand": brand_t,
             "type": "approval",
             "authority": "FDA",
             "date": d,
@@ -501,6 +507,7 @@ def fda_supplement_items(since, until):
             nums = ", ".join(sorted(s.get("submission_number", "") for s in subs if s["submission_status_date"] == d_c))
             items.append({
                 "id": f"fda-{slug(appno)}-suppl-{d}",
+                "brand": brand_t,
                 "key": f"fda:{generic}:{d}:suppl",
                 "type": "approval",
                 "authority": "FDA",
@@ -643,7 +650,23 @@ def ctgov_items(drug, trials, previous, since, today):
 
 
 CTGOV_FIELDS = ("NCTId,Acronym,BriefTitle,Phase,OverallStatus,StartDate,StartDateType,ResultsFirstPostDate,"
-                "LeadSponsorName,InterventionName,InterventionType,Condition,EnrollmentCount")
+                "LastUpdatePostDate,LeadSponsorName,Condition,EnrollmentCount,protocolSection.armsInterventionsModule")
+COMPARATOR_ARMS = {"ACTIVE_COMPARATOR", "PLACEBO_COMPARATOR", "SHAM_COMPARATOR", "NO_INTERVENTION"}
+
+
+def experimental_interventions(study):
+    """Farmaci dei bracci sperimentali: esclusi placebo e i farmaci usati anche nei bracci di confronto."""
+    m = study.get("protocolSection", {}).get("armsInterventionsModule") or {}
+    arm_type = {a.get("label"): a.get("type") for a in m.get("armGroups", [])}
+    out = []
+    for i in m.get("interventions", []):
+        if i.get("type") not in DRUG_TYPES or "placebo" in (i.get("name") or "").lower():
+            continue
+        types = {arm_type.get(lbl) for lbl in i.get("armGroupLabels", [])}
+        if types & COMPARATOR_ARMS:
+            continue  # comparatore o terapia di base presente anche nel braccio di controllo
+        out.append({"name": clean(i.get("name")), "other": [clean(o) for o in (i.get("otherNames") or [])][:6]})
+    return out
 DRUG_TYPES = {"DRUG", "BIOLOGICAL", "GENETIC", "COMBINATION_PRODUCT"}
 
 
@@ -669,9 +692,8 @@ def _ctgov_item(study, kind, date_iso):
     nct = ident.get("nctId")
     acr = ident.get("acronym")
     sponsor = clean(p.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name"))
-    interventions = [i for i in (p.get("armsInterventionsModule") or {}).get("interventions", [])
-                     if i.get("type") in DRUG_TYPES and "placebo" not in (i.get("name") or "").lower()]
-    names = list(dict.fromkeys(clean(i.get("name")) for i in interventions if i.get("name")))
+    interventions = experimental_interventions(study)
+    names = list(dict.fromkeys(i["name"] for i in interventions if i.get("name")))
     if not names:
         return None
     drug = " + ".join(names[:2])
@@ -715,6 +737,7 @@ def _ctgov_item(study, kind, date_iso):
         "drugs": [],
         "companies": [sponsor] if sponsor else [],
         "inn": " ".join(names).lower(),
+        "_interventions": interventions,  # per la pipeline automatica; tolto prima di salvare
         "tag": tag,
         "title": head,
         "summary": {"en": title} if title else None,
@@ -1042,6 +1065,298 @@ def translate_items(items, translator=None, max_chars=150_000):
     return stats
 
 
+# ---------------------------------------------------------------- Pipeline automatica
+#
+# Oltre ai farmaci di drugs.base.json, la pipeline si costruisce da sola con:
+#  - i farmaci sperimentali degli studi industriali di Fase 2 e 3 attivi e aggiornati di recente;
+#  - i farmaci delle notizie (approvazioni FDA ed EMA, nuove indicazioni, studi di Fase 3).
+# Per ciascuno si cerca lo stato regolatorio (dataset EMA e openFDA, con cache) e si calcola la fase.
+
+SKIP_WORDS = ("placebo", "vehicle", "saline", "standard of care", "standard care", "best supportive", "comparator",
+              "investigator", "chemotherapy", "sham", "usual care", "background", "hyaluronidase", "radiation",
+              "radiotherapy", "surgery", "control", "physician's choice", "treatment of choice", "diet", "exercise")
+SALTS_RE = re.compile(r"\b(hydrochloride|dihydrochloride|hcl|sodium|potassium|mesylate|dimesylate|tartrate|malate|acetate|"
+                      r"fumarate|maleate|succinate|citrate|sulfate|sulphate|phosphate|besylate|tosylate|bromide|chloride|"
+                      r"monohydrate|hemihydrate|calcium|magnesium|meglumine|trifluoroacetate)\b")
+FORMS_RE = re.compile(r"\b(injection|injectable|for injection|tablets?|capsules?|oral|orally|solution|subcutaneous|"
+                      r"intravenous|iv|sc|im|infusion|cream|gel|ointment|ophthalmic|suspension|powder|nasal spray|spray|"
+                      r"inhalation|inhaler|patch|extended[- ]release|delayed[- ]release|fdc|fixed[- ]dose|combination|"
+                      r"high[- ]dose|low[- ]dose|dose \w+|regimen \w+|arm \w+|cohort \w+|part \w+|daily|weekly|"
+                      r"monthly|once|twice|matching|co[- ]formulated|formulation|drug product|biosimilar)\b")
+DOSE_RE = re.compile(r"\b\d+(\.\d+)?\s*(mg|mcg|µg|ug|g|ml|mg/kg|mg/m2|iu|units?|%|mg/ml)\b.*$")
+CODE_RE = re.compile(r"^([a-z]{1,6})[- ]?([a-z]?\d{2,}[a-z0-9-]*)$")
+INN_RE = re.compile(r"(mab|bart|tug|mig|nib|tinib|ib|tide|stat|vir|cel|gene|sen|siran|cept|kinra|limus|tecan|dotin|"
+                    r"zole|flozin|gliptin|platin|taxel|lutamide|terone|grastim|poetin|parin|sartan|olol|setron|triptan|"
+                    r"afil|oxacin|mycin|cillin|cycline|fungin|lukast|tidine|prazole|dustat|imod|copan|domide|ermin|"
+                    r"strant|ilast|milast|plase|alfa|beta|pegol|cabtagene|leucel|vec|anib|ciclib|parib|rafenib|"
+                    r"lisib|degib|metinib|sertib|tansine|deruxtecan|govitecan|guraxetan|tetraxetan|plimab|limab|"
+                    r"glutide|glipron|amide|apine|oxetine|pram|gepant|lintide|tirome|sibart|virine|meline|cogene|"
+                    r"vimab|rsen|siran|sentan|toclax|mostat|zomib|cabtagene|orsen)$")
+NOT_INN = {"therapy", "treatment", "standard", "regimen", "combination", "control", "monotherapy", "maintenance",
+           "induction", "adjuvant", "neoadjuvant", "active", "placebo", "matching", "vaccine", "dose", "inhibitor"}
+OLD_APPROVAL_CUTOFF = "2015-01-01"  # farmaci approvati prima e senza notizie regolatorie: non sono "pipeline"
+
+
+def drug_key(name):
+    return re.sub(r"[^a-z0-9]", "", (name or "").lower())
+
+
+def _clean_candidate(part):
+    s = DOSE_RE.sub("", part)
+    s = SALTS_RE.sub(" ", s)
+    s = FORMS_RE.sub(" ", s)
+    s = re.sub(r"[^a-z0-9\- ]", " ", s)
+    s = " ".join(s.split()).strip("- ")
+    if not s or any(w in s for w in SKIP_WORDS):
+        return None
+    m = CODE_RE.match(s)
+    if m:  # codice di sviluppo, es. "vk2735", "imvt-1402", "alks 2680"
+        return {"display": s.upper(), "code": True}
+    words = s.split()
+    for i, w in enumerate(words):
+        if len(w) >= 6 and w not in NOT_INN and INN_RE.search(w):
+            name = w
+            # coniugati e nomi composti: "telisotuzumab vedotin", "zadavotide guraxetan"
+            if i + 1 < len(words) and len(words[i + 1]) >= 5 and INN_RE.search(words[i + 1]) and words[i + 1] not in NOT_INN:
+                name = f"{w} {words[i + 1]}"
+            return {"display": name.capitalize(), "code": False}
+    return None
+
+
+def parse_drug_names(text):
+    """Da un nome d'intervento ('Orforglipron (LY3502970) 12 mg', 'DOR/ISL') ai principi attivi riconoscibili."""
+    s = (text or "").lower().replace("®", "").replace("™", "")
+    s = re.sub(r"\[.*?\]", " ", s)
+    inside = re.findall(r"\((.*?)\)", s)
+    s = re.sub(r"\(.*?\)", " ", s)
+    found = []
+    for part in re.split(r"\s*(?:\+|/|,|;|\band\b|\bplus\b|\bwith\b|\bor\b|\bfollowed by\b)\s*", s):
+        c = _clean_candidate(part)
+        if c:
+            found.append(c)
+    extra = [c for c in (_clean_candidate(x) for x in inside) if c]
+    return found, extra
+
+
+def intervention_drugs(interv):
+    """Un intervento → elenco di farmaci {display, aliases}. Usa anche gli "altri nomi" (codice ↔ nome ufficiale)."""
+    main, extra = parse_drug_names(interv.get("name"))
+    others = []
+    for o in interv.get("other", []):
+        f, e = parse_drug_names(o)
+        others += f + e
+    if len(main) == 1:
+        cands = main + extra + others
+        named = [c for c in cands if not c["code"]]
+        display = (named[0] if named else main[0])["display"]
+        return [{"display": display, "aliases": list(dict.fromkeys(c["display"] for c in cands))}]
+    if not main:  # es. "DOR/ISL": i nomi veri sono negli "altri nomi"
+        return [{"display": c["display"], "aliases": [c["display"]]} for c in others if not c["code"]]
+    return [{"display": c["display"], "aliases": [c["display"]]} for c in main]
+
+
+def ctgov_pipeline_studies(since, cap_p3, cap_p2):
+    """Studi industriali di Fase 3 e di Fase 2 attivi, aggiornati nella finestra temporale."""
+    active = "AREA[OverallStatus](RECRUITING OR ACTIVE_NOT_RECRUITING OR NOT_YET_RECRUITING OR ENROLLING_BY_INVITATION)"
+    base = f"AREA[LeadSponsorClass]INDUSTRY AND {active} AND AREA[LastUpdatePostDate]RANGE[{since},MAX]"
+    return (ctgov_search(f"AREA[Phase]PHASE3 AND {base}", "LastUpdatePostDate:desc", cap_p3)
+            + ctgov_search(f"AREA[Phase]PHASE2 AND NOT AREA[Phase]PHASE3 AND {base}", "LastUpdatePostDate:desc", cap_p2))
+
+
+class DrugRegistry:
+    def __init__(self, base_drugs):
+        self.alias = {}       # chiave normalizzata → id
+        self.records = {}     # id → scheda dei farmaci scoperti in automatico
+        self.base_ids = set()
+        for d in base_drugs:
+            self.base_ids.add(d["id"])
+            for a in [d["id"], d["inn"], *(d.get("brands") or [])]:
+                if drug_key(a):
+                    self.alias[drug_key(a)] = d["id"]
+
+    def resolve(self, display, aliases=()):
+        for a in (display, *aliases):
+            k = drug_key(a)
+            if k in self.alias:
+                return self.alias[k]
+        return None
+
+    def get(self, display, aliases=()):
+        found = self.resolve(display, aliases)
+        if found:
+            return found
+        did = slug(display)
+        if did in self.records or did in self.base_ids:
+            did = f"{did}-{len(self.records)}"
+        self.records[did] = {
+            "id": did, "inn": display, "brands": [], "companies": Counter(), "areas": set(), "trials": {},
+            "events": [], "aliases": set(), "lastActivity": "", "origin": "auto", "regulatory": False,
+        }
+        for a in (display, *aliases):
+            if drug_key(a) and len(drug_key(a)) >= 4:
+                self.alias.setdefault(drug_key(a), did)
+                self.records[did]["aliases"].add(a)
+        return did
+
+    def touch(self, did, date_iso):
+        r = self.records.get(did)
+        if r and date_iso and date_iso > r["lastActivity"]:
+            r["lastActivity"] = date_iso
+
+
+def add_study_to_registry(reg, study):
+    p = study.get("protocolSection", {})
+    ident, status = p.get("identificationModule", {}), p.get("statusModule", {})
+    phases = (p.get("designModule") or {}).get("phases") or []
+    rank = max([PHASE_RANK.get(x, 0) for x in phases] or [0])
+    sponsor = clean(p.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name"))
+    conditions = (p.get("conditionsModule") or {}).get("conditions", [])[:4]
+    areas = set(areas_from(f"{' '.join(conditions)} {ident.get('briefTitle', '')}")) - {"other"}
+    updated = (status.get("lastUpdatePostDateStruct") or {}).get("date") or ""
+    ids = []
+    for interv in experimental_interventions(study):
+        for dd in intervention_drugs(interv):
+            did = reg.get(dd["display"], dd["aliases"])
+            ids.append(did)
+            r = reg.records.get(did)
+            if not r:
+                continue  # farmaco già in drugs.base.json: i suoi studi li gestisce la parte dedicata
+            r["trials"][ident.get("nctId")] = {"nct": ident.get("nctId"), "acronym": ident.get("acronym"),
+                                                "phases": phases, "status": status.get("overallStatus"), "rank": rank}
+            if sponsor:
+                r["companies"][sponsor] += 1
+            r["areas"] |= areas
+            reg.touch(did, updated)
+    return ids
+
+
+def fda_first_approval(name, cache, budget, today):
+    """Prima approvazione FDA di un principio attivo (cache di 30 giorni in state/fda_status.json)."""
+    k = drug_key(name)
+    c = cache.get(k)
+    if c and c.get("checked", "") >= (today - timedelta(days=30)).isoformat():
+        return c
+    if budget["left"] <= 0:
+        return c
+    budget["left"] -= 1
+    res = fda_query(f'products.active_ingredients.name:"{name}"', limit=50)
+    time.sleep(0.2)
+    best = None
+    for r in res.get("results", []):
+        appno = r.get("application_number", "")
+        if not (appno.startswith("NDA") or appno.startswith("BLA")):
+            continue
+        for s in r.get("submissions", []):
+            if s.get("submission_type") == "ORIG" and s.get("submission_status") == "AP":
+                d = ymd_to_iso(s.get("submission_status_date"))
+                if d and (not best or d < best["date"]):
+                    brand = ((r.get("openfda", {}).get("brand_name")) or [p.get("brand_name") for p in r.get("products", [])] or [""])[0]
+                    best = {"status": "approved", "date": d, "ref": appno, "url": drugs_fda_url(appno),
+                            "brand": brand.title() if brand.isupper() else brand}
+    cache[k] = {**(best or {"status": "none"}), "checked": today.isoformat()}
+    return cache[k]
+
+
+def build_auto_pipeline(reg, records_ema, items, studies, today, fda_budget):
+    """Collega notizie e studi ai farmaci e restituisce le schede dei farmaci scoperti in automatico."""
+    # 1. Studi della pipeline (non finiscono nel feed).
+    for st in studies:
+        add_study_to_registry(reg, st)
+
+    # 2. Notizie: approvazioni, pareri, nuove indicazioni, studi di Fase 3.
+    for it in items:
+        ids = []
+        if it.get("_interventions"):
+            for interv in it["_interventions"]:
+                for dd in intervention_drugs(interv):
+                    ids.append(reg.get(dd["display"], dd["aliases"]))
+        elif it.get("authority") in ("FDA", "EMA") and it.get("inn"):
+            cands = parse_drug_names(it["inn"])[0]
+            if not cands and re.fullmatch(r"[a-z]{6,}", it["inn"].strip().lower()):
+                cands = [{"display": it["inn"].strip().capitalize(), "code": False}]  # es. "ribitol"
+            for dd in cands:
+                did = reg.get(dd["display"], [it.get("brand") or ""])
+                ids.append(did)
+                r = reg.records.get(did)
+                if r:
+                    r["regulatory"] = True
+                    if it.get("brand") and it["brand"] not in r["brands"]:
+                        r["brands"].append(it["brand"])
+        elif it.get("authority") == "PUBMED":
+            title = norm_title = " ".join(re.findall(r"[a-z0-9-]+", (it["title"].get("en") or "").lower()))
+            for w in set(norm_title.split()):
+                did = reg.alias.get(drug_key(w)) if len(w) >= 6 else None
+                if did:
+                    ids.append(did)
+        for did in dict.fromkeys(ids):
+            if did not in it["drugs"]:
+                it["drugs"].append(did)
+            r = reg.records.get(did)
+            if not r:
+                continue
+            r["areas"] |= set(it.get("areas", [])) - {"other"}
+            for c in it.get("companies", []):
+                r["companies"][c] += 1
+            reg.touch(did, it["date"])
+            label = pick_label(it)
+            if label and it.get("authority") != "PUBMED":
+                r["events"].append({"date": it["date"], "authority": it["authority"], "label": label,
+                                    "url": (it.get("sources") or [{}])[0].get("url")})
+
+    # 3. Stato regolatorio e fase.
+    cache_path = STATE / "fda_status.json"
+    cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
+    budget = {"left": fda_budget}
+    out = []
+    for did, r in reg.records.items():
+        code_only = bool(CODE_RE.match(r["inn"].lower()))
+        ema, ema_ms = (ema_status_for(records_ema, r["inn"]) if not code_only and records_ema else (None, []))
+        fda = None
+        if not code_only:
+            f = fda_first_approval(r["inn"], cache, budget, today)
+            if f and f.get("status") == "approved":
+                fda = {k: f[k] for k in ("status", "date", "ref", "url")}
+                if f.get("brand") and f["brand"] not in r["brands"]:
+                    r["brands"].append(f["brand"])
+        # Farmaci affermati (approvati prima del 2015 negli USA o nella UE) senza novità regolatorie:
+        # sono terapie di base usate negli studi, non pipeline.
+        first_ok = min([x["date"] for x in (fda, ema) if x and x.get("status") in ("approved", "authorised") and x.get("date")] or ["9999"])
+        if first_ok < OLD_APPROVAL_CUTOFF and not r["regulatory"]:
+            continue
+        if ema and ema.get("ref") and ema["ref"] not in r["brands"]:
+            r["brands"].append(ema["ref"])
+        rank = max([t["rank"] for t in r["trials"].values()] or [0])
+        if not rank and any(e["authority"] == "CTGOV" for e in r["events"]):
+            rank = 3
+        d = {"fda": fda, "ema": ema}
+        phase = compute_phase({**d, "trials": [{"rank": rank}]})
+        if phase == "preclinical" and ema:
+            phase = "filed"  # domanda presentata all'EMA, anche se con parere negativo
+        if phase == "preclinical":
+            continue  # nessuna informazione utile sulla fase
+        milestones = list(r["events"])
+        if fda:
+            milestones.append({"date": fda["date"], "authority": "FDA", "url": fda["url"],
+                               "label": {"it": f"Prima approvazione FDA ({fda['ref']})", "en": f"First FDA approval ({fda['ref']})"}})
+        milestones = merge_milestones([], milestones + ema_ms)[-12:]
+        trials = sorted(r["trials"].values(), key=lambda t: (-t["rank"], t["status"] != "RECRUITING", t["nct"]))[:8]
+        companies = [c for c, _ in r["companies"].most_common(3)]
+        out.append({
+            "id": did, "inn": r["inn"], "brands": r["brands"][:4], "company": companies[0] if companies else "",
+            "companies": companies, "areas": sorted(r["areas"]) or ["other"], "phase": phase,
+            "fda": fda, "ema": ema, "milestones": milestones, "trials": trials, "aliases": sorted(r["aliases"])[:8],
+            "lastActivity": r["lastActivity"], "origin": "auto", "asOf": today.isoformat(),
+        })
+    write_json(cache_path, cache)
+    log(f"  openFDA: {fda_budget - budget['left']} nuove verifiche di approvazione (cache: {len(cache)})")
+    return out
+
+
+def pick_label(it):
+    t = it.get("title") or {}
+    return {k: v for k, v in t.items() if k in ("it", "en")} or None
+
+
 # ---------------------------------------------------------------- main
 
 def merge_milestones(base, extra):
@@ -1087,6 +1402,9 @@ def main():
     ap.add_argument("--max-ctgov-results", type=int, default=200, help="massimo di studi di Fase 3 con risultati")
     ap.add_argument("--max-ctgov-started", type=int, default=120, help="massimo di nuovi studi di Fase 3")
     ap.add_argument("--max-pubmed", type=int, default=150, help="massimo di articoli dalle principali riviste")
+    ap.add_argument("--max-pipeline-p3", type=int, default=400, help="studi di Fase 3 attivi per la pipeline")
+    ap.add_argument("--max-pipeline-p2", type=int, default=300, help="studi di Fase 2 attivi per la pipeline")
+    ap.add_argument("--fda-checks", type=int, default=250, help="nuove verifiche di approvazione su openFDA per esecuzione")
     args = ap.parse_args()
 
     today = date.today()
@@ -1216,6 +1534,21 @@ def main():
 
     meta["sources"]["ctgov"] = {"ok": ct_ok, "items": ct_count}
     meta["sources"]["pubmed"] = {"ok": pm_ok, "items": pm_count}
+
+    # Pipeline automatica: farmaci dagli studi di Fase 2/3 attivi e dalle notizie.
+    try:
+        log("Pipeline: studi industriali di Fase 2 e 3 attivi…")
+        studies = ctgov_pipeline_studies(since, args.max_pipeline_p3, args.max_pipeline_p2)
+        reg = DrugRegistry(drugs_out)
+        auto = build_auto_pipeline(reg, records, items, studies, today, args.fda_checks)
+        drugs_out += auto
+        meta["sources"]["pipeline"] = {"ok": True, "items": len(auto), "studies": len(studies)}
+        log(f"  {len(auto)} farmaci scoperti in automatico da {len(studies)} studi")
+    except Exception as e:
+        meta["sources"]["pipeline"] = {"ok": False, "error": str(e)[:200]}
+        log("  ERRORE pipeline automatica:", e)
+    for it in items:
+        it.pop("_interventions", None)
 
     attach_drugs(items, drugs_out)
     # I cambi di stato degli studi si vedono solo confrontando due esecuzioni:
