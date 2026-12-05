@@ -856,6 +856,10 @@ DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
 GEMINI_BATCH = int(os.environ.get("GEMINI_BATCH", "6"))          # testi per richiesta
 GEMINI_TIMEOUT = int(os.environ.get("GEMINI_TIMEOUT", "240"))    # secondi di attesa per risposta
 GEMINI_PAUSE = float(os.environ.get("GEMINI_PAUSE", "4"))        # pausa tra richieste (limiti del piano gratuito)
+GEMINI_RETRIES = 3     # nuovi tentativi se Gemini è saturo; il servizio di traduzione su richiesta ne usa meno
+GEMINI_MAX_WAIT = 60   # attesa massima tra un tentativo e l'altro, in secondi
+# "on_demand" (predefinito): si traduce solo quando qualcuno tocca "Traduci" nell'app; "auto": a ogni aggiornamento.
+TRANSLATE_MODE = os.environ.get("BIONEWS_TRANSLATE", "on_demand").strip().lower() or "on_demand"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 HEADINGS_IT = {
     "Mechanism of action": "Meccanismo d'azione",
@@ -897,23 +901,23 @@ def gemini_translate(texts, key, model):
     }).encode("utf-8")
     req = urllib.request.Request(GEMINI_URL.format(model=model), data=body, method="POST", headers={
         **UA, "Content-Type": "application/json", "x-goog-api-key": key})
-    for attempt in range(4):
+    for attempt in range(GEMINI_RETRIES + 1):
         try:
             with urllib.request.urlopen(req, timeout=GEMINI_TIMEOUT) as r:
                 data = json.loads(r.read())
             break
         except urllib.error.HTTPError as e:
             # 429/500/503: limiti del piano gratuito o servizio occupato → attesa e nuovo tentativo.
-            if e.code in (429, 500, 503) and attempt < 3:
-                time.sleep(20 * (attempt + 1))
+            if e.code in (429, 500, 503) and attempt < GEMINI_RETRIES:
+                time.sleep(min(20 * (attempt + 1), GEMINI_MAX_WAIT))
                 continue
             detail = e.read().decode("utf-8", "ignore")[:300]
             raise RuntimeError(f"Gemini HTTP {e.code} ({model}): {detail}") from None
         except (TimeoutError, OSError) as e:
             # Risposta lenta o connessione interrotta: si riprova qualche volta prima di arrendersi.
-            if attempt < 3:
+            if attempt < GEMINI_RETRIES:
                 log(f"  Gemini non ha risposto in tempo ({e}), nuovo tentativo…")
-                time.sleep(10 * (attempt + 1))
+                time.sleep(min(10 * (attempt + 1), GEMINI_MAX_WAIT))
                 continue
             raise RuntimeError(f"Gemini ({model}): {e}") from None
     parts = data["candidates"][0]["content"]["parts"]
@@ -1573,13 +1577,18 @@ def main():
     log(f"Dati pubblicati: {len(feed)} notizie automatiche.")
 
     # Traduzione in italiano dei testi ufficiali.
-    translator = pick_translator()
-    log("Traduzione: " + (translator.name if translator else
+    # Traduzione in italiano dei testi ufficiali: in modalità "auto" a ogni aggiornamento,
+    # altrimenti solo su richiesta dall'app (scripts/api.py). In entrambi i casi si applicano quelle già salvate.
+    available = pick_translator()
+    translator = available if TRANSLATE_MODE == "auto" else None
+    log("Traduzione: " + (f"automatica con {translator.name}" if translator else
+                          f"su richiesta ({available.name})" if available else
                           "nessuna chiave (GEMINI_API_KEY o DEEPL_API_KEY), uso solo le traduzioni salvate"))
     st = translate_items(feed, translator, args.max_chars)
-    meta["sources"]["translation"] = {"ok": not st.get("error"), "provider": translator.name if translator else None,
-                                      "enabled": bool(translator), **st}
-    log(f"  {st['items']} notizie tradotte, {st['charsSent']} caratteri inviati, "
+    meta["sources"]["translation"] = {"ok": not st.get("error"), "mode": TRANSLATE_MODE,
+                                      "provider": available.name if available else None,
+                                      "available": bool(available), "enabled": bool(available), **st}
+    log(f"  {st['items']} notizie con traduzioni, {st['charsSent']} caratteri inviati, "
         f"{st['rejected']} scartate dal controllo, {st['pending']} testi in attesa")
 
     write_json(OUT / "feed.json", {"generatedAt": meta["updatedAt"], "items": feed})

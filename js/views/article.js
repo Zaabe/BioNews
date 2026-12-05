@@ -20,6 +20,43 @@ export function toggleOriginal(id) {
   showOriginal.has(id) ? showOriginal.delete(id) : showOriginal.add(id);
 }
 
+/* ---------- Traduzione su richiesta ---------- */
+
+const translating = new Set();
+const TRANSLATABLE = ['title', 'summary', 'indication', 'warning'];
+const enOnly = (v) => v && typeof v === 'object' && !Array.isArray(v) && v.en && v.it == null;
+
+/** Vero se la notizia ha testi solo in inglese e sul server c'è un traduttore. */
+export function needsTranslation(item, L = lang()) {
+  if (L !== 'it' || !getDB().meta.sources?.translation?.available) return false;
+  return TRANSLATABLE.some((f) => enOnly(item[f])) || enOnly(item.explain?.technical) || enOnly(item.explain?.simple);
+}
+
+/** Chiede al server la traduzione di una notizia. Restituisce 'ok', 'partial' o un codice d'errore. */
+export async function translateItem(id) {
+  const item = getDB().byId.get(id);
+  if (!item) return 'not_found';
+  if (translating.has(id)) return 'in_progress';
+  translating.add(id);
+  try {
+    const res = await fetch('api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return data.error || 'unavailable';
+    Object.assign(item, data.item || {});
+    delete item._sf; // indici di ricerca da ricalcolare con il testo italiano
+    delete item._hay;
+    return data.pending ? 'partial' : 'ok';
+  } catch {
+    return 'unavailable';
+  } finally {
+    translating.delete(id);
+  }
+}
+
 export function renderArticle(id) {
   const L = lang();
   const { byId, drugsById } = getDB();
@@ -68,6 +105,14 @@ export function renderArticle(id) {
         <div class="segmented" role="group" aria-label="${t('level.label')}">
           <button type="button" data-action="level" data-level="simple" aria-pressed="${level === 'simple'}">${t('level.simple')}</button>
           <button type="button" data-action="level" data-level="technical" aria-pressed="${level === 'technical'}">${t('level.technical')}</button>
+        </div>` : ''}
+
+      ${needsTranslation(item, L) ? html`
+        <div class="mt-note">
+          <p>${t('mt.offer')}</p>
+          <button type="button" class="btn" data-action="translate" data-id="${item.id}" ${translating.has(item.id) ? 'disabled' : ''}>
+            ${translating.has(item.id) ? t('mt.translating') : t('mt.translate')}
+          </button>
         </div>` : ''}
 
       ${mt ? html`

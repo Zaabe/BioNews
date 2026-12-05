@@ -122,12 +122,22 @@ Dopo aver modificato questi file, sul server serve **Pull and redeploy**.
 
 ## Traduzione in italiano (Gemini o DeepL)
 
-I testi ufficiali delle notizie automatiche sono in inglese: indicazioni, meccanismo d'azione, avvertenze e titoli di studi e pubblicazioni. L'updater li traduce con il servizio di cui trova la chiave. Se ci sono entrambe usa Gemini, a meno che `BIONEWS_TRANSLATOR=deepl`. Il consumo è di circa 14.000 caratteri ogni 90 giorni di notizie, quindi bastano i piani gratuiti.
+I testi ufficiali delle notizie automatiche sono in inglese: indicazioni, meccanismo d'azione, avvertenze e titoli di studi e pubblicazioni. Si traducono con il servizio di cui c'è la chiave. Se ci sono entrambe si usa Gemini, a meno che `BIONEWS_TRANSLATOR=deepl`.
+
+**Su richiesta** (predefinito, `BIONEWS_TRANSLATE=on_demand`): negli articoli con testi in inglese compare il pulsante **Traduci in italiano**.
+
+- Il tocco chiama `/api/translate`. nginx lo inoltra al container `updater`, dove gira `scripts/api.py` e dove resta la chiave.
+- La traduzione viene salvata, quindi chi apre dopo lo stesso articolo lo trova già in italiano.
+- Si possono tradurre solo le notizie del feed, e ogni testo una volta sola: anche chiamate ripetute non consumano più del necessario.
+- Se Gemini è saturo, l'app mostra "riprova tra qualche minuto" dopo pochi secondi, invece di bloccarsi.
+
+**Automatica** (`BIONEWS_TRANSLATE=auto`): l'updater traduce tutti i testi nuovi a ogni aggiornamento.
 
 - **Traduzione fedele**: a Gemini si chiede di non riassumere né aggiungere nulla, mantenendo invariati nomi dei farmaci, sigle degli studi e identificativi.
-- **Controllo automatico**: ogni numero del testo originale (dosi, percentuali, date, riferimenti) deve comparire nella traduzione, e la lunghezza deve essere plausibile. Se il controllo fallisce, il testo resta in inglese e viene ritentato all'aggiornamento successivo.
-- **Una sola volta**: ogni testo si traduce una volta sola. La cache (`state/translations.json`) sta nel volume.
+- **Controllo automatico**: ogni numero del testo originale (dosi, percentuali, date, riferimenti) deve comparire nella traduzione, e la lunghezza deve essere plausibile. Se il controllo fallisce, il testo resta in inglese.
+- **Cache**: ogni testo si traduce una volta sola. La cache (`state/translations.json`) sta nel volume.
 - **Nell'app**: gli articoli tradotti mostrano un avviso e il pulsante **Mostra il testo originale**.
+- **In locale**: `python scripts/serve.py --fake-translate` prova il pulsante con un traduttore finto, che antepone "[IT]" ai testi.
 - **Testi già in italiano**: titoli e spiegazioni "Semplice" di approvazioni e pareri sono scritti in italiano da modelli fissi, senza traduzione.
 - **Dati inviati**: sul piano gratuito di Gemini, Google può usare i testi inviati per migliorare i suoi prodotti. Qui si inviano solo testi pubblici di FDA, EMA, ClinicalTrials.gov e PubMed.
 

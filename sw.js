@@ -1,5 +1,5 @@
 // Service worker: avvio rapido (cache dei file dell'app), dati sempre freschi quando c'è rete, notifiche push.
-const VERSION = 'bionews-v6';
+const VERSION = 'bionews-v7';
 const SHELL = [
   './',
   'index.html',
@@ -27,7 +27,7 @@ const DEV = ['localhost', '127.0.0.1'].includes(location.hostname);
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (DEV || e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (DEV || e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/api/')) return;
 
   // Dati: prima la rete, poi la copia salvata.
   if (url.pathname.includes('/data/')) {

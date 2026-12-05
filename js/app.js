@@ -5,7 +5,7 @@ import { loadData, getDB } from './data.js';
 import { getState, setState, toggleIn, isWatchedDrug, isWatchedCompany } from './store.js';
 import { closeSheet, openTerm, toast } from './ui.js';
 import { renderFeed, setType, setQuery, openFilters, toggleFilter, resetFilters, showMore, setSort, applySearchArea } from './views/feed.js';
-import { renderArticle, toggleOriginal } from './views/article.js';
+import { renderArticle, toggleOriginal, translateItem } from './views/article.js';
 import { renderPipeline, renderDrug, setPipeline, pipelineMore, refreshPipelineList } from './views/pipeline.js';
 import { renderWatch } from './views/watch.js';
 import { renderDigest, setDigestPeriod } from './views/digest.js';
@@ -172,6 +172,19 @@ const actions = {
   },
   'digest-period': (el) => { setDigestPeriod(el.dataset.period); render({ keepScroll: true }); },
   'toggle-original': (el) => { toggleOriginal(el.dataset.id); render({ keepScroll: true }); },
+  translate: async (el) => {
+    const id = el.dataset.id;
+    const job = translateItem(id);
+    render({ keepScroll: true }); // mostra subito "Traduzione in corso…"
+    const result = await job;
+    if (result === 'in_progress') return;
+    if (parseRoute().param === id) render({ keepScroll: true });
+    const msg = {
+      ok: 'mt.done', partial: 'mt.partial', busy: 'mt.err.busy', rejected: 'mt.err.rejected',
+      no_translator: 'mt.err.unavailable', not_found: 'mt.err.unavailable', unavailable: 'mt.err.unavailable',
+    }[result] || 'mt.err.unavailable';
+    toast(t(msg));
+  },
 };
 
 function rerenderBehindSheet() {

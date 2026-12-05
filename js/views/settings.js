@@ -79,7 +79,7 @@ export function renderSettings() {
           </a>`)}
       </div>
       ${meta.sources?.translation ? html`<p class="hint">${t('settings.translation')}: ${meta.sources.translation.enabled
-        ? `${meta.sources.translation.provider} · ${t('settings.translation.on')}${meta.sources.translation.error ? ` (${t('settings.translation.error')})` : ''}`
+        ? `${meta.sources.translation.provider} · ${meta.sources.translation.mode === 'auto' ? t('settings.translation.on') : t('settings.translation.ondemand')}${meta.sources.translation.error ? ` (${t('settings.translation.error')})` : ''}`
         : t('settings.translation.off')}</p>` : ''}
       ${meta.updatedAt ? html`<p class="hint">${t('settings.lastupdate')}: ${formatDate(meta.updatedAt.slice(0, 10), L, 'long')} ${meta.updatedAt.slice(11, 16)} UTC</p>` : ''}
     </section>

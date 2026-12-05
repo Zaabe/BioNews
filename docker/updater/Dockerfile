@@ -14,7 +14,10 @@ RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin bionews \
  && chown -R bionews:bionews /srv/live
 
 WORKDIR /app
-COPY scripts/update_data.py scripts/scheduler.py ./scripts/
+COPY scripts/update_data.py scripts/scheduler.py scripts/api.py ./scripts/
+
+# Servizio di traduzione su richiesta, raggiungibile solo da nginx sulla rete interna dello stack.
+EXPOSE 8081
 COPY data/drugs.base.json ./data/
 
 USER bionews
