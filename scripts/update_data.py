@@ -431,6 +431,73 @@ def fda_items(since, until):
     return items
 
 
+def fda_supplement_items(since, until):
+    """Nuove indicazioni: supplementi di efficacia approvati dalla FDA per farmaci già in commercio."""
+    since_c, until_c = since.replace("-", ""), until.replace("-", "")
+    search = (f'submissions.submission_type:"SUPPL"+AND+submissions.submission_status:"AP"'
+              f'+AND+submissions.submission_class_code:"EFFICACY"'
+              f'+AND+submissions.submission_status_date:[{since_c}+TO+{until_c}]')
+    results, skip = [], 0
+    while True:
+        page = fda_query(search, limit=100, skip=skip)
+        results += page.get("results", [])
+        total = page.get("meta", {}).get("results", {}).get("total", 0)
+        skip += 100
+        if skip >= total or skip >= 1000:
+            break
+    items = []
+    for r in results:
+        appno = r.get("application_number", "")
+        if not (appno.startswith("NDA") or appno.startswith("BLA")):
+            continue
+        subs = [s for s in r.get("submissions", [])
+                if s.get("submission_type") == "SUPPL" and s.get("submission_status") == "AP"
+                and s.get("submission_class_code") == "EFFICACY"
+                and since_c <= s.get("submission_status_date", "") <= until_c]
+        if not subs:
+            continue
+        of = r.get("openfda", {})
+        brand = (of.get("brand_name") or [p.get("brand_name") for p in r.get("products", []) if p.get("brand_name")] or [""])[0]
+        generic = ((of.get("generic_name") or [""])[0] or active_ingredient(r)).lower()
+        brand_t = (brand.title() if brand.isupper() else brand) or generic
+        sponsor = clean(r.get("sponsor_name", "")).title()
+        label = fda_label(appno)
+        time.sleep(0.25)
+        indication = clean(strip_section_number(clean(((label or {}).get("indications_and_usage") or [""])[0])), 1500)
+        # Più supplementi nello stesso giorno = un'unica notizia.
+        for d_c in sorted({s["submission_status_date"] for s in subs}):
+            d = ymd_to_iso(d_c)
+            nums = ", ".join(sorted(s.get("submission_number", "") for s in subs if s["submission_status_date"] == d_c))
+            items.append({
+                "id": f"fda-{slug(appno)}-suppl-{d}",
+                "key": f"fda:{generic}:{d}:suppl",
+                "type": "approval",
+                "authority": "FDA",
+                "date": d,
+                "areas": areas_from(indication),
+                "drugs": [],
+                "companies": [sponsor] if sponsor else [],
+                "inn": generic,
+                "tag": {"it": "Nuova indicazione FDA", "en": "New FDA indication"},
+                "title": {"it": f"La FDA approva una nuova indicazione per {brand_t}" + (f" ({generic})" if generic and generic != brand_t.lower() else ""),
+                          "en": f"FDA approves a new indication for {brand_t}" + (f" ({generic})" if generic and generic != brand_t.lower() else "")},
+                "indication": {"en": indication} if indication else None,
+                "indicationScope": "current",
+                "explain": {"simple": {
+                    "it": [f"La FDA ha approvato un supplemento di efficacia per {brand_t}, di {sponsor}: in genere una nuova indicazione o un'estensione a nuovi pazienti.",
+                           "Qui sopra trovi tutte le indicazioni attuali del foglietto FDA, comprese quelle approvate in precedenza. Per il dettaglio della modifica consulta la fonte."],
+                    "en": [f"The FDA approved an efficacy supplement for {brand_t} from {sponsor}: usually a new indication or an extension to new patients.",
+                           "Above are all current indications from the FDA label, including earlier ones. See the source for details of the change."],
+                }},
+                "facts": [
+                    {"k": {"it": "Domanda", "en": "Application"}, "v": appno},
+                    {"k": {"it": "Supplemento", "en": "Supplement"}, "v": nums},
+                ],
+                "sources": [{"name": "FDA", "detail": f"Drugs@FDA · {appno}", "url": drugs_fda_url(appno)}],
+            })
+    return items
+
+
 def fda_status_for(generic):
     if not generic:
         return None, []
@@ -544,52 +611,175 @@ def ctgov_items(drug, trials, previous, since, today):
     return items
 
 
+CTGOV_FIELDS = ("NCTId,Acronym,BriefTitle,Phase,OverallStatus,StartDate,ResultsFirstPostDate,"
+                "LeadSponsorName,InterventionName,InterventionType,Condition,EnrollmentCount")
+DRUG_TYPES = {"DRUG", "BIOLOGICAL", "GENETIC", "COMBINATION_PRODUCT"}
+
+
+def ctgov_search(advanced, sort, cap):
+    out, token = [], None
+    while len(out) < cap:
+        params = {"filter.advanced": advanced, "fields": CTGOV_FIELDS, "sort": sort,
+                  "pageSize": str(min(100, cap - len(out)))}
+        if token:
+            params["pageToken"] = token
+        data = get_json(f"{CTGOV_URL}?{urllib.parse.urlencode(params)}") or {}
+        out += data.get("studies", [])
+        token = data.get("nextPageToken")
+        if not token:
+            break
+        time.sleep(0.3)
+    return out
+
+
+def _ctgov_item(study, kind, date_iso):
+    p = study.get("protocolSection", {})
+    ident = p.get("identificationModule", {})
+    nct = ident.get("nctId")
+    acr = ident.get("acronym")
+    sponsor = clean(p.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name"))
+    interventions = [i for i in (p.get("armsInterventionsModule") or {}).get("interventions", [])
+                     if i.get("type") in DRUG_TYPES and "placebo" not in (i.get("name") or "").lower()]
+    names = list(dict.fromkeys(clean(i.get("name")) for i in interventions if i.get("name")))
+    if not names:
+        return None
+    drug = " + ".join(names[:2])
+    conditions = (p.get("conditionsModule") or {}).get("conditions", [])[:3]
+    phases = (p.get("designModule") or {}).get("phases") or []
+    enroll = ((p.get("designModule") or {}).get("enrollmentInfo") or {}).get("count")
+    title = ident.get("briefTitle") or ""
+    if kind == "results":
+        tag = {"it": "Risultati di Fase 3", "en": "Phase 3 results"}
+        head = {"it": f"Risultati di Fase 3 pubblicati per {drug}", "en": f"Phase 3 results posted for {drug}"}
+        simple = {
+            "it": [f"{sponsor} ha pubblicato su ClinicalTrials.gov i risultati dello studio{f' {acr}' if acr else ''} ({nct}), di Fase 3, su {drug}.",
+                   "Sul registro sono riportati i risultati degli endpoint primari e secondari e gli eventi avversi, prima o in parallelo alla pubblicazione su rivista."],
+            "en": [f"{sponsor} posted results of the phase 3{f' {acr}' if acr else ''} trial ({nct}) of {drug} on ClinicalTrials.gov.",
+                   "The registry reports primary and secondary endpoint results and adverse events, before or alongside journal publication."],
+        }
+    else:
+        tag = {"it": "Nuovo studio di Fase 3", "en": "New phase 3 trial"}
+        head = {"it": f"Avviato uno studio di Fase 3 su {drug}", "en": f"Phase 3 trial of {drug} started"}
+        simple = {
+            "it": [f"{sponsor} ha avviato lo studio{f' {acr}' if acr else ''} ({nct}), di Fase 3, su {drug}.",
+                   "La Fase 3 è l'ultima fase di sperimentazione prima della richiesta di autorizzazione: confronta il farmaco con placebo o con la terapia standard su molti pazienti."],
+            "en": [f"{sponsor} started the phase 3{f' {acr}' if acr else ''} trial ({nct}) of {drug}.",
+                   "Phase 3 is the last testing stage before filing for approval: it compares the drug with placebo or standard care in many patients."],
+        }
+    facts = [
+        {"k": {"it": "Registro", "en": "Registry"}, "v": nct},
+        {"k": {"it": "Fase", "en": "Phase"}, "v": {"it": phase_label(phases, "it"), "en": phase_label(phases, "en")}},
+        {"k": {"it": "Sponsor", "en": "Sponsor"}, "v": sponsor},
+    ]
+    if enroll:
+        facts.append({"k": {"it": "Partecipanti", "en": "Participants"}, "v": str(enroll)})
+    tech = [title] + ([f"Conditions studied: {', '.join(conditions)}."] if conditions else [])
+    return {
+        "id": f"ctgov-{nct}-{kind}",
+        "key": f"ctgov:{nct}:{'results' if kind == 'results' else 'start'}",
+        "type": "phase",
+        "authority": "CTGOV",
+        "date": date_iso,
+        "areas": areas_from(f"{' '.join(conditions)} {title}"),
+        "drugs": [],
+        "companies": [sponsor] if sponsor else [],
+        "inn": " ".join(names).lower(),
+        "tag": tag,
+        "title": head,
+        "summary": {"en": title} if title else None,
+        "explain": {"simple": simple, "technical": {"en": tech}},
+        "facts": facts,
+        "sources": [{"name": "ClinicalTrials.gov", "detail": nct, "url": f"https://clinicaltrials.gov/study/{nct}"}],
+    }
+
+
+def ctgov_global_items(since, today, cap_results, cap_started):
+    """Studi di Fase 3 sponsorizzati dall'industria: risultati pubblicati e nuovi avvii nella finestra."""
+    items = []
+    base = "AREA[Phase]PHASE3 AND AREA[LeadSponsorClass]INDUSTRY"
+    for s in ctgov_search(f"{base} AND AREA[ResultsFirstPostDate]RANGE[{since},MAX]", "ResultsFirstPostDate:desc", cap_results):
+        d = (s["protocolSection"]["statusModule"].get("resultsFirstPostDateStruct") or {}).get("date")
+        if d and since <= d <= today:
+            it = _ctgov_item(s, "results", d)
+            if it:
+                items.append(it)
+    for s in ctgov_search(f"{base} AND AREA[StartDate]RANGE[{since},MAX] AND AREA[StartDateType]ACTUAL", "StartDate:desc", cap_started):
+        st = s["protocolSection"]["statusModule"].get("startDateStruct") or {}
+        d = st.get("date")
+        if d and st.get("type") == "ACTUAL" and since <= d <= today:
+            it = _ctgov_item(s, "start", d)
+            if it:
+                items.append(it)
+    return items
+
+
 # ---------------------------------------------------------------- PubMed
 
-def pubmed_items(drug, since):
-    term = (f'{drug["inn"]}[tiab] AND ("Clinical Trial, Phase III"[pt] OR "Randomized Controlled Trial"[pt] '
-            f'OR "Clinical Trial, Phase II"[pt])')
-    mindate = since.replace("-", "/")
-    q = urllib.parse.urlencode({"db": "pubmed", "retmode": "json", "retmax": "5", "sort": "pub_date",
-                                "term": term, "datetype": "edat", "mindate": mindate, "maxdate": "3000"})
+TRIAL_PT = '("Clinical Trial, Phase III"[pt] OR "Randomized Controlled Trial"[pt])'
+MAJOR_JOURNALS = ["N Engl J Med", "Lancet", "JAMA", "BMJ", "Nat Med", "Lancet Oncol", "J Clin Oncol", "JAMA Oncol",
+                  "Lancet Neurol", "Lancet Diabetes Endocrinol", "Lancet Infect Dis", "Lancet Respir Med",
+                  "Ann Oncol", "Blood", "Circulation", "Eur Heart J", "Lancet HIV", "Lancet Gastroenterol Hepatol"]
+
+
+def pubmed_search(term, since, retmax):
+    """Cerca su PubMed gli articoli inseriti dopo `since` e restituisce i riassunti (id, titolo, rivista…)."""
+    q = urllib.parse.urlencode({"db": "pubmed", "retmode": "json", "retmax": str(retmax), "sort": "pub_date",
+                                "term": term, "datetype": "edat", "mindate": since.replace("-", "/"), "maxdate": "3000"})
     ids = get_json(f"{EUTILS}esearch.fcgi?{q}")["esearchresult"]["idlist"]
     time.sleep(0.4)
-    if not ids:
-        return []
-    summ = get_json(f"{EUTILS}esummary.fcgi?db=pubmed&retmode=json&id={','.join(ids)}")["result"]
-    time.sleep(0.4)
-    items = []
-    for pmid in ids:
-        s = summ.get(pmid, {})
-        title = clean(s.get("title")).rstrip(".")
-        journal = s.get("source", "")
-        authors = s.get("authors", [])
-        first = authors[0]["name"] if authors else ""
-        edate = s.get("sortpubdate", "")[:10].replace("/", "-") or s.get("epubdate", "")
-        try:
-            iso = datetime.strptime(edate, "%Y-%m-%d").date().isoformat()
-        except ValueError:
-            iso = date.today().isoformat()
-        items.append({
-            "id": f"pubmed-{pmid}",
-            "key": f"pubmed:{pmid}",
-            "type": "publication",
-            "authority": "PUBMED",
-            "date": iso,
-            "areas": drug.get("areas", []),
-            "drugs": [drug["id"]],
-            "companies": drug.get("companies", []),
-            "tag": {"it": "Pubblicazione", "en": "Publication"},
-            "title": {"en": title},
-            "summary": {"en": f"{first}{' et al.' if len(authors) > 1 else ''} · {journal}"},
-            "facts": [
-                {"k": {"it": "Rivista", "en": "Journal"}, "v": journal},
-                {"k": {"it": "Primo autore", "en": "First author"}, "v": first},
-                {"k": "PMID", "v": pmid},
-            ],
-            "sources": [{"name": journal or "PubMed", "detail": f"PubMed {pmid}", "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"}],
-        })
-    return items
+    out = []
+    for i in range(0, len(ids), 100):
+        chunk = ids[i:i + 100]
+        summ = get_json(f"{EUTILS}esummary.fcgi?db=pubmed&retmode=json&id={','.join(chunk)}")["result"]
+        time.sleep(0.4)
+        out += [summ[p] | {"pmid": p} for p in chunk if p in summ]
+    return out
+
+
+def pubmed_item(s, areas, drugs=(), companies=()):
+    pmid = s["pmid"]
+    title = clean(s.get("title")).rstrip(".")
+    journal = s.get("source", "")
+    authors = s.get("authors", [])
+    first = authors[0]["name"] if authors else ""
+    today = date.today().isoformat()
+    try:
+        iso = datetime.strptime(s.get("sortpubdate", "")[:10].replace("/", "-"), "%Y-%m-%d").date().isoformat()
+    except ValueError:
+        iso = today
+    byline = f"{first}{' et al.' if len(authors) > 1 else ''} · {journal}"
+    return {
+        "id": f"pubmed-{pmid}",
+        "key": f"pubmed:{pmid}",
+        "type": "publication",
+        "authority": "PUBMED",
+        "date": min(iso, today),  # i numeri di rivista futuri non devono finire in cima al feed
+        "areas": list(areas),
+        "drugs": list(drugs),
+        "companies": list(companies),
+        "tag": {"it": "Pubblicazione", "en": "Publication"},
+        "title": {"en": title},
+        "summary": {"it": byline, "en": byline},  # autori e rivista: non si traducono
+        "facts": [
+            {"k": {"it": "Rivista", "en": "Journal"}, "v": journal},
+            {"k": {"it": "Primo autore", "en": "First author"}, "v": first},
+            {"k": "PMID", "v": pmid},
+        ],
+        "sources": [{"name": journal or "PubMed", "detail": f"PubMed {pmid}", "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"}],
+    }
+
+
+def pubmed_journal_items(since, cap):
+    """Studi randomizzati e di Fase 3 pubblicati sulle principali riviste mediche, su qualsiasi farmaco."""
+    journals = " OR ".join(f'"{j}"[ta]' for j in MAJOR_JOURNALS)
+    found = pubmed_search(f"({journals}) AND {TRIAL_PT}", since, cap)
+    return [pubmed_item(s, areas_from(s.get("title"))) for s in found]
+
+
+def pubmed_items(drug, since):
+    term = f'{drug["inn"]}[tiab] AND ("Clinical Trial, Phase III"[pt] OR "Randomized Controlled Trial"[pt] OR "Clinical Trial, Phase II"[pt])'
+    return [pubmed_item(s, drug.get("areas", []), [drug["id"]], drug.get("companies", []))
+            for s in pubmed_search(term, since, 5)]
 
 
 # ---------------------------------------------------------------- Traduzione (Gemini o DeepL)
@@ -609,6 +799,9 @@ def pubmed_items(drug, since):
 
 TRANSLATIONS = STATE / "translations.json"
 DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_BATCH = int(os.environ.get("GEMINI_BATCH", "6"))          # testi per richiesta
+GEMINI_TIMEOUT = int(os.environ.get("GEMINI_TIMEOUT", "240"))    # secondi di attesa per risposta
+GEMINI_PAUSE = float(os.environ.get("GEMINI_PAUSE", "4"))        # pausa tra richieste (limiti del piano gratuito)
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 HEADINGS_IT = {
     "Mechanism of action": "Meccanismo d'azione",
@@ -629,8 +822,8 @@ Return only a JSON array of strings, with exactly the same number of items and i
 
 
 class Translator:
-    def __init__(self, name, fn, batch):
-        self.name, self.fn, self.batch = name, fn, batch
+    def __init__(self, name, fn, batch, pause=0.5):
+        self.name, self.fn, self.batch, self.pause = name, fn, batch, pause
 
 
 def deepl_translate(texts, key):
@@ -652,16 +845,23 @@ def gemini_translate(texts, key, model):
         **UA, "Content-Type": "application/json", "x-goog-api-key": key})
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=GEMINI_TIMEOUT) as r:
                 data = json.loads(r.read())
             break
         except urllib.error.HTTPError as e:
-            # 429/503: limiti del piano gratuito o servizio occupato → attesa e nuovo tentativo.
+            # 429/500/503: limiti del piano gratuito o servizio occupato → attesa e nuovo tentativo.
             if e.code in (429, 500, 503) and attempt < 3:
                 time.sleep(20 * (attempt + 1))
                 continue
             detail = e.read().decode("utf-8", "ignore")[:300]
             raise RuntimeError(f"Gemini HTTP {e.code} ({model}): {detail}") from None
+        except (TimeoutError, OSError) as e:
+            # Risposta lenta o connessione interrotta: si riprova qualche volta prima di arrendersi.
+            if attempt < 3:
+                log(f"  Gemini non ha risposto in tempo ({e}), nuovo tentativo…")
+                time.sleep(10 * (attempt + 1))
+                continue
+            raise RuntimeError(f"Gemini ({model}): {e}") from None
     parts = data["candidates"][0]["content"]["parts"]
     out = json.loads("".join(p.get("text", "") for p in parts))
     if not isinstance(out, list) or len(out) != len(texts):
@@ -675,7 +875,9 @@ def pick_translator():
     choice = os.environ.get("BIONEWS_TRANSLATOR", "").strip().lower()
     if gemini_key and choice in ("", "gemini"):
         model = os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_GEMINI_MODEL
-        return Translator(f"Gemini ({model})", lambda t: gemini_translate(t, gemini_key, model), batch=20)
+        # Blocchi piccoli: con testi lunghi un blocco grande può superare il tempo di risposta.
+        return Translator(f"Gemini ({model})", lambda t: gemini_translate(t, gemini_key, model),
+                          batch=GEMINI_BATCH, pause=GEMINI_PAUSE)
     if deepl_key and choice in ("", "deepl"):
         return Translator("DeepL", lambda t: deepl_translate(t, deepl_key), batch=40)
     return None
@@ -736,7 +938,7 @@ def translate_items(items, translator=None, max_chars=150_000):
 
     # 2. Traduce quelli non ancora in cache, entro il limite di caratteri, e controlla ogni risultato.
     missing = [(k, s) for k, s in wanted.items() if k not in cache]
-    sent_chars, rejected, error = 0, 0, None
+    sent_chars, rejected, error, failures = 0, 0, None, 0
     if translator and missing:
         todo = []
         for k, s in missing:
@@ -749,11 +951,17 @@ def translate_items(items, translator=None, max_chars=150_000):
             chunk = todo[i:i + translator.batch]
             try:
                 out = translator.fn([s for _, s in chunk])
+                failures = 0
             except Exception as e:
-                # Le traduzioni già ottenute restano valide; il resto alla prossima esecuzione.
+                # Le traduzioni già ottenute restano valide: si passa al blocco successivo e
+                # quelli falliti si ritentano al prossimo aggiornamento. Dopo 3 errori di fila ci si ferma.
                 error = str(e)[:300]
+                failures += 1
                 log("  ERRORE traduzione:", error)
-                break
+                if failures >= 3:
+                    log("  troppi errori di fila: il resto alla prossima esecuzione")
+                    break
+                continue
             for (k, src), tr in zip(chunk, out):
                 problem = check_translation(src, tr)
                 if problem:
@@ -762,7 +970,7 @@ def translate_items(items, translator=None, max_chars=150_000):
                     continue
                 cache[k] = {"text": tr, "by": translator.name}
             write_json(TRANSLATIONS, cache)
-            time.sleep(0.5)
+            time.sleep(translator.pause)
 
     # 3. Applica le traduzioni disponibili.
     n_items = 0
@@ -792,7 +1000,9 @@ def translate_items(items, translator=None, max_chars=150_000):
                 tech["it"] = out
                 done.append("explain")
         if done:
-            it["translated"] = {"by": " · ".join(sorted(by)), "fields": done}
+            prev = it.get("translated") or {}
+            by |= set(filter(None, (prev.get("by") or "").split(" · ")))
+            it["translated"] = {"by": " · ".join(sorted(by)), "fields": list(dict.fromkeys(prev.get("fields", []) + done))}
             n_items += 1
     still = sum(1 for k in wanted if k not in cache)
     stats = {"items": n_items, "charsSent": sent_chars, "rejected": rejected, "pending": still}
@@ -843,6 +1053,9 @@ def main():
     ap.add_argument("--days", type=int, default=90, help="finestra temporale delle notizie (giorni)")
     ap.add_argument("--include-generics", action="store_true", help="includi generici e biosimilari EMA")
     ap.add_argument("--max-chars", type=int, default=150_000, help="massimo di caratteri da tradurre per esecuzione")
+    ap.add_argument("--max-ctgov-results", type=int, default=200, help="massimo di studi di Fase 3 con risultati")
+    ap.add_argument("--max-ctgov-started", type=int, default=120, help="massimo di nuovi studi di Fase 3")
+    ap.add_argument("--max-pubmed", type=int, default=150, help="massimo di articoli dalle principali riviste")
     args = ap.parse_args()
 
     today = date.today()
@@ -942,6 +1155,34 @@ def main():
         d["asOf"] = today.isoformat()
         drugs_out.append(d)
 
+    # Fonti generali, non limitate ai farmaci monitorati.
+    try:
+        log("FDA: nuove indicazioni (supplementi di efficacia)…")
+        sup = fda_supplement_items(since, until)
+        items += sup
+        meta["sources"]["fda"]["items"] = meta["sources"].get("fda", {}).get("items", 0) + len(sup)
+        log(f"  {len(sup)} nuove indicazioni")
+    except Exception as e:
+        log("  ERRORE FDA supplementi:", e)
+    try:
+        log("ClinicalTrials.gov: studi di Fase 3 con risultati o appena avviati…")
+        ct = ctgov_global_items(since, until, args.max_ctgov_results, args.max_ctgov_started)
+        items += ct
+        ct_count += len(ct)
+        log(f"  {len(ct)} studi")
+    except Exception as e:
+        ct_ok = False
+        log("  ERRORE ClinicalTrials.gov:", e)
+    try:
+        log("PubMed: studi clinici sulle principali riviste…")
+        pj = pubmed_journal_items(since, args.max_pubmed)
+        items += pj
+        pm_count += len(pj)
+        log(f"  {len(pj)} articoli")
+    except Exception as e:
+        pm_ok = False
+        log("  ERRORE PubMed:", e)
+
     meta["sources"]["ctgov"] = {"ok": ct_ok, "items": ct_count}
     meta["sources"]["pubmed"] = {"ok": pm_ok, "items": pm_count}
 
@@ -958,6 +1199,14 @@ def main():
         it = {k: v for k, v in it.items() if v is not None}
         unique.setdefault(it["key"], it)
     feed = sorted(unique.values(), key=lambda x: x["date"], reverse=True)
+
+    # Prima si pubblicano i dati (con le traduzioni già in cache), poi si traduce il resto:
+    # una traduzione lenta non lascia l'app senza dati aggiornati.
+    translate_items(feed, None)
+    write_json(OUT / "feed.json", {"generatedAt": meta["updatedAt"], "items": feed})
+    write_json(OUT / "drugs.json", {"generatedAt": meta["updatedAt"], "drugs": drugs_out})
+    write_json(OUT / "meta.json", meta)
+    log(f"Dati pubblicati: {len(feed)} notizie automatiche.")
 
     # Traduzione in italiano dei testi ufficiali.
     translator = pick_translator()

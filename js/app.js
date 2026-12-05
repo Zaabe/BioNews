@@ -4,7 +4,7 @@ import { t } from './i18n.js';
 import { loadData, getDB } from './data.js';
 import { getState, setState, toggleIn, isWatchedDrug, isWatchedCompany } from './store.js';
 import { closeSheet, openTerm, toast } from './ui.js';
-import { renderFeed, setType, setQuery, openFilters, toggleFilter, resetFilters } from './views/feed.js';
+import { renderFeed, setType, setQuery, openFilters, toggleFilter, resetFilters, showMore } from './views/feed.js';
 import { renderArticle, toggleOriginal } from './views/article.js';
 import { renderPipeline, renderDrug } from './views/pipeline.js';
 import { renderWatch } from './views/watch.js';
@@ -95,6 +95,7 @@ function applyPrefs() {
 
 const actions = {
   'feed-type': (el) => { setType(el.dataset.type); render({ keepScroll: true }); },
+  'feed-more': () => showMore(),
   'open-filters': () => openFilters(),
   'toggle-filter': (el) => { toggleFilter(el.dataset.group, el.dataset.key); rerenderBehindSheet(); },
   'reset-filters': () => { resetFilters(); rerenderBehindSheet(); },

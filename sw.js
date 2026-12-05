@@ -1,5 +1,5 @@
 // Service worker: avvio rapido (cache dei file dell'app), dati sempre freschi quando c'è rete, notifiche push.
-const VERSION = 'bionews-v1';
+const VERSION = 'bionews-v2';
 const SHELL = [
   './',
   'index.html',

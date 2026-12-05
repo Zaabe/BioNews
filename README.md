@@ -39,6 +39,8 @@ Lo stack ha due container che condividono il volume `bionews-data`:
 | `UPDATE_EVERY_HOURS` | no | Ogni quante ore aggiornare, predefinito `12` |
 | `UPDATE_WINDOW_DAYS` | no | Giorni di notizie da mostrare, predefinito `90` |
 | `GEMINI_MODEL` | no | Modello Gemini, predefinito `gemini-3.8-flash` |
+| `GEMINI_BATCH` | no | Testi per richiesta a Gemini, predefinito `6`: abbassalo se compaiono timeout |
+| `GEMINI_TIMEOUT` | no | Secondi di attesa per ogni risposta di Gemini, predefinito `240` |
 
 6. **Deploy the stack**. Portainer scarica il repository e costruisce le due immagini. Serve un ambiente Docker standalone: in modalità Swarm Portainer non costruisce immagini.
 
@@ -97,15 +99,18 @@ setx GEMINI_API_KEY "la-tua-chiave"
 
 ## Fonti dei dati
 
-| Fonte | Cosa fornisce |
-|---|---|
-| EMA, dataset JSON dei medicinali | Pareri CHMP positivi e negativi, autorizzazioni UE, indicazioni |
-| openFDA (Drugs@FDA ed etichette) | Approvazioni originali FDA di nuove molecole e biologici, indicazioni, meccanismo, avvertenze |
-| ClinicalTrials.gov API v2 | Studi dei farmaci monitorati, fase attuale, nuovi studi di Fase 3, cambi di stato |
-| PubMed (E-utilities) | Nuovi studi clinici pubblicati sui farmaci monitorati |
+| Fonte | Cosa fornisce | Notizie in 90 giorni (circa) |
+|---|---|---|
+| EMA, dataset JSON dei medicinali | Pareri CHMP positivi e negativi, autorizzazioni UE, indicazioni | 20–25 |
+| openFDA (Drugs@FDA ed etichette) | Approvazioni di nuove molecole e biologici, e **nuove indicazioni** di farmaci già in commercio, con indicazioni, meccanismo e avvertenze | 60 |
+| ClinicalTrials.gov API v2 | Studi di Fase 3 industriali con **risultati pubblicati** o **appena avviati**, più gli studi dei farmaci monitorati e i loro cambi di stato | 250 |
+| PubMed (E-utilities) | Studi randomizzati e di Fase 3 sulle principali riviste (NEJM, Lancet, JAMA, BMJ, Nature Medicine, JCO…) e sui farmaci monitorati | 150 |
 
 - Generici, biosimilari e nuove formulazioni di principi attivi già approvati vengono esclusi.
-- I cambi di stato degli studi si rilevano confrontando due esecuzioni, quindi compaiono dalla seconda in poi.
+- I cambi di stato degli studi dei farmaci monitorati si rilevano confrontando due esecuzioni, quindi compaiono dalla seconda in poi.
+- Il numero massimo per fonte si regola con le opzioni `--max-ctgov-results`, `--max-ctgov-started` e `--max-pubmed` di `update_data.py`.
+- Nel feed compaiono le notizie degli ultimi 90 giorni. Gli articoli editoriali più vecchi sono in fondo, nella sezione **Approfondimenti**.
+- Ogni aggiornamento pubblica subito i dati con le traduzioni già pronte. Poi traduce i testi nuovi e pubblica di nuovo: una traduzione lenta non ritarda le notizie.
 
 ## Contenuti editoriali
 

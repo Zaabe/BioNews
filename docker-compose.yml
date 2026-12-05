@@ -12,6 +12,8 @@ services:
       # Traduzione in italiano: basta una delle due chiavi (se ci sono entrambe si usa Gemini).
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-}
+      GEMINI_BATCH: ${GEMINI_BATCH:-6}
+      GEMINI_TIMEOUT: ${GEMINI_TIMEOUT:-240}
       DEEPL_API_KEY: ${DEEPL_API_KEY:-}
       BIONEWS_TRANSLATOR: ${BIONEWS_TRANSLATOR:-}
       UPDATE_EVERY_HOURS: ${UPDATE_EVERY_HOURS:-12}

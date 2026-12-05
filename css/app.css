@@ -169,6 +169,8 @@ h1, h2, h3, p { margin: 0; }
 .navbar .actions { display: flex; }
 
 h2.section { font-size: 20px; font-weight: 700; margin: 24px 0 10px; }
+h2.section .section-count { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.section-sub { font-size: 14px; line-height: 1.45; color: var(--muted); margin: -4px 0 12px; }
 .section-label { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
 
 /* ---------- Ricerca e chip ---------- */

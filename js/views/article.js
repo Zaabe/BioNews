@@ -84,7 +84,7 @@ export function renderArticle(id) {
 
       ${indication.text ? html`
         <section class="panel">
-          <h2 class="section-label">${t(item.type === 'opinion' ? 'indication.proposed' : 'indication')}</h2>
+          <h2 class="section-label">${t(item.indicationScope === 'current' ? 'indication.current' : item.type === 'opinion' ? 'indication.proposed' : 'indication')}</h2>
           <p class="indication" ${langAttr(indication.lang)}>${indication.text}</p>
           ${untranslated(indication.lang)}
         </section>` : ''}

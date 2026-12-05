@@ -5,8 +5,14 @@ import { getDB, filterItems } from '../data.js';
 import { getState, setState } from '../store.js';
 import { newsCard, emptyState, openSheet } from '../ui.js';
 
-// Stato della sessione (non salvato): tipo selezionato e testo di ricerca.
-const session = { type: 'all', query: '' };
+// Stato della sessione (non salvato): tipo selezionato, testo di ricerca, quante notizie mostrare.
+const PAGE = 30;
+const session = { type: 'all', query: '', limit: PAGE };
+
+export function showMore() {
+  session.limit += PAGE;
+  refreshList();
+}
 
 function counts(items) {
   const c = {};
@@ -28,14 +34,28 @@ function listHTML() {
     }
     return emptyState(t('feed.empty'), t('feed.empty.sub'));
   }
+  // Le notizie sono quelle dentro la finestra temporale; gli articoli editoriali più vecchi
+  // diventano "Approfondimenti" in fondo, invece di sembrare notizie del giorno.
+  const windowDays = getDB().meta.windowDays || 90;
+  const isDeep = (x) => x.origin === 'curated' && daysAgo(x.date) > windowDays;
+  const news = items.filter((x) => !isDeep(x));
+  const deep = items.filter(isDeep);
+
   // In evidenza: un contenuto editoriale recente, altrimenti l'evento regolatorio più recente.
-  const first = items.find((x) => x.origin === 'curated' && daysAgo(x.date) <= 90)
-    || items.find((x) => x.type === 'approval' || x.type === 'opinion')
-    || items[0];
-  const rest = items.filter((x) => x !== first);
+  const first = news.find((x) => x.origin === 'curated')
+    || news.find((x) => x.type === 'approval' || x.type === 'opinion')
+    || news[0];
+  const rest = news.filter((x) => x !== first);
+  const shown = rest.slice(0, session.limit);
+  const more = rest.length - shown.length;
   return html`
-    ${newsCard(first, { feature: true })}
-    ${rest.length ? html`<h2 class="section">${t('feed.latest')}</h2>${rest.map((x) => newsCard(x))}` : ''}
+    ${first ? newsCard(first, { feature: true }) : ''}
+    ${shown.length ? html`<h2 class="section">${t('feed.latest')} <span class="section-count">${news.length}</span></h2>${shown.map((x) => newsCard(x))}` : ''}
+    ${more > 0 ? html`<button type="button" class="btn secondary block" style="margin-top:14px" data-action="feed-more">${t('feed.more', { n: Math.min(more, PAGE) })}</button>` : ''}
+    ${deep.length ? html`
+      <h2 class="section">${t('feed.deep')}</h2>
+      <p class="section-sub">${t('feed.deep.sub')}</p>
+      ${deep.map((x) => newsCard(x))}` : ''}
   `;
 }
 
@@ -86,10 +106,12 @@ export function refreshList() {
 
 export function setType(type) {
   session.type = type;
+  session.limit = PAGE;
 }
 
 export function setQuery(q) {
   session.query = q;
+  session.limit = PAGE;
   refreshList();
 }
 
@@ -126,6 +148,7 @@ export function openFilters() {
 }
 
 export function toggleFilter(group, key) {
+  session.limit = PAGE;
   setState((st) => {
     const set = new Set(st.filters[group]);
     set.has(key) ? set.delete(key) : set.add(key);

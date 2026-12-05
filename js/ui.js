@@ -80,6 +80,7 @@ export function sourceChips(item, max = 3) {
 /* ---------- Barra delle fasi ---------- */
 
 export function phaseBar(phase, { large = false, from = 'p1' } = {}) {
+  if (!PHASES.includes(phase)) return ''; // fase sconosciuta: meglio nessuna barra che una barra vuota
   const start = PHASES.indexOf(from);
   const steps = PHASES.slice(start);
   const idx = steps.indexOf(phase);
