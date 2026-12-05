@@ -1,0 +1,21 @@
+# Dati generati da scripts/update_data.py (sul server li produce il container "updater")
+data/feed.json
+data/drugs.json
+data/meta.json
+data/state/
+*.tmp
+
+# Segreti e configurazioni locali
+.env
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema operativo ed editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

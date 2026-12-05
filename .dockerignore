@@ -1,0 +1,15 @@
+.git
+.github
+.claude
+.env
+.vscode
+.idea
+**/__pycache__
+**/*.pyc
+data/state
+data/feed.json
+data/drugs.json
+data/meta.json
+*.tmp
+README.md
+docker-compose.yml

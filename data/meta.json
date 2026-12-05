@@ -1,0 +1,30 @@
+{
+ "updatedAt": "2026-12-05T10:29:33Z",
+ "windowDays": 90,
+ "sources": {
+  "ema": {
+   "ok": true,
+   "items": 23
+  },
+  "fda": {
+   "ok": true,
+   "items": 18
+  },
+  "ctgov": {
+   "ok": true,
+   "items": 0
+  },
+  "pubmed": {
+   "ok": true,
+   "items": 6
+  },
+  "translation": {
+   "ok": true,
+   "provider": "DeepL",
+   "enabled": false,
+   "items": 0,
+   "charsSent": 0,
+   "pending": 70
+  }
+ }
+}

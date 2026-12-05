@@ -1,0 +1,180 @@
+{
+  "PrEP": {
+    "term": { "it": "PrEP", "en": "PrEP" },
+    "def": {
+      "it": "Profilassi pre-esposizione: farmaci antiretrovirali assunti da persone HIV-negative per ridurre il rischio di contrarre l'infezione.",
+      "en": "Pre-exposure prophylaxis: antiretroviral drugs taken by HIV-negative people to reduce the risk of acquiring the infection."
+    }
+  },
+  "capside": {
+    "term": { "it": "capside", "en": "capsid" },
+    "def": {
+      "it": "Involucro proteico che racchiude il genoma di un virus. Nell'HIV-1 protegge l'RNA virale e lo accompagna fino al nucleo della cellula infettata.",
+      "en": "Protein shell enclosing a virus genome. In HIV-1 it protects the viral RNA and escorts it to the nucleus of the infected cell."
+    }
+  },
+  "anni-persona": {
+    "term": { "it": "anni-persona", "en": "person-years" },
+    "def": {
+      "it": "Unità che somma il tempo di osservazione di tutti i partecipanti. Un'incidenza di 2 per 100 anni-persona significa circa 2 nuovi casi ogni 100 persone seguite per un anno.",
+      "en": "Unit that adds up the follow-up time of all participants. An incidence of 2 per 100 person-years means about 2 new cases for every 100 people followed for one year."
+    }
+  },
+  "ARIA": {
+    "term": { "it": "ARIA", "en": "ARIA" },
+    "def": {
+      "it": "Anomalie di imaging correlate all'amiloide: edema o versamento (ARIA-E) e microemorragie o depositi di emosiderina (ARIA-H) visibili alla risonanza magnetica. Sono un effetto noto degli anticorpi anti-amiloide e richiedono controlli RM programmati.",
+      "en": "Amyloid-related imaging abnormalities: oedema or effusion (ARIA-E) and microhaemorrhages or haemosiderin deposits (ARIA-H) seen on MRI. They are a known effect of anti-amyloid antibodies and require scheduled MRI monitoring."
+    },
+    "see": ["amiloide", "ApoE4"]
+  },
+  "amiloide": {
+    "term": { "it": "beta-amiloide", "en": "amyloid beta" },
+    "def": {
+      "it": "Frammento proteico che nell'Alzheimer si aggrega formando placche tra i neuroni. L'accumulo di placche è uno dei segni patologici che definiscono la malattia.",
+      "en": "Protein fragment that aggregates into plaques between neurons in Alzheimer's disease. Plaque build-up is one of the defining pathological features of the disease."
+    }
+  },
+  "N3pG": {
+    "term": { "it": "N3pG", "en": "N3pG" },
+    "def": {
+      "it": "Forma di beta-amiloide troncata all'estremità N-terminale e modificata in piroglutammato. È presente quasi solo nelle placche già formate, ed è il bersaglio di donanemab.",
+      "en": "Form of amyloid beta truncated at the N-terminus and modified to pyroglutamate. It is found almost only in established plaques and is donanemab's target."
+    },
+    "see": ["amiloide"]
+  },
+  "ApoE4": {
+    "term": { "it": "ApoE ε4", "en": "ApoE ε4" },
+    "def": {
+      "it": "Variante del gene dell'apolipoproteina E associata a maggior rischio di Alzheimer e di ARIA. Nella UE lecanemab e donanemab sono autorizzati solo per chi non porta la variante o ne porta una sola copia.",
+      "en": "Variant of the apolipoprotein E gene linked to higher risk of Alzheimer's disease and of ARIA. In the EU, lecanemab and donanemab are authorised only for people with no copy or one copy of the variant."
+    }
+  },
+  "CDR-SB": {
+    "term": { "it": "CDR-SB", "en": "CDR-SB" },
+    "def": {
+      "it": "Clinical Dementia Rating – Sum of Boxes: scala da 0 a 18 che valuta memoria, orientamento, giudizio e autonomia. Un aumento del punteggio indica peggioramento.",
+      "en": "Clinical Dementia Rating – Sum of Boxes: a 0–18 scale covering memory, orientation, judgement and daily function. A higher score means worse impairment."
+    }
+  },
+  "iADRS": {
+    "term": { "it": "iADRS", "en": "iADRS" },
+    "def": {
+      "it": "Integrated Alzheimer's Disease Rating Scale: combina cognizione (ADAS-Cog13) e autonomia quotidiana (ADCS-iADL). Un calo del punteggio indica peggioramento.",
+      "en": "Integrated Alzheimer's Disease Rating Scale: combines cognition (ADAS-Cog13) and daily function (ADCS-iADL). A lower score means worsening."
+    }
+  },
+  "HbA1c": {
+    "term": { "it": "HbA1c", "en": "HbA1c" },
+    "def": {
+      "it": "Emoglobina glicata: percentuale di emoglobina legata al glucosio. Riflette la glicemia media degli ultimi 2–3 mesi ed è l'endpoint standard negli studi sul diabete.",
+      "en": "Glycated haemoglobin: share of haemoglobin bound to glucose. It reflects average blood glucose over the past 2–3 months and is the standard endpoint in diabetes trials."
+    }
+  },
+  "GLP-1": {
+    "term": { "it": "agonista del recettore GLP-1", "en": "GLP-1 receptor agonist" },
+    "def": {
+      "it": "Farmaco che attiva il recettore del GLP-1, ormone intestinale che stimola l'insulina in modo glucosio-dipendente, rallenta lo svuotamento gastrico e riduce l'appetito.",
+      "en": "Drug that activates the receptor for GLP-1, a gut hormone that boosts insulin in a glucose-dependent way, slows gastric emptying and reduces appetite."
+    }
+  },
+  "piccola-molecola": {
+    "term": { "it": "piccola molecola", "en": "small molecule" },
+    "def": {
+      "it": "Farmaco a basso peso molecolare ottenuto per sintesi chimica. A differenza dei peptidi, spesso può essere assorbito per bocca senza particolari accorgimenti.",
+      "en": "Low-molecular-weight drug made by chemical synthesis. Unlike peptides, it can often be absorbed orally without special formulation."
+    }
+  },
+  "CHMP": {
+    "term": { "it": "CHMP", "en": "CHMP" },
+    "def": {
+      "it": "Comitato per i medicinali per uso umano dell'EMA. Esprime un parere scientifico; la decisione legale di autorizzazione nella UE spetta poi alla Commissione europea, di norma entro circa 67 giorni.",
+      "en": "The EMA's Committee for Medicinal Products for Human Use. It issues a scientific opinion; the legally binding EU authorisation is then granted by the European Commission, usually within about 67 days."
+    }
+  },
+  "approvazione-accelerata": {
+    "term": { "it": "approvazione accelerata", "en": "accelerated approval" },
+    "def": {
+      "it": "Percorso FDA per malattie gravi con bisogni non soddisfatti: l'approvazione si basa su un endpoint surrogato (es. tasso di risposta) e l'azienda deve confermare il beneficio clinico con studi successivi.",
+      "en": "FDA pathway for serious conditions with unmet needs: approval rests on a surrogate endpoint (e.g. response rate) and the company must confirm clinical benefit in later studies."
+    }
+  },
+  "autorizzazione-condizionata": {
+    "term": { "it": "autorizzazione condizionata", "en": "conditional marketing authorisation" },
+    "def": {
+      "it": "Autorizzazione UE concessa con dati meno completi del solito quando il beneficio della disponibilità immediata supera il rischio. Va rinnovata ogni anno finché l'azienda non fornisce i dati mancanti.",
+      "en": "EU authorisation granted on less complete data than usual when the benefit of immediate availability outweighs the risk. It is renewed yearly until the company provides the missing data."
+    }
+  },
+  "NRG1": {
+    "term": { "it": "fusione di NRG1", "en": "NRG1 fusion" },
+    "def": {
+      "it": "Riarrangiamento genetico raro in cui il gene della neuregulina 1 si fonde con un altro gene. La proteina prodotta attiva in modo continuo il recettore HER3 e spinge la crescita del tumore.",
+      "en": "Rare genetic rearrangement in which the neuregulin 1 gene fuses with another gene. The resulting protein continuously activates the HER3 receptor and drives tumour growth."
+    }
+  },
+  "bispecifico": {
+    "term": { "it": "anticorpo bispecifico", "en": "bispecific antibody" },
+    "def": {
+      "it": "Anticorpo ingegnerizzato con due bracci diversi, ognuno capace di legare un bersaglio distinto.",
+      "en": "Engineered antibody with two different arms, each able to bind a distinct target."
+    }
+  },
+  "ORR": {
+    "term": { "it": "tasso di risposta obiettiva", "en": "objective response rate" },
+    "def": {
+      "it": "Percentuale di pazienti in cui il tumore si riduce oltre una soglia definita (di solito con i criteri RECIST). È un endpoint surrogato, non misura direttamente la sopravvivenza.",
+      "en": "Share of patients whose tumour shrinks beyond a set threshold (usually by RECIST criteria). It is a surrogate endpoint and does not directly measure survival."
+    }
+  },
+  "CRISPR": {
+    "term": { "it": "CRISPR-Cas9", "en": "CRISPR-Cas9" },
+    "def": {
+      "it": "Sistema di editing genetico in cui un RNA guida porta l'enzima Cas9 a tagliare il DNA in un punto preciso. La riparazione del taglio può disattivare la sequenza bersaglio.",
+      "en": "Gene-editing system in which a guide RNA directs the Cas9 enzyme to cut DNA at a precise site. Repair of the cut can disable the target sequence."
+    }
+  },
+  "BCL11A": {
+    "term": { "it": "BCL11A", "en": "BCL11A" },
+    "def": {
+      "it": "Fattore di trascrizione che dopo la nascita spegne la produzione di emoglobina fetale. Disattivarne l'enhancer specifico dei globuli rossi riaccende l'HbF.",
+      "en": "Transcription factor that switches off fetal haemoglobin after birth. Disabling its red-cell-specific enhancer turns HbF back on."
+    },
+    "see": ["HbF"]
+  },
+  "HbF": {
+    "term": { "it": "emoglobina fetale (HbF)", "en": "fetal haemoglobin (HbF)" },
+    "def": {
+      "it": "Forma di emoglobina prevalente prima della nascita. Non polimerizza come l'emoglobina falciforme, quindi livelli elevati proteggono i globuli rossi dalla falcizzazione.",
+      "en": "Form of haemoglobin dominant before birth. It does not polymerise like sickle haemoglobin, so high levels protect red cells from sickling."
+    }
+  },
+  "VOC": {
+    "term": { "it": "crisi vaso-occlusive", "en": "vaso-occlusive crises" },
+    "def": {
+      "it": "Episodi dolorosi acuti dell'anemia falciforme, causati dall'ostruzione dei piccoli vasi da parte dei globuli rossi falcizzati.",
+      "en": "Acute painful episodes of sickle cell disease caused by sickled red cells blocking small blood vessels."
+    }
+  },
+  "mieloablativo": {
+    "term": { "it": "condizionamento mieloablativo", "en": "myeloablative conditioning" },
+    "def": {
+      "it": "Chemioterapia ad alte dosi (per exa-cel il busulfan) che elimina le cellule del midollo per far posto alle cellule staminali modificate. Comporta rischi propri, tra cui infertilità.",
+      "en": "High-dose chemotherapy (busulfan for exa-cel) that clears the bone marrow to make room for the modified stem cells. It carries its own risks, including infertility."
+    }
+  },
+  "endpoint-primario": {
+    "term": { "it": "endpoint primario", "en": "primary endpoint" },
+    "def": {
+      "it": "La misura principale, decisa prima dell'inizio dello studio, su cui si giudica se il farmaco ha funzionato.",
+      "en": "The main outcome, fixed before the trial starts, used to judge whether the drug worked."
+    }
+  },
+  "boxed-warning": {
+    "term": { "it": "avvertenza in riquadro", "en": "boxed warning" },
+    "def": {
+      "it": "L'avvertenza più severa del foglietto illustrativo FDA, stampata in un riquadro all'inizio, per rischi gravi o potenzialmente mortali.",
+      "en": "The strictest warning in FDA prescribing information, printed in a box at the top, for serious or life-threatening risks."
+    }
+  }
+}

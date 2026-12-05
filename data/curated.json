@@ -1,0 +1,551 @@
+{
+  "_note": "Contenuti editoriali. Ogni numero è stato controllato sulla fonte primaria indicata (abstract PubMed, dataset EMA, openFDA, ClinicalTrials.gov) il 2026-12-05.",
+  "items": [
+    {
+      "id": "2026-10-orforglipron-chmp",
+      "type": "opinion",
+      "date": "2026-10-15",
+      "authority": "EMA",
+      "areas": ["metabolic"],
+      "drugs": ["orforglipron"],
+      "companies": ["Eli Lilly"],
+      "keys": ["ema:orforglipron:opinion:2026-10-15", "fda:orforglipron:2026-04-01"],
+      "tag": { "it": "Parere positivo CHMP", "en": "Positive CHMP opinion" },
+      "title": {
+        "it": "Orforglipron (Foundayo): parere positivo dell'EMA per obesità e diabete di tipo 2",
+        "en": "Orforglipron (Foundayo): positive EMA opinion for obesity and type 2 diabetes"
+      },
+      "summary": {
+        "it": "Il primo agonista del GLP-1 a piccola molecola in compressa si avvicina all'autorizzazione europea, dopo l'approvazione FDA di aprile 2026.",
+        "en": "The first small-molecule GLP-1 agonist in tablet form moves towards EU authorisation, after FDA approval in April 2026."
+      },
+      "brief": {
+        "it": [
+          "Il [[CHMP]] dell'EMA ha espresso parere positivo il 15 ottobre 2026; la decisione finale spetta alla Commissione europea.",
+          "Indicazione nella scheda EMA: trattamento dell'obesità e del diabete di tipo 2 negli adulti.",
+          "Negli USA la FDA lo ha approvato il 1° aprile 2026 per la gestione del peso (NDA 220934)."
+        ],
+        "en": [
+          "The EMA's [[CHMP]] adopted a positive opinion on 15 October 2026; the final decision rests with the European Commission.",
+          "Indication on the EMA record: treatment of obesity and type 2 diabetes in adults.",
+          "In the US, the FDA approved it on 1 April 2026 for weight management (NDA 220934)."
+        ]
+      },
+      "explain": {
+        "simple": {
+          "it": [
+            "Orforglipron è un farmaco in compressa che imita il GLP-1, un ormone intestinale che aiuta a controllare la glicemia e riduce l'appetito.",
+            "Farmaci con questo meccanismo esistono già, ma quasi tutti sono iniezioni. Orforglipron è invece una [[piccola-molecola|piccola molecola]], pensata per essere assorbita per bocca una volta al giorno.",
+            "Nello studio ACHIEVE-1, su adulti con diabete di tipo 2 agli inizi, dopo 40 settimane la glicemia media ([[HbA1c]]) è scesa di 1,2–1,5 punti percentuali, contro 0,4 con placebo."
+          ],
+          "en": [
+            "Orforglipron is a tablet that mimics GLP-1, a gut hormone that helps control blood sugar and reduces appetite.",
+            "Drugs with this mechanism already exist, but almost all are injections. Orforglipron is a [[piccola-molecola|small molecule]], designed to be absorbed orally once a day.",
+            "In the ACHIEVE-1 trial in adults with early type 2 diabetes, average blood sugar ([[HbA1c]]) fell by 1.2–1.5 percentage points after 40 weeks, versus 0.4 with placebo."
+          ]
+        },
+        "technical": {
+          "it": [
+            "Orforglipron è un [[GLP-1|agonista del recettore GLP-1]] non peptidico, somministrato per via orale una volta al giorno. Secondo il foglietto FDA lega e attiva il recettore umano del GLP-1, presente anche nelle aree cerebrali che regolano appetito e introito calorico.",
+            "## Lo studio ACHIEVE-1",
+            "Studio di Fase 3, randomizzato e controllato con placebo, in 559 adulti con diabete di tipo 2 in fase iniziale trattato solo con dieta ed esercizio (HbA1c media basale 8,0%). L'[[endpoint-primario|endpoint primario]] era la variazione di HbA1c alla settimana 40.",
+            "Differenza rispetto al placebo: −0,83 (3 mg), −1,06 (12 mg) e −1,07 punti percentuali (36 mg), p<0,001 per tutte le dosi; HbA1c finale 6,5–6,7%. Il peso è sceso del 4,5%, 5,8% e 7,6% rispettivamente, contro l'1,7% con placebo.",
+            "Gli eventi avversi più comuni sono stati gastrointestinali, lievi o moderati, concentrati nella fase di aumento della dose; nessun episodio di ipoglicemia grave. Interruzioni per eventi avversi: 4,4–7,8% con orforglipron, 1,4% con placebo.",
+            "## Stato regolatorio",
+            "FDA: approvato il 1° aprile 2026 (NDA 220934) per ridurre il peso e mantenerne la riduzione in adulti con obesità, o sovrappeso con almeno una comorbilità. EMA: parere positivo del CHMP il 15 ottobre 2026, in attesa della decisione della Commissione europea."
+          ],
+          "en": [
+            "Orforglipron is a non-peptide [[GLP-1|GLP-1 receptor agonist]] taken orally once daily. According to the FDA label it binds to and activates the human GLP-1 receptor, which is also present in brain regions that regulate appetite and caloric intake.",
+            "## The ACHIEVE-1 trial",
+            "Phase 3, randomised, placebo-controlled trial in 559 adults with early type 2 diabetes managed with diet and exercise alone (mean baseline HbA1c 8.0%). The [[endpoint-primario|primary endpoint]] was the change in HbA1c at week 40.",
+            "Difference versus placebo: −0.83 (3 mg), −1.06 (12 mg) and −1.07 percentage points (36 mg), P<0.001 for all doses; final HbA1c 6.5–6.7%. Body weight fell by 4.5%, 5.8% and 7.6% respectively, versus 1.7% with placebo.",
+            "The most common adverse events were mild-to-moderate gastrointestinal events, mostly during dose escalation; no severe hypoglycaemia. Discontinuation due to adverse events: 4.4–7.8% with orforglipron, 1.4% with placebo.",
+            "## Regulatory status",
+            "FDA: approved on 1 April 2026 (NDA 220934) to reduce excess body weight and maintain weight reduction in adults with obesity, or overweight with at least one comorbidity. EMA: positive CHMP opinion on 15 October 2026, awaiting the European Commission decision."
+          ]
+        }
+      },
+      "facts": [
+        { "k": { "it": "Studio", "en": "Trial" }, "v": "ACHIEVE-1" },
+        { "k": { "it": "Disegno", "en": "Design" }, "v": { "it": "Fase 3 vs placebo, 40 sett.", "en": "Phase 3 vs placebo, 40 wk" } },
+        { "k": { "it": "Partecipanti", "en": "Participants" }, "v": "559" },
+        { "k": { "it": "Registro", "en": "Registry" }, "v": "NCT05971940" }
+      ],
+      "charts": [
+        {
+          "title": { "it": "Variazione di HbA1c a 40 settimane", "en": "Change in HbA1c at week 40" },
+          "unit": { "it": "punti percentuali rispetto al basale (8,0%)", "en": "percentage points from baseline (8.0%)" },
+          "digits": 2,
+          "bars": [
+            { "label": { "it": "Placebo", "en": "Placebo" }, "value": -0.41 },
+            { "label": "Orforglipron 3 mg", "value": -1.24, "highlight": true },
+            { "label": "Orforglipron 12 mg", "value": -1.47, "highlight": true },
+            { "label": "Orforglipron 36 mg", "value": -1.48, "highlight": true }
+          ],
+          "note": { "it": "Barre più lunghe = riduzione maggiore. Fonte: Rosenstock J et al., N Engl J Med 2025.", "en": "Longer bars = larger reduction. Source: Rosenstock J et al., N Engl J Med 2025." }
+        },
+        {
+          "title": { "it": "Variazione del peso a 40 settimane", "en": "Change in body weight at week 40" },
+          "unit": { "it": "% rispetto al basale", "en": "% from baseline" },
+          "digits": 1,
+          "suffix": "%",
+          "bars": [
+            { "label": { "it": "Placebo", "en": "Placebo" }, "value": -1.7 },
+            { "label": "Orforglipron 3 mg", "value": -4.5, "highlight": true },
+            { "label": "Orforglipron 12 mg", "value": -5.8, "highlight": true },
+            { "label": "Orforglipron 36 mg", "value": -7.6, "highlight": true }
+          ],
+          "note": { "it": "Fonte: Rosenstock J et al., N Engl J Med 2025 (ACHIEVE-1).", "en": "Source: Rosenstock J et al., N Engl J Med 2025 (ACHIEVE-1)." }
+        }
+      ],
+      "sources": [
+        { "name": "EMA", "detail": { "it": "Foundayo · scheda del medicinale", "en": "Foundayo · medicine overview" }, "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/foundayo" },
+        { "name": "FDA", "detail": { "it": "Drugs@FDA · NDA 220934", "en": "Drugs@FDA · NDA 220934" }, "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934" },
+        { "name": "NEJM", "detail": { "it": "Rosenstock J et al. · 2025 · PubMed 40544435", "en": "Rosenstock J et al. · 2025 · PubMed 40544435" }, "url": "https://pubmed.ncbi.nlm.nih.gov/40544435/" },
+        { "name": "ClinicalTrials.gov", "detail": "NCT05971940", "url": "https://clinicaltrials.gov/study/NCT05971940" }
+      ]
+    },
+    {
+      "id": "2025-06-lenacapavir-fda",
+      "type": "approval",
+      "date": "2025-06-18",
+      "authority": "FDA",
+      "areas": ["infectious"],
+      "drugs": ["lenacapavir"],
+      "companies": ["Gilead Sciences"],
+      "keys": ["fda:lenacapavir:2025-06-18", "ema:lenacapavir:authorisation:2025-08-25", "ema:lenacapavir:opinion:2025-07-24"],
+      "tag": { "it": "Approvazione FDA", "en": "FDA approval" },
+      "title": {
+        "it": "Lenacapavir (Yeztugo) approvato dalla FDA come PrEP con due iniezioni l'anno",
+        "en": "FDA approves lenacapavir (Yeztugo) as twice-yearly HIV PrEP"
+      },
+      "summary": {
+        "it": "Primo inibitore del capside di HIV-1 autorizzato per la prevenzione: nello studio PURPOSE 1 nessuna infezione tra le 2.134 partecipanti trattate.",
+        "en": "The first HIV-1 capsid inhibitor approved for prevention: in the PURPOSE 1 trial, no infections among the 2,134 participants who received it."
+      },
+      "brief": {
+        "it": [
+          "Iniezione sottocutanea ogni 6 mesi, dopo una fase iniziale che combina iniezione e compresse.",
+          "Nello studio PURPOSE 1: 0 infezioni da HIV nel gruppo lenacapavir.",
+          "Nella UE è autorizzato dal 25 agosto 2025 con il nome Yeytuo."
+        ],
+        "en": [
+          "Subcutaneous injection every 6 months, after an initiation phase combining injection and tablets.",
+          "In the PURPOSE 1 trial: 0 HIV infections in the lenacapavir group.",
+          "In the EU it has been authorised since 25 August 2025 under the name Yeytuo."
+        ]
+      },
+      "explain": {
+        "simple": {
+          "it": [
+            "L'HIV si può prevenire con farmaci presi prima di un possibile contatto: è la [[PrEP]]. Finora la forma più diffusa era una compressa al giorno, che però protegge solo se presa con regolarità.",
+            "Lenacapavir si somministra con un'iniezione sotto la pelle due volte l'anno. Agisce sul [[capside]], il guscio che protegge il materiale genetico del virus, e blocca diversi passaggi del suo ciclo di vita.",
+            "Nello studio PURPOSE 1, su oltre 5.000 ragazze e giovani donne in Sudafrica e Uganda, nessuna delle partecipanti che ricevevano lenacapavir ha contratto l'HIV."
+          ],
+          "en": [
+            "HIV can be prevented with drugs taken before possible exposure: this is [[PrEP]]. Until now the most common form was a daily pill, which only protects if taken regularly.",
+            "Lenacapavir is given as an injection under the skin twice a year. It acts on the [[capside|capsid]], the shell protecting the virus's genetic material, and blocks several steps of its life cycle.",
+            "In the PURPOSE 1 trial of more than 5,000 adolescent girls and young women in South Africa and Uganda, none of those receiving lenacapavir acquired HIV."
+          ]
+        },
+        "technical": {
+          "it": [
+            "Lenacapavir è il primo inibitore del [[capside]] di HIV-1: lega le interfacce tra le subunità proteiche del capside e interferisce con più fasi del ciclo replicativo, dal trasporto nel nucleo all'assemblaggio e al rilascio di nuove particelle virali.",
+            "## PURPOSE 1",
+            "Studio di Fase 3, in doppio cieco, randomizzato 2:2:1 tra lenacapavir sottocutaneo ogni 26 settimane, F/TAF orale quotidiano e F/TDF orale quotidiano (controllo attivo), su 5.338 adolescenti e giovani donne inizialmente HIV-negative.",
+            "Incidenza di HIV: 0 infezioni su 2.134 con lenacapavir (0 per 100 [[anni-persona]]; IC 95% 0,00–0,19), 39 su 2.136 con F/TAF (2,02) e 16 su 1.068 con F/TDF (1,69), contro un'incidenza di fondo stimata di 2,41. Con lenacapavir l'incidenza è risultata significativamente inferiore sia a quella di fondo sia a quella con F/TDF (p<0,001). L'aderenza ai regimi orali è stata bassa.",
+            "Reazioni nel sito di iniezione più frequenti con lenacapavir (68,8%) che con l'iniezione di placebo (34,9%); 4 partecipanti (0,2%) hanno interrotto per questo motivo.",
+            "Lo studio PURPOSE 2 (NCT04925752) ha valutato lo stesso regime in uomini cisgender e persone transgender e di genere non binario."
+          ],
+          "en": [
+            "Lenacapavir is the first HIV-1 [[capside|capsid]] inhibitor: it binds the interfaces between capsid protein subunits and interferes with several steps of replication, from nuclear import to assembly and release of new virions.",
+            "## PURPOSE 1",
+            "Phase 3, double-blind trial randomising 5,338 initially HIV-negative adolescent girls and young women 2:2:1 to subcutaneous lenacapavir every 26 weeks, daily oral F/TAF, or daily oral F/TDF (active control).",
+            "HIV incidence: 0 infections among 2,134 on lenacapavir (0 per 100 [[anni-persona|person-years]]; 95% CI 0.00–0.19), 39 among 2,136 on F/TAF (2.02) and 16 among 1,068 on F/TDF (1.69), against an estimated background incidence of 2.41. Incidence with lenacapavir was significantly lower than both background and F/TDF (P<0.001). Adherence to oral regimens was low.",
+            "Injection-site reactions were more common with lenacapavir (68.8%) than with placebo injection (34.9%); 4 participants (0.2%) discontinued for this reason.",
+            "The PURPOSE 2 trial (NCT04925752) tested the same regimen in cisgender men and transgender and gender-nonbinary people."
+          ]
+        }
+      },
+      "facts": [
+        { "k": { "it": "Studio", "en": "Trial" }, "v": "PURPOSE 1" },
+        { "k": { "it": "Disegno", "en": "Design" }, "v": { "it": "Fase 3, doppio cieco", "en": "Phase 3, double-blind" } },
+        { "k": { "it": "Partecipanti", "en": "Participants" }, "v": { "it": "5.338", "en": "5,338" } },
+        { "k": { "it": "Registro", "en": "Registry" }, "v": "NCT04994509" }
+      ],
+      "charts": [
+        {
+          "title": { "it": "Incidenza di HIV nello studio PURPOSE 1", "en": "HIV incidence in the PURPOSE 1 trial" },
+          "unit": { "it": "infezioni per 100 anni-persona", "en": "infections per 100 person-years" },
+          "digits": 2,
+          "bars": [
+            { "label": "Lenacapavir", "value": 0, "display": "0", "highlight": true },
+            { "label": { "it": "F/TDF orale quotidiano", "en": "Daily oral F/TDF" }, "value": 1.69 },
+            { "label": { "it": "F/TAF orale quotidiano", "en": "Daily oral F/TAF" }, "value": 2.02 },
+            { "label": { "it": "Incidenza di fondo stimata", "en": "Estimated background incidence" }, "value": 2.41 }
+          ],
+          "note": { "it": "Fonte: Bekker LG et al., N Engl J Med 2024.", "en": "Source: Bekker LG et al., N Engl J Med 2024." }
+        }
+      ],
+      "sources": [
+        { "name": "FDA", "detail": { "it": "Drugs@FDA · Yeztugo", "en": "Drugs@FDA · Yeztugo" }, "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=BasicSearch.process" },
+        { "name": "NEJM", "detail": { "it": "Bekker LG et al. · 2024 · PubMed 39046157", "en": "Bekker LG et al. · 2024 · PubMed 39046157" }, "url": "https://pubmed.ncbi.nlm.nih.gov/39046157/" },
+        { "name": "ClinicalTrials.gov", "detail": "NCT04994509 · PURPOSE 1", "url": "https://clinicaltrials.gov/study/NCT04994509" },
+        { "name": "EMA", "detail": { "it": "Yeytuo · scheda del medicinale", "en": "Yeytuo · medicine overview" }, "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/yeytuo" }
+      ]
+    },
+    {
+      "id": "2025-04-lecanemab-ec",
+      "type": "approval",
+      "date": "2025-04-15",
+      "authority": "EMA",
+      "areas": ["neurology"],
+      "drugs": ["lecanemab"],
+      "companies": ["Eisai", "Biogen"],
+      "keys": ["ema:lecanemab:authorisation:2025-04-15", "ema:lecanemab:opinion:2024-11-14"],
+      "tag": { "it": "Autorizzazione UE", "en": "EU authorisation" },
+      "title": {
+        "it": "Lecanemab (Leqembi) autorizzato nell'Unione europea per l'Alzheimer precoce",
+        "en": "Lecanemab (Leqembi) authorised in the EU for early Alzheimer's disease"
+      },
+      "summary": {
+        "it": "Autorizzazione limitata ai pazienti con al massimo una copia della variante ApoE ε4, per ridurre il rischio di ARIA.",
+        "en": "Authorisation limited to patients with at most one copy of the ApoE ε4 variant, to reduce the risk of ARIA."
+      },
+      "brief": {
+        "it": [
+          "Indicato nel decadimento cognitivo lieve e nella demenza lieve da Alzheimer con patologia amiloide confermata.",
+          "Solo per pazienti [[ApoE4|ApoE ε4]] non portatori o eterozigoti.",
+          "Parere del CHMP: 14 novembre 2024 · decisione della Commissione: 15 aprile 2025."
+        ],
+        "en": [
+          "Indicated for mild cognitive impairment and mild dementia due to Alzheimer's disease with confirmed amyloid pathology.",
+          "Only for [[ApoE4|ApoE ε4]] non-carriers or heterozygotes.",
+          "CHMP opinion: 14 November 2024 · Commission decision: 15 April 2025."
+        ]
+      },
+      "explain": {
+        "simple": {
+          "it": [
+            "Nell'Alzheimer una proteina, la [[amiloide|beta-amiloide]], si accumula nel cervello formando placche. Lecanemab è un anticorpo che riconosce gli aggregati di questa proteina e ne favorisce la rimozione.",
+            "Nello studio principale ha rallentato il peggioramento di memoria e autonomia rispetto al placebo in 18 mesi: un effetto moderato, non una guarigione.",
+            "Può causare gonfiore o piccoli sanguinamenti nel cervello ([[ARIA]]), più frequenti in chi ha due copie della variante genetica ApoE ε4. Per questo nella UE è autorizzato solo per chi ne ha al massimo una."
+          ],
+          "en": [
+            "In Alzheimer's disease a protein, [[amiloide|amyloid beta]], builds up in the brain as plaques. Lecanemab is an antibody that recognises clumps of this protein and helps clear them.",
+            "In the main trial it slowed the decline in memory and daily function compared with placebo over 18 months: a moderate effect, not a cure.",
+            "It can cause swelling or small bleeds in the brain ([[ARIA]]), more often in people with two copies of the ApoE ε4 gene variant. That is why in the EU it is authorised only for people with at most one."
+          ]
+        },
+        "technical": {
+          "it": [
+            "Lecanemab è un anticorpo monoclonale IgG1 umanizzato diretto contro forme aggregate solubili (protofibrille) e insolubili di [[amiloide|beta-amiloide]].",
+            "## Clarity AD",
+            "Studio di Fase 3 su 1.795 partecipanti con Alzheimer precoce (898 lecanemab, 897 placebo; CDR-SB basale circa 3,2). A 18 mesi la variazione media aggiustata del [[CDR-SB]] è stata 1,21 con lecanemab e 1,66 con placebo (differenza −0,45; IC 95% da −0,67 a −0,23; p<0,001). Nel sottostudio PET (698 partecipanti) il carico amiloide si è ridotto di 59,1 centiloidi in più rispetto al placebo.",
+            "Reazioni da infusione nel 26,4% e [[ARIA]] con edema o versamento nel 12,6% dei pazienti trattati.",
+            "## Stato regolatorio",
+            "UE: parere positivo del [[CHMP]] il 14 novembre 2024, autorizzazione della Commissione europea il 15 aprile 2025, limitata ai pazienti ApoE ε4 non portatori o eterozigoti. USA: approvazione accelerata FDA il 6 gennaio 2023 (BLA 761269); una seconda domanda di autorizzazione (BLA 761375, formulazione con autoiniettore) è stata approvata il 29 agosto 2025."
+          ],
+          "en": [
+            "Lecanemab is a humanised IgG1 monoclonal antibody directed against aggregated soluble (protofibrils) and insoluble forms of [[amiloide|amyloid beta]].",
+            "## Clarity AD",
+            "Phase 3 trial in 1,795 participants with early Alzheimer's disease (898 lecanemab, 897 placebo; baseline CDR-SB about 3.2). At 18 months the adjusted mean change in [[CDR-SB]] was 1.21 with lecanemab and 1.66 with placebo (difference −0.45; 95% CI −0.67 to −0.23; P<0.001). In the PET substudy (698 participants) amyloid burden fell by 59.1 centiloids more than with placebo.",
+            "Infusion-related reactions in 26.4% and [[ARIA]] with oedema or effusion in 12.6% of treated patients.",
+            "## Regulatory status",
+            "EU: positive [[CHMP]] opinion on 14 November 2024 and European Commission authorisation on 15 April 2025, limited to ApoE ε4 non-carriers or heterozygotes. US: FDA accelerated approval on 6 January 2023 (BLA 761269); a second application (BLA 761375, autoinjector formulation) was approved on 29 August 2025."
+          ]
+        }
+      },
+      "facts": [
+        { "k": { "it": "Studio", "en": "Trial" }, "v": "Clarity AD" },
+        { "k": { "it": "Disegno", "en": "Design" }, "v": { "it": "Fase 3 vs placebo, 18 mesi", "en": "Phase 3 vs placebo, 18 mo" } },
+        { "k": { "it": "Partecipanti", "en": "Participants" }, "v": { "it": "1.795", "en": "1,795" } },
+        { "k": { "it": "Registro", "en": "Registry" }, "v": "NCT03887455" }
+      ],
+      "charts": [
+        {
+          "title": { "it": "Peggioramento al CDR-SB a 18 mesi", "en": "Worsening on CDR-SB at 18 months" },
+          "unit": { "it": "variazione media dal basale · valori più alti = peggio", "en": "mean change from baseline · higher = worse" },
+          "digits": 2,
+          "bars": [
+            { "label": { "it": "Placebo", "en": "Placebo" }, "value": 1.66 },
+            { "label": "Lecanemab", "value": 1.21, "highlight": true }
+          ],
+          "note": { "it": "Differenza −0,45 (IC 95% da −0,67 a −0,23). Fonte: van Dyck CH et al., N Engl J Med 2023.", "en": "Difference −0.45 (95% CI −0.67 to −0.23). Source: van Dyck CH et al., N Engl J Med 2023." }
+        }
+      ],
+      "warning": {
+        "it": "Gli anticorpi anti-amiloide possono causare [[ARIA]], di solito asintomatiche ma talvolta gravi. Sono richieste risonanze magnetiche prima e durante il trattamento.",
+        "en": "Anti-amyloid antibodies can cause [[ARIA]], usually asymptomatic but sometimes serious. MRI scans are required before and during treatment."
+      },
+      "sources": [
+        { "name": "EMA", "detail": { "it": "Leqembi · scheda del medicinale", "en": "Leqembi · medicine overview" }, "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/leqembi" },
+        { "name": "NEJM", "detail": { "it": "van Dyck CH et al. · 2023 · PubMed 36449413", "en": "van Dyck CH et al. · 2023 · PubMed 36449413" }, "url": "https://pubmed.ncbi.nlm.nih.gov/36449413/" },
+        { "name": "ClinicalTrials.gov", "detail": "NCT03887455 · Clarity AD", "url": "https://clinicaltrials.gov/study/NCT03887455" },
+        { "name": "FDA", "detail": { "it": "Drugs@FDA · BLA 761269", "en": "Drugs@FDA · BLA 761269" }, "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761269" }
+      ]
+    },
+    {
+      "id": "2024-12-zenocutuzumab-fda",
+      "type": "approval",
+      "date": "2024-12-04",
+      "authority": "FDA",
+      "areas": ["oncology", "rare"],
+      "drugs": ["zenocutuzumab"],
+      "companies": ["Merus"],
+      "keys": ["fda:zenocutuzumab:2024-12-04"],
+      "tag": { "it": "Approvazione accelerata FDA", "en": "FDA accelerated approval" },
+      "title": {
+        "it": "Zenocutuzumab (Bizengri) approvato per i tumori con fusione di NRG1",
+        "en": "Zenocutuzumab (Bizengri) approved for NRG1 fusion-positive cancers"
+      },
+      "summary": {
+        "it": "Un anticorpo bispecifico HER2×HER3 per tumori del polmone e del pancreas con una rara alterazione genetica.",
+        "en": "A HER2×HER3 bispecific antibody for lung and pancreatic cancers carrying a rare genetic alteration."
+      },
+      "brief": {
+        "it": [
+          "[[approvazione-accelerata|Approvazione accelerata]]: il beneficio clinico va confermato da studi successivi.",
+          "Per adulti con NSCLC o adenocarcinoma pancreatico avanzati con [[NRG1|fusione di NRG1]], in progressione dopo terapia sistemica.",
+          "Il foglietto FDA aggiornato include anche il colangiocarcinoma con fusione di NRG1."
+        ],
+        "en": [
+          "[[approvazione-accelerata|Accelerated approval]]: clinical benefit must be confirmed in later studies.",
+          "For adults with advanced NSCLC or pancreatic adenocarcinoma with an [[NRG1|NRG1 fusion]], progressing after systemic therapy.",
+          "The updated FDA label also includes NRG1 fusion-positive cholangiocarcinoma."
+        ]
+      },
+      "explain": {
+        "simple": {
+          "it": [
+            "Alcuni tumori nascono da un errore genetico raro: due geni si fondono e producono una proteina, la neuregulina, che dà alle cellule un segnale continuo di crescita attraverso i recettori HER2 e HER3.",
+            "Zenocutuzumab è un [[bispecifico|anticorpo bispecifico]]: con un braccio si aggancia a HER2, con l'altro impedisce alla neuregulina di attivare HER3, spegnendo il segnale.",
+            "Per sapere se il farmaco è adatto serve un test genetico sul tumore che cerchi la fusione di NRG1."
+          ],
+          "en": [
+            "Some cancers arise from a rare genetic error: two genes fuse and produce a protein, neuregulin, that gives cells a constant growth signal through the HER2 and HER3 receptors.",
+            "Zenocutuzumab is a [[bispecifico|bispecific antibody]]: one arm docks onto HER2, the other stops neuregulin from activating HER3, switching the signal off.",
+            "Whether the drug is suitable depends on a genetic test of the tumour looking for an NRG1 fusion."
+          ]
+        },
+        "technical": {
+          "it": [
+            "Zenocutuzumab-zbco è un anticorpo bispecifico che lega i domini extracellulari di HER2 e HER3, inibisce la dimerizzazione HER2:HER3 e impedisce il legame di NRG1 a HER3, riducendo il segnale lungo la via PI3K–AKT–mTOR. Media inoltre citotossicità cellulare anticorpo-dipendente (ADCC).",
+            "## Lo studio eNRGy",
+            "Studio di Fase 2 a braccio singolo su 204 pazienti con 12 tipi di tumore con fusione di NRG1. Tra i 158 valutabili il [[ORR|tasso di risposta obiettiva]] è stato del 30% (IC 95% 23–37), con durata mediana della risposta di 11,1 mesi: 29% nel NSCLC (27/93) e 42% nel tumore del pancreas (15/36). Sopravvivenza libera da progressione mediana: 6,8 mesi.",
+            "Eventi avversi prevalentemente di grado 1–2; i più comuni correlati al farmaco: diarrea (18%), affaticamento (12%), nausea (11%). Reazioni da infusione nel 14%.",
+            "I valori riportati nel foglietto FDA possono differire da quelli della pubblicazione, perché si riferiscono a sottopopolazioni e date di analisi diverse."
+          ],
+          "en": [
+            "Zenocutuzumab-zbco is a bispecific antibody that binds the extracellular domains of HER2 and HER3, inhibits HER2:HER3 dimerisation and prevents NRG1 binding to HER3, reducing signalling through the PI3K–AKT–mTOR pathway. It also mediates antibody-dependent cellular cytotoxicity (ADCC).",
+            "## The eNRGy trial",
+            "Single-arm phase 2 trial in 204 patients with 12 NRG1 fusion-positive tumour types. Among 158 evaluable patients the [[ORR|objective response rate]] was 30% (95% CI 23–37), with a median duration of response of 11.1 months: 29% in NSCLC (27/93) and 42% in pancreatic cancer (15/36). Median progression-free survival: 6.8 months.",
+            "Adverse events were mainly grade 1–2; the most common drug-related ones were diarrhoea (18%), fatigue (12%) and nausea (11%). Infusion-related reactions in 14%.",
+            "Figures in the FDA label may differ from the publication because they refer to different subpopulations and data cut-offs."
+          ]
+        }
+      },
+      "facts": [
+        { "k": { "it": "Studio", "en": "Trial" }, "v": "eNRGy" },
+        { "k": { "it": "Disegno", "en": "Design" }, "v": { "it": "Fase 2, braccio singolo", "en": "Phase 2, single arm" } },
+        { "k": { "it": "Pazienti trattati", "en": "Patients treated" }, "v": "204" },
+        { "k": { "it": "Registro", "en": "Registry" }, "v": "NCT02912949" }
+      ],
+      "charts": [
+        {
+          "title": { "it": "Tasso di risposta obiettiva nello studio eNRGy", "en": "Objective response rate in the eNRGy trial" },
+          "unit": { "it": "% dei pazienti valutabili", "en": "% of evaluable patients" },
+          "suffix": "%",
+          "max": 100,
+          "bars": [
+            { "label": { "it": "Tutti i tumori (n=158)", "en": "All tumours (n=158)" }, "value": 30, "highlight": true },
+            { "label": "NSCLC (n=93)", "value": 29, "highlight": true },
+            { "label": { "it": "Pancreas (n=36)", "en": "Pancreas (n=36)" }, "value": 42, "highlight": true }
+          ],
+          "note": { "it": "Studio senza gruppo di controllo. Fonte: Schram AM et al., N Engl J Med 2025.", "en": "Trial without a control group. Source: Schram AM et al., N Engl J Med 2025." }
+        }
+      ],
+      "warning": {
+        "it": "[[boxed-warning|Avvertenza in riquadro]]: tossicità embrio-fetale. È necessaria una contraccezione efficace durante il trattamento.",
+        "en": "[[boxed-warning|Boxed warning]]: embryo-fetal toxicity. Effective contraception is required during treatment."
+      },
+      "sources": [
+        { "name": "FDA", "detail": { "it": "Drugs@FDA · BLA 761352", "en": "Drugs@FDA · BLA 761352" }, "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761352" },
+        { "name": "NEJM", "detail": { "it": "Schram AM et al. · 2025 · PubMed 39908431", "en": "Schram AM et al. · 2025 · PubMed 39908431" }, "url": "https://pubmed.ncbi.nlm.nih.gov/39908431/" },
+        { "name": "ClinicalTrials.gov", "detail": "NCT02912949 · eNRGy", "url": "https://clinicaltrials.gov/study/NCT02912949" }
+      ]
+    },
+    {
+      "id": "2024-07-donanemab-fda",
+      "type": "approval",
+      "date": "2024-07-02",
+      "authority": "FDA",
+      "areas": ["neurology"],
+      "drugs": ["donanemab"],
+      "companies": ["Eli Lilly"],
+      "keys": ["fda:donanemab:2024-07-02", "ema:donanemab:authorisation:2025-09-24", "ema:donanemab:opinion:2025-07-24"],
+      "tag": { "it": "Approvazione FDA", "en": "FDA approval" },
+      "title": {
+        "it": "Donanemab (Kisunla) approvato dalla FDA per l'Alzheimer sintomatico precoce",
+        "en": "FDA approves donanemab (Kisunla) for early symptomatic Alzheimer's disease"
+      },
+      "summary": {
+        "it": "Anticorpo contro le placche amiloidi consolidate, con la possibilità di sospendere la terapia quando le placche sono state rimosse.",
+        "en": "An antibody against established amyloid plaques, with the option to stop treatment once plaques have been cleared."
+      },
+      "brief": {
+        "it": [
+          "Infusione endovenosa ogni 4 settimane.",
+          "Si può valutare la sospensione quando la PET mostra placche ridotte a livelli minimi.",
+          "Nella UE è autorizzato dal 24 settembre 2025, solo per pazienti [[ApoE4|ApoE ε4]] non portatori o eterozigoti."
+        ],
+        "en": [
+          "Intravenous infusion every 4 weeks.",
+          "Stopping can be considered once PET shows plaques reduced to minimal levels.",
+          "In the EU it has been authorised since 24 September 2025, only for [[ApoE4|ApoE ε4]] non-carriers or heterozygotes."
+        ]
+      },
+      "explain": {
+        "simple": {
+          "it": [
+            "Come altri anticorpi per l'Alzheimer, donanemab aiuta a eliminare dal cervello le placche di [[amiloide|beta-amiloide]]. La particolarità è il bersaglio: una forma della proteina, chiamata [[N3pG]], presente quasi solo nelle placche già formate.",
+            "Nello studio TRAILBLAZER-ALZ 2 ha rallentato il declino di memoria e autonomia rispetto al placebo in 76 settimane. Il trattamento può essere sospeso una volta rimosse le placche.",
+            "Il rischio principale sono le [[ARIA]]: gonfiore o microemorragie nel cervello, da tenere sotto controllo con risonanze magnetiche."
+          ],
+          "en": [
+            "Like other Alzheimer's antibodies, donanemab helps clear [[amiloide|amyloid beta]] plaques from the brain. What sets it apart is the target: a form of the protein called [[N3pG]], found almost only in established plaques.",
+            "In the TRAILBLAZER-ALZ 2 trial it slowed the decline in memory and daily function compared with placebo over 76 weeks. Treatment can be stopped once plaques are cleared.",
+            "The main risk is [[ARIA]]: swelling or microbleeds in the brain, monitored with MRI scans."
+          ]
+        },
+        "technical": {
+          "it": [
+            "Donanemab-azbt è un anticorpo monoclonale IgG1 umanizzato diretto contro la beta-amiloide insolubile troncata all'N-terminale in forma di piroglutammato ([[N3pG]]).",
+            "## TRAILBLAZER-ALZ 2",
+            "Studio di Fase 3, randomizzato e controllato con placebo, su 1.736 partecipanti con Alzheimer sintomatico precoce e patologia amiloide e tau confermata (68,1% con tau bassa/intermedia). [[endpoint-primario|Endpoint primario]]: variazione dell'[[iADRS]] a 76 settimane.",
+            "Nella popolazione con tau bassa/intermedia l'iADRS è variato di −6,02 punti con donanemab e −9,27 con placebo (differenza 3,25; IC 95% 1,88–4,62; p<0,001). Il [[CDR-SB]] è aumentato di 1,20 contro 1,88 (differenza −0,67; p<0,001). Risultati significativi anche nella popolazione combinata.",
+            "ARIA-E nel 24,0% dei trattati (52 casi sintomatici) contro il 2,1% con placebo; reazioni da infusione nell'8,7%. Tre decessi nel gruppo donanemab e uno nel gruppo placebo sono stati considerati correlati al trattamento."
+          ],
+          "en": [
+            "Donanemab-azbt is a humanised IgG1 monoclonal antibody directed against insoluble N-truncated pyroglutamate amyloid beta ([[N3pG]]).",
+            "## TRAILBLAZER-ALZ 2",
+            "Phase 3, randomised, placebo-controlled trial in 1,736 participants with early symptomatic Alzheimer's disease and confirmed amyloid and tau pathology (68.1% with low/medium tau). [[endpoint-primario|Primary endpoint]]: change in [[iADRS]] at 76 weeks.",
+            "In the low/medium tau population iADRS changed by −6.02 points with donanemab and −9.27 with placebo (difference 3.25; 95% CI 1.88–4.62; P<0.001). [[CDR-SB]] increased by 1.20 versus 1.88 (difference −0.67; P<0.001). Results were also significant in the combined population.",
+            "ARIA-E in 24.0% of treated participants (52 symptomatic) versus 2.1% with placebo; infusion-related reactions in 8.7%. Three deaths in the donanemab group and one in the placebo group were considered treatment-related."
+          ]
+        }
+      },
+      "facts": [
+        { "k": { "it": "Studio", "en": "Trial" }, "v": "TRAILBLAZER-ALZ 2" },
+        { "k": { "it": "Disegno", "en": "Design" }, "v": { "it": "Fase 3 vs placebo, 76 sett.", "en": "Phase 3 vs placebo, 76 wk" } },
+        { "k": { "it": "Partecipanti", "en": "Participants" }, "v": { "it": "1.736", "en": "1,736" } },
+        { "k": { "it": "Registro", "en": "Registry" }, "v": "NCT04437511" }
+      ],
+      "charts": [
+        {
+          "title": { "it": "Peggioramento al CDR-SB a 76 settimane", "en": "Worsening on CDR-SB at 76 weeks" },
+          "unit": { "it": "popolazione con tau bassa/intermedia · valori più alti = peggio", "en": "low/medium tau population · higher = worse" },
+          "digits": 2,
+          "bars": [
+            { "label": { "it": "Placebo", "en": "Placebo" }, "value": 1.88 },
+            { "label": "Donanemab", "value": 1.2, "highlight": true }
+          ],
+          "note": { "it": "Differenza −0,67 (IC 95% da −0,95 a −0,40). Fonte: Sims JR et al., JAMA 2023.", "en": "Difference −0.67 (95% CI −0.95 to −0.40). Source: Sims JR et al., JAMA 2023." }
+        }
+      ],
+      "warning": {
+        "it": "[[boxed-warning|Avvertenza in riquadro]]: [[ARIA]], anomalie di imaging correlate all'amiloide (edema e microemorragie cerebrali) rilevabili alla risonanza magnetica.",
+        "en": "[[boxed-warning|Boxed warning]]: [[ARIA]], amyloid-related imaging abnormalities (brain oedema and microbleeds) detectable on MRI."
+      },
+      "sources": [
+        { "name": "FDA", "detail": { "it": "Drugs@FDA · BLA 761248", "en": "Drugs@FDA · BLA 761248" }, "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761248" },
+        { "name": "JAMA", "detail": { "it": "Sims JR et al. · 2023 · PubMed 37459141", "en": "Sims JR et al. · 2023 · PubMed 37459141" }, "url": "https://pubmed.ncbi.nlm.nih.gov/37459141/" },
+        { "name": "ClinicalTrials.gov", "detail": "NCT04437511 · TRAILBLAZER-ALZ 2", "url": "https://clinicaltrials.gov/study/NCT04437511" },
+        { "name": "EMA", "detail": { "it": "Kisunla · scheda del medicinale", "en": "Kisunla · medicine overview" }, "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/kisunla" }
+      ]
+    },
+    {
+      "id": "2023-12-exacel-fda",
+      "type": "approval",
+      "date": "2023-12-08",
+      "authority": "FDA",
+      "areas": ["hematology", "rare"],
+      "drugs": ["exa-cel"],
+      "companies": ["Vertex Pharmaceuticals", "CRISPR Therapeutics"],
+      "keys": ["ema:exagamglogene autotemcel:authorisation:2024-02-09", "ema:exagamglogene autotemcel:opinion:2023-12-14"],
+      "tag": { "it": "Terapia genica · FDA", "en": "Gene therapy · FDA" },
+      "title": {
+        "it": "Exa-cel (Casgevy): la prima terapia basata su CRISPR approvata dalla FDA",
+        "en": "Exa-cel (Casgevy): the first CRISPR-based therapy approved by the FDA"
+      },
+      "summary": {
+        "it": "Per l'anemia falciforme grave: le cellule staminali del paziente vengono modificate in laboratorio per riattivare l'emoglobina fetale.",
+        "en": "For severe sickle cell disease: the patient's own stem cells are edited in the lab to switch fetal haemoglobin back on."
+      },
+      "brief": {
+        "it": [
+          "Approvata dalla FDA l'8 dicembre 2023 per l'anemia falciforme con [[VOC|crisi vaso-occlusive]] ricorrenti, dai 12 anni in su.",
+          "Nel Regno Unito l'MHRA l'aveva autorizzata il 16 novembre 2023.",
+          "Nella UE ha un'[[autorizzazione-condizionata|autorizzazione condizionata]] dal 9 febbraio 2024, anche per la beta-talassemia trasfusione-dipendente."
+        ],
+        "en": [
+          "Approved by the FDA on 8 December 2023 for sickle cell disease with recurrent [[VOC|vaso-occlusive crises]], age 12 and over.",
+          "In the UK, the MHRA had authorised it on 16 November 2023.",
+          "In the EU it has held a [[autorizzazione-condizionata|conditional marketing authorisation]] since 9 February 2024, also for transfusion-dependent beta thalassaemia."
+        ]
+      },
+      "explain": {
+        "simple": {
+          "it": [
+            "Nell'anemia falciforme un difetto dell'emoglobina deforma i globuli rossi, che bloccano i piccoli vasi e causano crisi molto dolorose.",
+            "Prima della nascita produciamo un'altra emoglobina, quella fetale ([[HbF]]), che non ha questo difetto. Exa-cel usa [[CRISPR]] per disattivare l'interruttore che la spegne dopo la nascita, il gene [[BCL11A]].",
+            "Le cellule staminali del paziente vengono prelevate, modificate in laboratorio e reinfuse dopo una chemioterapia che svuota il midollo. È un trattamento unico, ma complesso."
+          ],
+          "en": [
+            "In sickle cell disease a haemoglobin defect deforms red blood cells, which block small vessels and cause very painful crises.",
+            "Before birth we make a different haemoglobin, fetal haemoglobin ([[HbF]]), which lacks this defect. Exa-cel uses [[CRISPR]] to disable the switch that turns it off after birth, the [[BCL11A]] gene.",
+            "The patient's stem cells are collected, edited in the lab and infused back after chemotherapy that clears the bone marrow. It is a one-time but complex treatment."
+          ]
+        },
+        "technical": {
+          "it": [
+            "Exagamglogene autotemcel è una terapia cellulare autologa: cellule staminali e progenitrici ematopoietiche CD34+ vengono modificate ex vivo con [[CRISPR]] nell'enhancer eritroide di [[BCL11A]]. La ridotta espressione di BCL11A nei precursori eritroidi aumenta la produzione di gamma-globina e quindi di [[HbF]].",
+            "Prima dell'infusione il paziente riceve un [[mieloablativo|condizionamento mieloablativo]] con busulfan.",
+            "## CLIMB SCD-121",
+            "44 pazienti trattati, follow-up mediano 19,3 mesi. Dei 30 valutabili, 29 (97%; IC 95% 83–100) sono rimasti liberi da crisi vaso-occlusive per almeno 12 mesi consecutivi e tutti i 30 (100%) liberi da ricoveri per crisi. Attecchimento di neutrofili e piastrine in tutti i pazienti; profilo di sicurezza in linea con busulfan e trapianto autologo; nessun tumore osservato."
+          ],
+          "en": [
+            "Exagamglogene autotemcel is an autologous cell therapy: CD34+ haematopoietic stem and progenitor cells are edited ex vivo with [[CRISPR]] at the erythroid enhancer of [[BCL11A]]. Lower BCL11A expression in erythroid precursors increases gamma-globin and therefore [[HbF]] production.",
+            "Before infusion the patient receives [[mieloablativo|myeloablative conditioning]] with busulfan.",
+            "## CLIMB SCD-121",
+            "44 patients treated, median follow-up 19.3 months. Of 30 evaluable patients, 29 (97%; 95% CI 83–100) were free of vaso-occlusive crises for at least 12 consecutive months and all 30 (100%) were free of hospitalisations for crises. Neutrophils and platelets engrafted in every patient; safety consistent with busulfan and autologous transplant; no cancers occurred."
+          ]
+        }
+      },
+      "facts": [
+        { "k": { "it": "Studio", "en": "Trial" }, "v": "CLIMB SCD-121" },
+        { "k": { "it": "Disegno", "en": "Design" }, "v": { "it": "Fase 2/3, braccio singolo", "en": "Phase 2/3, single arm" } },
+        { "k": { "it": "Pazienti trattati", "en": "Patients treated" }, "v": "44" },
+        { "k": { "it": "Registro", "en": "Registry" }, "v": "NCT03745287" }
+      ],
+      "charts": [
+        {
+          "title": { "it": "Risultati a 12 mesi in CLIMB SCD-121", "en": "12-month outcomes in CLIMB SCD-121" },
+          "unit": { "it": "% dei 30 pazienti valutabili", "en": "% of 30 evaluable patients" },
+          "max": 100,
+          "bars": [
+            { "label": { "it": "Liberi da crisi vaso-occlusive", "en": "Free of vaso-occlusive crises" }, "value": 97, "display": "97% (29/30)", "highlight": true },
+            { "label": { "it": "Liberi da ricoveri per crisi", "en": "Free of crisis hospitalisations" }, "value": 100, "display": "100% (30/30)", "highlight": true }
+          ],
+          "note": { "it": "Studio senza gruppo di controllo. Fonte: Frangoul H et al., N Engl J Med 2024.", "en": "Trial without a control group. Source: Frangoul H et al., N Engl J Med 2024." }
+        }
+      ],
+      "sources": [
+        { "name": "FDA", "detail": { "it": "CBER · Casgevy", "en": "CBER · Casgevy" }, "url": "https://www.fda.gov/vaccines-blood-biologics/casgevy" },
+        { "name": "NEJM", "detail": { "it": "Frangoul H et al. · 2024 · PubMed 38661449", "en": "Frangoul H et al. · 2024 · PubMed 38661449" }, "url": "https://pubmed.ncbi.nlm.nih.gov/38661449/" },
+        { "name": "ClinicalTrials.gov", "detail": "NCT03745287 · CLIMB SCD-121", "url": "https://clinicaltrials.gov/study/NCT03745287" },
+        { "name": "EMA", "detail": { "it": "Casgevy · scheda del medicinale", "en": "Casgevy · medicine overview" }, "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/casgevy" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3293 @@
+{
+ "generatedAt": "2026-12-05T10:29:33Z",
+ "items": [
+  {
+   "id": "pubmed-42962687",
+   "key": "pubmed:42962687",
+   "type": "publication",
+   "authority": "PUBMED",
+   "date": "2026-12-01",
+   "areas": [
+    "metabolic"
+   ],
+   "drugs": [
+    "orforglipron"
+   ],
+   "companies": [
+    "Eli Lilly"
+   ],
+   "tag": {
+    "it": "Pubblicazione",
+    "en": "Publication"
+   },
+   "title": {
+    "en": "Efficacy and safety of oral orforglipron in Japanese participants with obesity disease (ATTAIN-J): a double-blind, randomised, placebo-controlled, parallel-group, phase 3 trial"
+   },
+   "summary": {
+    "en": "Yokote K et al. · Lancet Diabetes Endocrinol"
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Rivista",
+      "en": "Journal"
+     },
+     "v": "Lancet Diabetes Endocrinol"
+    },
+    {
+     "k": {
+      "it": "Primo autore",
+      "en": "First author"
+     },
+     "v": "Yokote K"
+    },
+    {
+     "k": "PMID",
+     "v": "42962687"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Lancet Diabetes Endocrinol",
+     "detail": "PubMed 42962687",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42962687/"
+    }
+   ]
+  },
+  {
+   "id": "pubmed-42750540",
+   "key": "pubmed:42750540",
+   "type": "publication",
+   "authority": "PUBMED",
+   "date": "2026-12-01",
+   "areas": [
+    "metabolic"
+   ],
+   "drugs": [
+    "orforglipron"
+   ],
+   "companies": [
+    "Eli Lilly"
+   ],
+   "tag": {
+    "it": "Pubblicazione",
+    "en": "Publication"
+   },
+   "title": {
+    "en": "Predicting the Long-Term Risk of Type 2 Diabetes and Cardiovascular Disease With Orforglipron in People With Overweight or Obesity: A Post Hoc Analysis of the ATTAIN-1 Trial"
+   },
+   "summary": {
+    "en": "Shinde S et al. · Diabetes Obes Metab"
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Rivista",
+      "en": "Journal"
+     },
+     "v": "Diabetes Obes Metab"
+    },
+    {
+     "k": {
+      "it": "Primo autore",
+      "en": "First author"
+     },
+     "v": "Shinde S"
+    },
+    {
+     "k": "PMID",
+     "v": "42750540"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Diabetes Obes Metab",
+     "detail": "PubMed 42750540",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42750540/"
+    }
+   ]
+  },
+  {
+   "id": "pubmed-43127839",
+   "key": "pubmed:43127839",
+   "type": "publication",
+   "authority": "PUBMED",
+   "date": "2026-12-01",
+   "areas": [
+    "neurology"
+   ],
+   "drugs": [
+    "donanemab"
+   ],
+   "companies": [
+    "Eli Lilly"
+   ],
+   "tag": {
+    "it": "Pubblicazione",
+    "en": "Publication"
+   },
+   "title": {
+    "en": "Assessment of Donanemab Modified Titration for Alzheimer's Disease in Japanese Patients Using Pharmacokinetic/Pharmacodynamic Modeling and Simulation"
+   },
+   "summary": {
+    "en": "Uenaka K et al. · J Clin Pharmacol"
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Rivista",
+      "en": "Journal"
+     },
+     "v": "J Clin Pharmacol"
+    },
+    {
+     "k": {
+      "it": "Primo autore",
+      "en": "First author"
+     },
+     "v": "Uenaka K"
+    },
+    {
+     "k": "PMID",
+     "v": "43127839"
+    }
+   ],
+   "sources": [
+    {
+     "name": "J Clin Pharmacol",
+     "detail": "PubMed 43127839",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43127839/"
+    }
+   ]
+  },
+  {
+   "id": "fda-nda221283-2026-11-24",
+   "key": "fda:bezuclastinib:2026-11-24",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-11-24",
+   "areas": [
+    "other"
+   ],
+   "drugs": [],
+   "companies": [
+    "Cogent Biosciences Inc"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Ekitna (bezuclastinib)",
+    "en": "FDA approves Ekitna (bezuclastinib)"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Ekitna, a base di bezuclastinib, di Cogent Biosciences Inc.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato."
+     ],
+     "en": [
+      "The US FDA approved Ekitna (bezuclastinib) from Cogent Biosciences Inc.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA221283"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA221283",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221283"
+    }
+   ]
+  },
+  {
+   "id": "fda-nda220905-2026-11-23",
+   "key": "fda:ribitol:2026-11-23",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-11-23",
+   "areas": [
+    "other"
+   ],
+   "drugs": [],
+   "companies": [
+    "Ml Bio Solutions Inc"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Welgemda (ribitol)",
+    "en": "FDA approves Welgemda (ribitol)"
+   },
+   "indication": {
+    "en": "WELGEMDA is indicated for the treatment of limb-girdle muscular dystrophy type 2I/R9 (LGMD2I/R9) in adult and pediatric patients weighing at least 30 kg. WELGEMDA is indicated for the treatment of limb-girdle muscular dystrophy type 2I/R9 (LGMD2I/R9) in adult and pediatric patients weighing at least 30 kg. ( 1 )"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Welgemda, a base di ribitol, di Ml Bio Solutions Inc.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato. Il meccanismo d'azione è nella spiegazione Tecnica."
+     ],
+     "en": [
+      "The US FDA approved Welgemda (ribitol) from Ml Bio Solutions Inc.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for. The mechanism of action is in the Technical explanation."
+     ]
+    },
+    "technical": {
+     "en": [
+      "## Mechanism of action",
+      "Ribitol is an endogenous pentose alcohol. The precise mechanism of ribitol in the treatment of limb-girdle muscular dystrophy type 2I/R9 (LGMD2I/R9) is not fully known but may involve increases in plasma ribitol, CDP-ribitol, and ribitol-5-phosphate levels as well as increased expression of matriglycan in muscle tissue."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA220905"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA220905",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220905"
+    }
+   ]
+  },
+  {
+   "id": "fda-nda221251-2026-11-18",
+   "key": "fda:cemdisiran sodium:2026-11-18",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-11-18",
+   "areas": [
+    "other"
+   ],
+   "drugs": [],
+   "companies": [
+    "Regeneron"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Livsayis (cemdisiran sodium)",
+    "en": "FDA approves Livsayis (cemdisiran sodium)"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Livsayis, a base di cemdisiran sodium, di Regeneron.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato."
+     ],
+     "en": [
+      "The US FDA approved Livsayis (cemdisiran sodium) from Regeneron.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA221251"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA221251",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221251"
+    }
+   ]
+  },
+  {
+   "id": "fda-nda221144-2026-11-18",
+   "key": "fda:venglustat malate:2026-11-18",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-11-18",
+   "areas": [
+    "other"
+   ],
+   "drugs": [],
+   "companies": [
+    "Genzyme Sanofi"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Infilbray (venglustat malate)",
+    "en": "FDA approves Infilbray (venglustat malate)"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Infilbray, a base di venglustat malate, di Genzyme Sanofi.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato."
+     ],
+     "en": [
+      "The US FDA approved Infilbray (venglustat malate) from Genzyme Sanofi.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA221144"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA221144",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221144"
+    }
+   ]
+  },
+  {
+   "id": "fda-nda220936-2026-11-17",
+   "key": "fda:neladalkib:2026-11-17",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-11-17",
+   "areas": [
+    "other"
+   ],
+   "drugs": [],
+   "companies": [
+    "Nuvalent"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Nelkarmi (neladalkib)",
+    "en": "FDA approves Nelkarmi (neladalkib)"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Nelkarmi, a base di neladalkib, di Nuvalent.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato."
+     ],
+     "en": [
+      "The US FDA approved Nelkarmi (neladalkib) from Nuvalent.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA220936"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA220936",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220936"
+    }
+   ]
+  },
+  {
+   "id": "fda-nda220996-2026-11-17",
+   "key": "fda:adrabetadex:2026-11-17",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-11-17",
+   "areas": [
+    "other"
+   ],
+   "drugs": [],
+   "companies": [
+    "Mandos"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Lembaz (adrabetadex)",
+    "en": "FDA approves Lembaz (adrabetadex)"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Lembaz, a base di adrabetadex, di Mandos.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato."
+     ],
+     "en": [
+      "The US FDA approved Lembaz (adrabetadex) from Mandos.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA220996"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA220996",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220996"
+    }
+   ]
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "oncology",
+    "rare"
+   ],
+   "drugs": [],
+   "companies": [
+    "Revolution Medicines Netherlands B.V."
+   ],
+   "summary": {
+    "en": "Antineoplastic agents"
+   },
+   "indication": {
+    "en": "Rasonque as monotherapy is indicated for the treatment of adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La Commissione europea ha autorizzato Rasonque (Daraxonrasib), di Revolution Medicines Netherlands B.V., in tutti gli Stati membri dell'Unione.",
+      "L'indicazione approvata, riportata qui sopra dalla scheda ufficiale dell'EMA, definisce per quali pazienti il medicinale può essere usato."
+     ],
+     "en": [
+      "The European Commission authorised Rasonque (Daraxonrasib), from Revolution Medicines Netherlands B.V., across all EU member states.",
+      "The approved indication, quoted above from the EMA's official record, defines which patients the medicine can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "Daraxonrasib"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Revolution Medicines Netherlands B.V."
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "L01XX"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Pancreatic Neoplasms"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Rasonque · scheda del medicinale",
+      "en": "Rasonque · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/rasonque"
+    }
+   ],
+   "brief": {
+    "it": [
+     "Medicinale orfano",
+     "Valutazione accelerata"
+    ],
+    "en": [
+     "Orphan medicine",
+     "Accelerated assessment"
+    ]
+   },
+   "id": "ema-rasonque-authorisation-2026-11-16",
+   "key": "ema:daraxonrasib:authorisation:2026-11-16",
+   "type": "approval",
+   "date": "2026-11-16",
+   "tag": {
+    "it": "Autorizzazione UE",
+    "en": "EU authorisation"
+   },
+   "title": {
+    "it": "Autorizzazione UE per Rasonque (Daraxonrasib)",
+    "en": "EU marketing authorisation for Rasonque (Daraxonrasib)"
+   }
+  },
+  {
+   "id": "fda-nda220791-2026-11-16",
+   "key": "fda:giredestrant tartrate:2026-11-16",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-11-16",
+   "areas": [
+    "other"
+   ],
+   "drugs": [],
+   "companies": [
+    "Genentech Inc"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Wilserdly (giredestrant tartrate)",
+    "en": "FDA approves Wilserdly (giredestrant tartrate)"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Wilserdly, a base di giredestrant tartrate, di Genentech Inc.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato."
+     ],
+     "en": [
+      "The US FDA approved Wilserdly (giredestrant tartrate) from Genentech Inc.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA220791"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA220791",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220791"
+    }
+   ]
+  },
+  {
+   "id": "fda-bla761488-2026-11-13",
+   "key": "fda:gefurulimab-gaks:2026-11-13",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-11-13",
+   "areas": [
+    "neurology"
+   ],
+   "drugs": [],
+   "companies": [
+    "Alexion Pharm"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Klygefa (gefurulimab-gaks)",
+    "en": "FDA approves Klygefa (gefurulimab-gaks)"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Klygefa, a base di gefurulimab-gaks, di Alexion Pharm.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato."
+     ],
+     "en": [
+      "The US FDA approved Klygefa (gefurulimab-gaks) from Alexion Pharm.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "BLA761488"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · BLA761488",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761488"
+    }
+   ]
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "infectious"
+   ],
+   "drugs": [],
+   "companies": [
+    "Sanofi Winthrop Industrie"
+   ],
+   "summary": {
+    "en": "Vaccines"
+   },
+   "indication": {
+    "en": "VaxRabeo is indicated for pre-exposure and post-exposure prophylaxis against rabies in individuals of all age groups.VaxRabeo should be used in accordance with official recommendations."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La Commissione europea ha autorizzato VaxRabeo (rabies vaccine (inactivated) for human), di Sanofi Winthrop Industrie, in tutti gli Stati membri dell'Unione.",
+      "L'indicazione approvata, riportata qui sopra dalla scheda ufficiale dell'EMA, definisce per quali pazienti il medicinale può essere usato."
+     ],
+     "en": [
+      "The European Commission authorised VaxRabeo (rabies vaccine (inactivated) for human), from Sanofi Winthrop Industrie, across all EU member states.",
+      "The approved indication, quoted above from the EMA's official record, defines which patients the medicine can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "rabies vaccine (inactivated) for human"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Sanofi Winthrop Industrie"
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "J07BG01"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Rabies"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "VaxRabeo · scheda del medicinale",
+      "en": "VaxRabeo · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/vaxrabeo"
+    }
+   ],
+   "id": "ema-vaxrabeo-authorisation-2026-11-12",
+   "key": "ema:rabies vaccine (inactivated) for human:authorisation:2026-11-12",
+   "type": "approval",
+   "date": "2026-11-12",
+   "tag": {
+    "it": "Autorizzazione UE",
+    "en": "EU authorisation"
+   },
+   "title": {
+    "it": "Autorizzazione UE per VaxRabeo (rabies vaccine (inactivated) for human)",
+    "en": "EU marketing authorisation for VaxRabeo (rabies vaccine (inactivated) for human)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "other"
+   ],
+   "drugs": [],
+   "companies": [
+    "Zealand Pharma A/S"
+   ],
+   "summary": {
+    "en": "Various alimentary tract and metabolism products"
+   },
+   "indication": {
+    "en": "Zeydovio is indicated for the treatment of adults with Short Bowel Syndrome (SBS). Patients should be stable following a period of intestinal adaptation after surgery."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La Commissione europea ha autorizzato Zeydovio (glepaglutide), di Zealand Pharma A/S, in tutti gli Stati membri dell'Unione.",
+      "L'indicazione approvata, riportata qui sopra dalla scheda ufficiale dell'EMA, definisce per quali pazienti il medicinale può essere usato."
+     ],
+     "en": [
+      "The European Commission authorised Zeydovio (glepaglutide), from Zealand Pharma A/S, across all EU member states.",
+      "The approved indication, quoted above from the EMA's official record, defines which patients the medicine can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "glepaglutide"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Zealand Pharma A/S"
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "A16AX"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Short Bowel Syndrome"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Zeydovio · scheda del medicinale",
+      "en": "Zeydovio · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/zeydovio"
+    }
+   ],
+   "id": "ema-zeydovio-authorisation-2026-11-12",
+   "key": "ema:glepaglutide:authorisation:2026-11-12",
+   "type": "approval",
+   "date": "2026-11-12",
+   "tag": {
+    "it": "Autorizzazione UE",
+    "en": "EU authorisation"
+   },
+   "title": {
+    "it": "Autorizzazione UE per Zeydovio (glepaglutide)",
+    "en": "EU marketing authorisation for Zeydovio (glepaglutide)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "oncology"
+   ],
+   "drugs": [],
+   "companies": [],
+   "summary": {
+    "en": "Antineoplastic agents"
+   },
+   "indication": {
+    "en": "Sepalna is indicated as monotherapy for the maintenance treatment of adult patients with advanced (FIGO Stages III and IV) epithelial high-grade ovarian, fallopian tube or primary peritoneal cancer who are in response (complete or partial) following completion of first-line platinum-based chemotherapy."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La Commissione europea ha autorizzato Sepalna (senaparib), di , in tutti gli Stati membri dell'Unione.",
+      "L'indicazione approvata, riportata qui sopra dalla scheda ufficiale dell'EMA, definisce per quali pazienti il medicinale può essere usato."
+     ],
+     "en": [
+      "The European Commission authorised Sepalna (senaparib), from , across all EU member states.",
+      "The approved indication, quoted above from the EMA's official record, defines which patients the medicine can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "senaparib"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": ""
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "L01XK07"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Fallopian Tube Neoplasms, Peritoneal Neoplasms, Carcinoma, Ovarian Epithelial"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Sepalna · scheda del medicinale",
+      "en": "Sepalna · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/sepalna"
+    }
+   ],
+   "id": "ema-sepalna-authorisation-2026-11-12",
+   "key": "ema:senaparib:authorisation:2026-11-12",
+   "type": "approval",
+   "date": "2026-11-12",
+   "tag": {
+    "it": "Autorizzazione UE",
+    "en": "EU authorisation"
+   },
+   "title": {
+    "it": "Autorizzazione UE per Sepalna (senaparib)",
+    "en": "EU marketing authorisation for Sepalna (senaparib)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "immunology"
+   ],
+   "drugs": [],
+   "companies": [
+    "Incyte Biosciences Distribution B.V."
+   ],
+   "summary": {
+    "en": "Immunosuppressants"
+   },
+   "indication": {
+    "en": "Povofortay is indicated for the treatment of active moderate to severe hidradenitis suppurativa (acne inversa) in adults who have responded inadequately to, or who are intolerant or contraindicated to an anti-TNF therapy."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La Commissione europea ha autorizzato Povofortay (povorcitinib), di Incyte Biosciences Distribution B.V., in tutti gli Stati membri dell'Unione.",
+      "L'indicazione approvata, riportata qui sopra dalla scheda ufficiale dell'EMA, definisce per quali pazienti il medicinale può essere usato."
+     ],
+     "en": [
+      "The European Commission authorised Povofortay (povorcitinib), from Incyte Biosciences Distribution B.V., across all EU member states.",
+      "The approved indication, quoted above from the EMA's official record, defines which patients the medicine can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "povorcitinib"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Incyte Biosciences Distribution B.V."
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Hidradenitis Suppurativa"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Povofortay · scheda del medicinale",
+      "en": "Povofortay · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/povofortay"
+    }
+   ],
+   "id": "ema-povofortay-authorisation-2026-11-12",
+   "key": "ema:povorcitinib:authorisation:2026-11-12",
+   "type": "approval",
+   "date": "2026-11-12",
+   "tag": {
+    "it": "Autorizzazione UE",
+    "en": "EU authorisation"
+   },
+   "title": {
+    "it": "Autorizzazione UE per Povofortay (povorcitinib)",
+    "en": "EU marketing authorisation for Povofortay (povorcitinib)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "oncology"
+   ],
+   "drugs": [],
+   "companies": [
+    "SFL Pharmaceuticals Deutschland GmbH"
+   ],
+   "summary": {
+    "en": "Epidermal growth factor receptor (EGFR) tyrosine kinase inhibitors"
+   },
+   "indication": {
+    "en": "Treatment of non-small cell lung cancer in adults."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "Il comitato scientifico dell'EMA ([[CHMP]]) ha espresso un parere positivo su Aumseqa, a base di Aumolertinib, proposto da SFL Pharmaceuticals Deutschland GmbH.",
+      "Il parere non è ancora un'autorizzazione: la decisione legale spetta alla Commissione europea."
+     ],
+     "en": [
+      "The EMA's scientific committee ([[CHMP]]) adopted a positive opinion on Aumseqa (Aumolertinib), submitted by SFL Pharmaceuticals Deutschland GmbH.",
+      "An opinion is not yet an authorisation: the legal decision rests with the European Commission."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "Aumolertinib"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "SFL Pharmaceuticals Deutschland GmbH"
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "L01EB11"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Carcinoma, Non-Small-Cell Lung"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Aumseqa · scheda del medicinale",
+      "en": "Aumseqa · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/aumseqa"
+    }
+   ],
+   "id": "ema-aumseqa-opinion-2026-11-12",
+   "key": "ema:aumolertinib:opinion:2026-11-12",
+   "type": "opinion",
+   "negative": false,
+   "date": "2026-11-12",
+   "tag": {
+    "it": "Parere positivo CHMP",
+    "en": "Positive CHMP opinion"
+   },
+   "title": {
+    "it": "Parere positivo del CHMP per Aumseqa (Aumolertinib)",
+    "en": "Positive CHMP opinion for Aumseqa (Aumolertinib)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "cardiovascular"
+   ],
+   "drugs": [],
+   "companies": [
+    "AstraZeneca AB"
+   ],
+   "summary": {
+    "en": "Antihypertensives"
+   },
+   "indication": {
+    "en": "Treatment of hypertension in adults."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "Il comitato scientifico dell'EMA ([[CHMP]]) ha espresso un parere positivo su Baxfendy, a base di baxdrostat, proposto da AstraZeneca AB.",
+      "Il parere non è ancora un'autorizzazione: la decisione legale spetta alla Commissione europea."
+     ],
+     "en": [
+      "The EMA's scientific committee ([[CHMP]]) adopted a positive opinion on Baxfendy (baxdrostat), submitted by AstraZeneca AB.",
+      "An opinion is not yet an authorisation: the legal decision rests with the European Commission."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "baxdrostat"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "AstraZeneca AB"
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "C02K"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Hypertension"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Baxfendy · scheda del medicinale",
+      "en": "Baxfendy · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/baxfendy"
+    }
+   ],
+   "id": "ema-baxfendy-opinion-2026-11-12",
+   "key": "ema:baxdrostat:opinion:2026-11-12",
+   "type": "opinion",
+   "negative": false,
+   "date": "2026-11-12",
+   "tag": {
+    "it": "Parere positivo CHMP",
+    "en": "Positive CHMP opinion"
+   },
+   "title": {
+    "it": "Parere positivo del CHMP per Baxfendy (baxdrostat)",
+    "en": "Positive CHMP opinion for Baxfendy (baxdrostat)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "oncology"
+   ],
+   "drugs": [],
+   "companies": [
+    "Fortvita Biologics (Ireland) Limited"
+   ],
+   "summary": {
+    "en": "Antineoplastic agents"
+   },
+   "indication": {
+    "en": "Treatment of non-squamous non-small cell lung cancer in adults."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "Il comitato scientifico dell'EMA ([[CHMP]]) ha espresso un parere positivo su Zybrivo, a base di sintilimab, proposto da Fortvita Biologics (Ireland) Limited.",
+      "Il parere non è ancora un'autorizzazione: la decisione legale spetta alla Commissione europea."
+     ],
+     "en": [
+      "The EMA's scientific committee ([[CHMP]]) adopted a positive opinion on Zybrivo (sintilimab), submitted by Fortvita Biologics (Ireland) Limited.",
+      "An opinion is not yet an authorisation: the legal decision rests with the European Commission."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "sintilimab"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Fortvita Biologics (Ireland) Limited"
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "L01F"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Carcinoma, Non-Small-Cell Lung"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Zybrivo · scheda del medicinale",
+      "en": "Zybrivo · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/zybrivo"
+    }
+   ],
+   "id": "ema-zybrivo-opinion-2026-11-12",
+   "key": "ema:sintilimab:opinion:2026-11-12",
+   "type": "opinion",
+   "negative": false,
+   "date": "2026-11-12",
+   "tag": {
+    "it": "Parere positivo CHMP",
+    "en": "Positive CHMP opinion"
+   },
+   "title": {
+    "it": "Parere positivo del CHMP per Zybrivo (sintilimab)",
+    "en": "Positive CHMP opinion for Zybrivo (sintilimab)"
+   }
+  },
+  {
+   "id": "fda-nda220414-2026-11-10",
+   "key": "fda:pimicotinib:2026-11-10",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-11-10",
+   "areas": [
+    "oncology"
+   ],
+   "drugs": [],
+   "companies": [
+    "Emd Serono Inc"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Pimjetmi (pimicotinib)",
+    "en": "FDA approves Pimjetmi (pimicotinib)"
+   },
+   "indication": {
+    "en": "PIMJETMI is indicated for the treatment of adult patients with symptomatic tenosynovial giant cell tumor (TGCT) for which surgical resection may cause worsening functional limitations or severe morbidity. PIMJETMI is a kinase inhibitor indicated for the treatment of adult patients with symptomatic tenosynovial giant cell tumor (TGCT) for which surgical resection may cause worsening functional limitation or severe morbidity. ( 1 )"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Pimjetmi, a base di pimicotinib, di Emd Serono Inc.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato. Il meccanismo d'azione è nella spiegazione Tecnica."
+     ],
+     "en": [
+      "The US FDA approved Pimjetmi (pimicotinib) from Emd Serono Inc.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for. The mechanism of action is in the Technical explanation."
+     ]
+    },
+    "technical": {
+     "en": [
+      "## Mechanism of action",
+      "Pimicotinib is a kinase inhibitor that inhibits colony stimulating factor 1 receptor (CSF-1R). In vitro , pimicotinib inhibited CSF-1R kinase activity and CSF-1R-dependent cell proliferation."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA220414"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA220414",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220414"
+    }
+   ]
+  },
+  {
+   "id": "fda-nda221291-2026-11-09",
+   "key": "fda:asundexian:2026-11-09",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-11-09",
+   "areas": [
+    "cardiovascular"
+   ],
+   "drugs": [],
+   "companies": [
+    "Bayer Healthcare"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Sunharbo (asundexian)",
+    "en": "FDA approves Sunharbo (asundexian)"
+   },
+   "indication": {
+    "en": "Sunharbo is indicated in combination with antiplatelet therapy to reduce the risk of stroke in adults with recent non-cardioembolic ischemic stroke (NIH Stroke Scale ≤15) or high-risk transient ischemic attack (TIA). SUNHARBO is a factor XIa inhibitor indicated in combination with antiplatelet therapy to reduce the risk of stroke in adults with recent non-cardioembolic ischemic stroke (NIH Stroke Scale ≤15) or high-risk transient ischemic attack (TIA)."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Sunharbo, a base di asundexian, di Bayer Healthcare.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato. Il meccanismo d'azione è nella spiegazione Tecnica."
+     ],
+     "en": [
+      "The US FDA approved Sunharbo (asundexian) from Bayer Healthcare.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for. The mechanism of action is in the Technical explanation."
+     ]
+    },
+    "technical": {
+     "en": [
+      "## Mechanism of action",
+      "Asundexian is an inhibitor of activated factor XI (FXIa). FXIa leads to downstream activation of Factor X, resulting in thrombin generation via the intrinsic pathway. Thrombin activates Factor XI via a positive feedback loop, which leads to an amplification of thrombus formation and stability. FXIa inhibition reduces amplification of thrombin generation."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA221291"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA221291",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221291"
+    }
+   ]
+  },
+  {
+   "id": "pubmed-42814954",
+   "key": "pubmed:42814954",
+   "type": "publication",
+   "authority": "PUBMED",
+   "date": "2026-11-05",
+   "areas": [
+    "metabolic"
+   ],
+   "drugs": [
+    "retatrutide"
+   ],
+   "companies": [
+    "Eli Lilly"
+   ],
+   "tag": {
+    "it": "Pubblicazione",
+    "en": "Publication"
+   },
+   "title": {
+    "en": "Retatrutide, a Triple Hormone Receptor Agonist, for Treatment of Obesity"
+   },
+   "summary": {
+    "en": "Jastreboff AM et al. · N Engl J Med"
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Rivista",
+      "en": "Journal"
+     },
+     "v": "N Engl J Med"
+    },
+    {
+     "k": {
+      "it": "Primo autore",
+      "en": "First author"
+     },
+     "v": "Jastreboff AM"
+    },
+    {
+     "k": "PMID",
+     "v": "42814954"
+    }
+   ],
+   "sources": [
+    {
+     "name": "N Engl J Med",
+     "detail": "PubMed 42814954",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42814954/"
+    }
+   ]
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "rare"
+   ],
+   "drugs": [],
+   "companies": [
+    "GlaxoSmithKline Trading Services Limited"
+   ],
+   "summary": {
+    "en": "Bile and liver therapy"
+   },
+   "indication": {
+    "en": "Lynavoy is indicated for the treatment of cholestatic pruritus in adult patients with primary biliary cholangitis (PBC)."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La Commissione europea ha autorizzato Lynavoy (Linerixibat), di GlaxoSmithKline Trading Services Limited, in tutti gli Stati membri dell'Unione.",
+      "L'indicazione approvata, riportata qui sopra dalla scheda ufficiale dell'EMA, definisce per quali pazienti il medicinale può essere usato."
+     ],
+     "en": [
+      "The European Commission authorised Lynavoy (Linerixibat), from GlaxoSmithKline Trading Services Limited, across all EU member states.",
+      "The approved indication, quoted above from the EMA's official record, defines which patients the medicine can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "Linerixibat"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "GlaxoSmithKline Trading Services Limited"
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "A05AX"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Liver Cirrhosis, Biliary, Pruritus"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Lynavoy · scheda del medicinale",
+      "en": "Lynavoy · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/lynavoy"
+    }
+   ],
+   "brief": {
+    "it": [
+     "Medicinale orfano"
+    ],
+    "en": [
+     "Orphan medicine"
+    ]
+   },
+   "id": "ema-lynavoy-authorisation-2026-10-22",
+   "key": "ema:linerixibat:authorisation:2026-10-22",
+   "type": "approval",
+   "date": "2026-10-22",
+   "tag": {
+    "it": "Autorizzazione UE",
+    "en": "EU authorisation"
+   },
+   "title": {
+    "it": "Autorizzazione UE per Lynavoy (Linerixibat)",
+    "en": "EU marketing authorisation for Lynavoy (Linerixibat)"
+   }
+  },
+  {
+   "id": "fda-nda221276-2026-10-20",
+   "key": "fda:bepirovirsen:2026-10-20",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-10-20",
+   "areas": [
+    "infectious"
+   ],
+   "drugs": [],
+   "companies": [
+    "Glaxosmithkline"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Hibsago (bepirovirsen)",
+    "en": "FDA approves Hibsago (bepirovirsen)"
+   },
+   "indication": {
+    "en": "HIBSAGO is indicated in combination with nucleos(t)ide analog reverse transcriptase inhibitor (NrtI) therapy for treatment of chronic hepatitis B virus (HBV) infection in adult patients without cirrhosis: • who have been on NrtI therapy for at least 6 months and have suppressed HBV deoxyribonucleic acid (DNA), and • who have HBV surface antigen (HBsAg) levels less than or equal to 3,000 IU/mL as determined by an FDA-authorized test [see Dosage and Administration ( 2.2 )] . HIBSAGO is a hepatitis B virus (HBV) mRNA-directed antisense oligonucleotide (ASO) indicated in combination with nucleos(t)ide analog reverse transcriptase inhibitor (NrtI) therapy for treatment of chronic HBV infection in adult patients without cirrhosis: • who have been on NrtI therapy for at least 6 months and have suppressed HBV deoxyribonucleic acid (DNA), and • who have HBV surface antigen (HBsAg) levels less than or equal to 3,000 IU/mL as determined by an FDA-authorized test. ( 2.2 )"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Hibsago, a base di bepirovirsen, di Glaxosmithkline.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato. Il meccanismo d'azione è nella spiegazione Tecnica."
+     ],
+     "en": [
+      "The US FDA approved Hibsago (bepirovirsen) from Glaxosmithkline.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for. The mechanism of action is in the Technical explanation."
+     ]
+    },
+    "technical": {
+     "en": [
+      "## Mechanism of action",
+      "HIBSAGO is an antiviral drug against HBV [see Microbiology ( 12.4 )] ."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA221276"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA221276",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221276"
+    }
+   ],
+   "warning": {
+    "en": "WARNING: ON-TREATMENT HEPATIC FLARES AND THROMBOCYTOPENIA On-Treatment Hepatic Flares HIBSAGO may cause on-treatment hepatic flares with increases in ALT of >20-40x ULN associated with decline in HBsAg. Some cases were associated with hyperbilirubinemia. Most occurred in the first 12 weeks of treatment and resolved when treatment was interrupted or permanently discontinued [see Warnings and Precautions ( 5.1 ), Adverse Reactions ( 6.1 )] . ALT and total bilirubin must be measured prior to…"
+   }
+  },
+  {
+   "id": "pubmed-42815506",
+   "key": "pubmed:42815506",
+   "type": "publication",
+   "authority": "PUBMED",
+   "date": "2026-10-17",
+   "areas": [
+    "metabolic"
+   ],
+   "drugs": [
+    "orforglipron"
+   ],
+   "companies": [
+    "Eli Lilly"
+   ],
+   "tag": {
+    "it": "Pubblicazione",
+    "en": "Publication"
+   },
+   "title": {
+    "en": "Cardiovascular safety of orforglipron versus insulin glargine in adults with type 2 diabetes at increased cardiovascular risk (ACHIEVE-4): a phase 3, event-driven, randomised, open-label, non-inferiority, active comparator trial"
+   },
+   "summary": {
+    "en": "Klein KR et al. · Lancet"
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Rivista",
+      "en": "Journal"
+     },
+     "v": "Lancet"
+    },
+    {
+     "k": {
+      "it": "Primo autore",
+      "en": "First author"
+     },
+     "v": "Klein KR"
+    },
+    {
+     "k": "PMID",
+     "v": "42815506"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Lancet",
+     "detail": "PubMed 42815506",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42815506/"
+    }
+   ]
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "metabolic"
+   ],
+   "drugs": [
+    "orforglipron"
+   ],
+   "companies": [
+    "Eli Lilly Nederland B.V."
+   ],
+   "summary": {
+    "en": "Drugs used in diabetes"
+   },
+   "indication": {
+    "en": "Treatment of obesity and type 2 diabetes mellitus in adults"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "Il comitato scientifico dell'EMA ([[CHMP]]) ha espresso un parere positivo su Foundayo, a base di Orforglipron, proposto da Eli Lilly Nederland B.V..",
+      "Il parere non è ancora un'autorizzazione: la decisione legale spetta alla Commissione europea."
+     ],
+     "en": [
+      "The EMA's scientific committee ([[CHMP]]) adopted a positive opinion on Foundayo (Orforglipron), submitted by Eli Lilly Nederland B.V..",
+      "An opinion is not yet an authorisation: the legal decision rests with the European Commission."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "Orforglipron"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Eli Lilly Nederland B.V."
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "A10BJ"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Obesity, Overweight, Diabetes Mellitus"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Foundayo · scheda del medicinale",
+      "en": "Foundayo · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/foundayo"
+    }
+   ],
+   "id": "ema-foundayo-opinion-2026-10-15",
+   "key": "ema:orforglipron:opinion:2026-10-15",
+   "type": "opinion",
+   "negative": false,
+   "date": "2026-10-15",
+   "tag": {
+    "it": "Parere positivo CHMP",
+    "en": "Positive CHMP opinion"
+   },
+   "title": {
+    "it": "Parere positivo del CHMP per Foundayo (Orforglipron)",
+    "en": "Positive CHMP opinion for Foundayo (Orforglipron)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "oncology",
+    "rare"
+   ],
+   "drugs": [],
+   "companies": [
+    "ORPHELIA Pharma"
+   ],
+   "summary": {
+    "en": "Antineoplastic agents"
+   },
+   "indication": {
+    "en": "Treatment of adults with glioblastoma multiforme and children with malignant glioma"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "Il comitato scientifico dell'EMA ([[CHMP]]) ha espresso un parere positivo su Kizfizo, a base di temozolomide, proposto da ORPHELIA Pharma.",
+      "Il parere non è ancora un'autorizzazione: la decisione legale spetta alla Commissione europea."
+     ],
+     "en": [
+      "The EMA's scientific committee ([[CHMP]]) adopted a positive opinion on Kizfizo (temozolomide), submitted by ORPHELIA Pharma.",
+      "An opinion is not yet an authorisation: the legal decision rests with the European Commission."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "temozolomide"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "ORPHELIA Pharma"
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "L01AX03"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Glioma"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Kizfizo · scheda del medicinale",
+      "en": "Kizfizo · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/kizfizo"
+    }
+   ],
+   "brief": {
+    "it": [
+     "Medicinale orfano"
+    ],
+    "en": [
+     "Orphan medicine"
+    ]
+   },
+   "id": "ema-kizfizo-opinion-2026-10-15",
+   "key": "ema:temozolomide:opinion:2026-10-15",
+   "type": "opinion",
+   "negative": false,
+   "date": "2026-10-15",
+   "tag": {
+    "it": "Parere positivo CHMP",
+    "en": "Positive CHMP opinion"
+   },
+   "title": {
+    "it": "Parere positivo del CHMP per Kizfizo (temozolomide)",
+    "en": "Positive CHMP opinion for Kizfizo (temozolomide)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "rare"
+   ],
+   "drugs": [],
+   "companies": [
+    "Ascendis Pharma Growth Disorders A/S"
+   ],
+   "summary": {
+    "en": "Drugs for treatment of bone diseases"
+   },
+   "indication": {
+    "en": "Treatment of achondroplasia in children"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "Il comitato scientifico dell'EMA ([[CHMP]]) ha espresso un parere positivo su Yuviwel, a base di Navepegritide, proposto da Ascendis Pharma Growth Disorders A/S.",
+      "Il parere non è ancora un'autorizzazione: la decisione legale spetta alla Commissione europea."
+     ],
+     "en": [
+      "The EMA's scientific committee ([[CHMP]]) adopted a positive opinion on Yuviwel (Navepegritide), submitted by Ascendis Pharma Growth Disorders A/S.",
+      "An opinion is not yet an authorisation: the legal decision rests with the European Commission."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "Navepegritide"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Ascendis Pharma Growth Disorders A/S"
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "M05BX"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Achondroplasia"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Yuviwel · scheda del medicinale",
+      "en": "Yuviwel · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/yuviwel"
+    }
+   ],
+   "brief": {
+    "it": [
+     "Medicinale orfano"
+    ],
+    "en": [
+     "Orphan medicine"
+    ]
+   },
+   "id": "ema-yuviwel-opinion-2026-10-15",
+   "key": "ema:navepegritide:opinion:2026-10-15",
+   "type": "opinion",
+   "negative": false,
+   "date": "2026-10-15",
+   "tag": {
+    "it": "Parere positivo CHMP",
+    "en": "Positive CHMP opinion"
+   },
+   "title": {
+    "it": "Parere positivo del CHMP per Yuviwel (Navepegritide)",
+    "en": "Positive CHMP opinion for Yuviwel (Navepegritide)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "cardiovascular",
+    "immunology"
+   ],
+   "drugs": [],
+   "companies": [
+    "Omeros Ireland Limited"
+   ],
+   "indication": {
+    "en": "Treatment of patients with haemopoietic stem cell transplant-associated thrombotic microangiopathy"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "Il comitato scientifico dell'EMA ([[CHMP]]) ha espresso un parere negativo su Yartemlea, a base di Narsoplimab, proposto da Omeros Ireland Limited.",
+      "Con un parere negativo il medicinale non può essere autorizzato nella UE, salvo esito diverso di un eventuale riesame."
+     ],
+     "en": [
+      "The EMA's scientific committee ([[CHMP]]) adopted a negative opinion on Yartemlea (Narsoplimab), submitted by Omeros Ireland Limited.",
+      "After a negative opinion the medicine cannot be authorised in the EU unless a re-examination reaches a different outcome."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "Narsoplimab"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Omeros Ireland Limited"
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "L01FX"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Thrombotic Microangiopathies, Hematopoietic Stem Cell Transplantation"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Yartemlea · scheda del medicinale",
+      "en": "Yartemlea · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/yartemlea"
+    }
+   ],
+   "id": "ema-yartemlea-opinion-2026-10-15",
+   "key": "ema:narsoplimab:opinion:2026-10-15",
+   "type": "opinion",
+   "negative": true,
+   "date": "2026-10-15",
+   "tag": {
+    "it": "Parere negativo CHMP",
+    "en": "Negative CHMP opinion"
+   },
+   "title": {
+    "it": "Parere negativo del CHMP per Yartemlea (Narsoplimab)",
+    "en": "Negative CHMP opinion for Yartemlea (Narsoplimab)"
+   }
+  },
+  {
+   "id": "pubmed-42810372",
+   "key": "pubmed:42810372",
+   "type": "publication",
+   "authority": "PUBMED",
+   "date": "2026-10-10",
+   "areas": [
+    "metabolic"
+   ],
+   "drugs": [
+    "retatrutide"
+   ],
+   "companies": [
+    "Eli Lilly"
+   ],
+   "tag": {
+    "it": "Pubblicazione",
+    "en": "Publication"
+   },
+   "title": {
+    "en": "Retatrutide in adults with obesity and type 2 diabetes (TRIUMPH-2): a double-blind, parallel-group, randomised, placebo-controlled, phase 3 trial"
+   },
+   "summary": {
+    "en": "Bellido V et al. · Lancet"
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Rivista",
+      "en": "Journal"
+     },
+     "v": "Lancet"
+    },
+    {
+     "k": {
+      "it": "Primo autore",
+      "en": "First author"
+     },
+     "v": "Bellido V"
+    },
+    {
+     "k": "PMID",
+     "v": "42810372"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Lancet",
+     "detail": "PubMed 42810372",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42810372/"
+    }
+   ]
+  },
+  {
+   "id": "fda-nda221154-2026-10-09",
+   "key": "fda:pritelivir mesylate:2026-10-09",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-10-09",
+   "areas": [
+    "other"
+   ],
+   "drugs": [],
+   "companies": [
+    "Aicuris Anti-Infect"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Hovilpri (pritelivir mesylate)",
+    "en": "FDA approves Hovilpri (pritelivir mesylate)"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Hovilpri, a base di pritelivir mesylate, di Aicuris Anti-Infect.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato."
+     ],
+     "en": [
+      "The US FDA approved Hovilpri (pritelivir mesylate) from Aicuris Anti-Infect.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA221154"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA221154",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221154"
+    }
+   ]
+  },
+  {
+   "id": "fda-nda220963-2026-09-28",
+   "key": "fda:tiratricol:2026-09-28",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-09-28",
+   "areas": [
+    "metabolic"
+   ],
+   "drugs": [],
+   "companies": [
+    "Rare Thyroid"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Emcitate (tiratricol)",
+    "en": "FDA approves Emcitate (tiratricol)"
+   },
+   "indication": {
+    "en": "EMCITATE is indicated for the treatment of peripheral thyrotoxicosis in adults and pediatric patients with monocarboxylate transporter 8 (MCT8) deficiency (Allan-Herndon-Dudley syndrome). EMCITATE is a thyroid hormone receptor agonist indicated for the treatment of peripheral thyrotoxicosis in adults and pediatric patients with monocarboxylate transporter 8 (MCT8) deficiency (Allan-Herndon-Dudley syndrome). Limitation of Use EMCITATE is not recommended for the treatment of primary hypothyroidism. Limitation of Use EMCITATE is not recommended for the treatment of primary hypothyroidism."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Emcitate, a base di tiratricol, di Rare Thyroid.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato. Il meccanismo d'azione è nella spiegazione Tecnica."
+     ],
+     "en": [
+      "The US FDA approved Emcitate (tiratricol) from Rare Thyroid.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for. The mechanism of action is in the Technical explanation."
+     ]
+    },
+    "technical": {
+     "en": [
+      "## Mechanism of action",
+      "Tiratricol is a thyroid hormone receptor (THR) agonist which, unlike triiodothyronine (T3) and thyroxine (T4), can enter cells independent of the transmembrane transporter protein MCT8. In patients with MCT8 deficiency, X-linked loss-of-function mutations in the SLC16A2 gene encoding MCT8 impair T3 entry into target tissues. This results in insufficient T3 activity in the brain concurrent with persistent peripheral thyrotoxicosis from accumulation of circulating T3. Intracellular tiratricol activity at THR-β, independent of MCT8-mediated membrane transport, can modulate hypothalamic-pituitary-thyroid axis signaling and reduce circulating T3 in patients with MCT8 deficiency."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA220963"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA220963",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220963"
+    }
+   ],
+   "warning": {
+    "en": "WARNING: NOT FOR TREATMENT OF OBESITY OR FOR WEIGHT LOSS Thyroid hormones, including EMCITATE, either alone or with other therapeutic agents, should not be used for the treatment of obesity or for weight loss [see Warnings and Precautions ( 5.2 )]. WARNING: NOT FOR TREATMENT OF OBESITY OR FOR WEIGHT LOSS See full prescribing information for complete boxed warning. Thyroid hormones, including EMCITATE, either alone or with other therapeutic agents, should not be used for the treatment of obesity…"
+   }
+  },
+  {
+   "id": "fda-nda221198-2026-09-25",
+   "key": "fda:zilurgisertib:2026-09-25",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-09-25",
+   "areas": [
+    "other"
+   ],
+   "drugs": [],
+   "companies": [
+    "Mirum"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Atebrioz (zilurgisertib)",
+    "en": "FDA approves Atebrioz (zilurgisertib)"
+   },
+   "indication": {
+    "en": "1. INDICATIONS AND USAGE ATEBRIOZ is indicated to reduce the volume of total new heterotopic ossification (HO) in adults and pediatric patients aged 12 years and older with fibrodysplasia ossificans progressiva (FOP). ATEBRIOZ is an activin receptor-like kinase-2 (ALK2) inhibitor indicated to reduce the volume of total new heterotopic ossification (HO) in adults and pediatric patients aged 12 years and older with fibrodysplasia ossificans progressiva (FOP). ( 1 )"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Atebrioz, a base di zilurgisertib, di Mirum.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato. Il meccanismo d'azione è nella spiegazione Tecnica."
+     ],
+     "en": [
+      "The US FDA approved Atebrioz (zilurgisertib) from Mirum.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for. The mechanism of action is in the Technical explanation."
+     ]
+    },
+    "technical": {
+     "en": [
+      "## Mechanism of action",
+      "12.1. Mechanism of Action FOP is a progressive disease caused by a monoallelic gain-of-function mutation in the activin A receptor, Type I (ACVR1) gene that codes the ALK2 Type I receptor in the bone morphogenetic protein (BMP) signaling pathway. Patients with FOP have constitutively active ALK2 signaling that causes HO. Zilurgisertib is an oral, and selective inhibitor of both wild-type ALK2 and pathogenic ALK2 (R206H mutation). Target engagement of zilurgisertib inhibits ALK2 mediated signaling and reduces endochondral bone formation."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA221198"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA221198",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221198"
+    }
+   ]
+  },
+  {
+   "id": "fda-nda220415-2026-09-25",
+   "key": "fda:tavapadon:2026-09-25",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-09-25",
+   "areas": [
+    "neurology"
+   ],
+   "drugs": [],
+   "companies": [
+    "Abbvie"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Juvmo (tavapadon)",
+    "en": "FDA approves Juvmo (tavapadon)"
+   },
+   "indication": {
+    "en": "JUVMO is indicated for the treatment of Parkinson’s disease (PD) in adults. JUVMO is a non-ergot dopamine agonist indicated for the treatment of Parkinson’s disease in adults. ( 1 )"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Juvmo, a base di tavapadon, di Abbvie.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato. Il meccanismo d'azione è nella spiegazione Tecnica."
+     ],
+     "en": [
+      "The US FDA approved Juvmo (tavapadon) from Abbvie.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for. The mechanism of action is in the Technical explanation."
+     ]
+    },
+    "technical": {
+     "en": [
+      "## Mechanism of action",
+      "Tavapadon is a selective partial agonist at the dopamine D1 and D5 receptor subtypes (D 1 /D 5 )."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA220415"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA220415",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220415"
+    }
+   ]
+  },
+  {
+   "id": "fda-nda220425-2026-09-23",
+   "key": "fda:lirafugratinib hydrochloride:2026-09-23",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-09-23",
+   "areas": [
+    "other"
+   ],
+   "drugs": [],
+   "companies": [
+    "Elevar"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Lyrfigtu (lirafugratinib hydrochloride)",
+    "en": "FDA approves Lyrfigtu (lirafugratinib hydrochloride)"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Lyrfigtu, a base di lirafugratinib hydrochloride, di Elevar.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato."
+     ],
+     "en": [
+      "The US FDA approved Lyrfigtu (lirafugratinib hydrochloride) from Elevar.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA220425"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA220425",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220425"
+    }
+   ]
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "rare"
+   ],
+   "drugs": [],
+   "companies": [
+    "Neuraxpharm Pharmaceuticals S.L."
+   ],
+   "summary": {
+    "en": "Other alimentary tract and metabolism products"
+   },
+   "indication": {
+    "en": "Nezglyal is indicated for the treatment of Cerebral Adrenoleukodystrophy (cALD) in males with Adrenoleukodystrophy (ALD) aged 2 to 12 years with non Gadolinium (Gd) enhancing lesions (i.e. Gd negative) in brain Magnetic Resonance Imaging (MRI), with a Neurological Functional Score (NFS) of 0 or 1."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La Commissione europea ha autorizzato Nezglyal (leriglitazone), di Neuraxpharm Pharmaceuticals S.L., in tutti gli Stati membri dell'Unione.",
+      "L'indicazione approvata, riportata qui sopra dalla scheda ufficiale dell'EMA, definisce per quali pazienti il medicinale può essere usato."
+     ],
+     "en": [
+      "The European Commission authorised Nezglyal (leriglitazone), from Neuraxpharm Pharmaceuticals S.L., across all EU member states.",
+      "The approved indication, quoted above from the EMA's official record, defines which patients the medicine can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "leriglitazone"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Neuraxpharm Pharmaceuticals S.L."
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "A16AX23"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Adrenoleukodystrophy"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Nezglyal · scheda del medicinale",
+      "en": "Nezglyal · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/nezglyal"
+    }
+   ],
+   "brief": {
+    "it": [
+     "Medicinale orfano",
+     "Circostanze eccezionali"
+    ],
+    "en": [
+     "Orphan medicine",
+     "Exceptional circumstances"
+    ]
+   },
+   "id": "ema-nezglyal-authorisation-2026-09-21",
+   "key": "ema:leriglitazone:authorisation:2026-09-21",
+   "type": "approval",
+   "date": "2026-09-21",
+   "tag": {
+    "it": "Autorizzazione UE",
+    "en": "EU authorisation"
+   },
+   "title": {
+    "it": "Autorizzazione UE per Nezglyal (leriglitazone)",
+    "en": "EU marketing authorisation for Nezglyal (leriglitazone)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "metabolic"
+   ],
+   "drugs": [],
+   "companies": [
+    "LIB Therapeutics B.V."
+   ],
+   "summary": {
+    "en": "Lipid modifying agents"
+   },
+   "indication": {
+    "en": "Lyrokaul is indicated in adults with primary hypercholesterolaemia (heterozygous familial (HeFH) and non-familial) or mixed dyslipidaemia as an adjunct to diet: in combination with a statin or statin with other lipid-lowering therapies in patients unable to reach low-density lipoprotein cholesterol (LDL-C) goals with the maximum tolerated dose of a statin, or alone or in combination with other lipid-lowering therapies in patients who are statin intolerant or for whom a statin is contraindicated."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La Commissione europea ha autorizzato Lyrokaul (lerodalcibep), di LIB Therapeutics B.V., in tutti gli Stati membri dell'Unione.",
+      "L'indicazione approvata, riportata qui sopra dalla scheda ufficiale dell'EMA, definisce per quali pazienti il medicinale può essere usato."
+     ],
+     "en": [
+      "The European Commission authorised Lyrokaul (lerodalcibep), from LIB Therapeutics B.V., across all EU member states.",
+      "The approved indication, quoted above from the EMA's official record, defines which patients the medicine can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "lerodalcibep"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "LIB Therapeutics B.V."
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "C10AX19"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Hypercholesterolemia, Dyslipidemias"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Lyrokaul · scheda del medicinale",
+      "en": "Lyrokaul · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/lyrokaul"
+    }
+   ],
+   "id": "ema-lyrokaul-authorisation-2026-09-18",
+   "key": "ema:lerodalcibep:authorisation:2026-09-18",
+   "type": "approval",
+   "date": "2026-09-18",
+   "tag": {
+    "it": "Autorizzazione UE",
+    "en": "EU authorisation"
+   },
+   "title": {
+    "it": "Autorizzazione UE per Lyrokaul (lerodalcibep)",
+    "en": "EU marketing authorisation for Lyrokaul (lerodalcibep)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "cardiovascular"
+   ],
+   "drugs": [],
+   "companies": [
+    "Roche Registration GmbH"
+   ],
+   "summary": {
+    "en": "Ophthalmologicals"
+   },
+   "indication": {
+    "en": "Susvimo is indicated in adult patients for the treatment of neovascular (wet) age-related macular degeneration (nAMD) who have achieved stable disease after previously responding to intravitreal treatment with a vascular endothelial growth factor (VEGF) inhibitor medicinal product."
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La Commissione europea ha autorizzato Susvimo (ranibizumab), di Roche Registration GmbH, in tutti gli Stati membri dell'Unione.",
+      "L'indicazione approvata, riportata qui sopra dalla scheda ufficiale dell'EMA, definisce per quali pazienti il medicinale può essere usato."
+     ],
+     "en": [
+      "The European Commission authorised Susvimo (ranibizumab), from Roche Registration GmbH, across all EU member states.",
+      "The approved indication, quoted above from the EMA's official record, defines which patients the medicine can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "ranibizumab"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Roche Registration GmbH"
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "S01LA04"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Wet Macular Degeneration"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Susvimo · scheda del medicinale",
+      "en": "Susvimo · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/susvimo"
+    }
+   ],
+   "id": "ema-susvimo-authorisation-2026-09-18",
+   "key": "ema:ranibizumab:authorisation:2026-09-18",
+   "type": "approval",
+   "date": "2026-09-18",
+   "tag": {
+    "it": "Autorizzazione UE",
+    "en": "EU authorisation"
+   },
+   "title": {
+    "it": "Autorizzazione UE per Susvimo (ranibizumab)",
+    "en": "EU marketing authorisation for Susvimo (ranibizumab)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "immunology"
+   ],
+   "drugs": [],
+   "companies": [
+    "Janssen-Cilag International"
+   ],
+   "summary": {
+    "en": "Immunosuppressants"
+   },
+   "indication": {
+    "en": "Icotyde is indicated for the treatment of moderate to severe plaque psoriasis in adults, and adolescents 12 years of age and older and weighing at least 40 kg, who are candidates for systemic therapy"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La Commissione europea ha autorizzato Icotyde (icotrokinra hydrochloride), di Janssen-Cilag International, in tutti gli Stati membri dell'Unione.",
+      "L'indicazione approvata, riportata qui sopra dalla scheda ufficiale dell'EMA, definisce per quali pazienti il medicinale può essere usato."
+     ],
+     "en": [
+      "The European Commission authorised Icotyde (icotrokinra hydrochloride), from Janssen-Cilag International, across all EU member states.",
+      "The approved indication, quoted above from the EMA's official record, defines which patients the medicine can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "icotrokinra hydrochloride"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Janssen-Cilag International"
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "L04AC28"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Psoriasis"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Icotyde · scheda del medicinale",
+      "en": "Icotyde · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/icotyde"
+    }
+   ],
+   "id": "ema-icotyde-authorisation-2026-09-18",
+   "key": "ema:icotrokinra hydrochloride:authorisation:2026-09-18",
+   "type": "approval",
+   "date": "2026-09-18",
+   "tag": {
+    "it": "Autorizzazione UE",
+    "en": "EU authorisation"
+   },
+   "title": {
+    "it": "Autorizzazione UE per Icotyde (icotrokinra hydrochloride)",
+    "en": "EU marketing authorisation for Icotyde (icotrokinra hydrochloride)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "infectious"
+   ],
+   "drugs": [],
+   "companies": [
+    "Shionogi B.V."
+   ],
+   "summary": {
+    "en": "Antivirals for systemic use"
+   },
+   "indication": {
+    "en": "Post exposure prophylaxis of COVID-19 in adults and adolescents aged 12 years and older"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La Commissione europea ha autorizzato Zokovea (ensitrelvir), di Shionogi B.V., in tutti gli Stati membri dell'Unione.",
+      "L'indicazione approvata, riportata qui sopra dalla scheda ufficiale dell'EMA, definisce per quali pazienti il medicinale può essere usato."
+     ],
+     "en": [
+      "The European Commission authorised Zokovea (ensitrelvir), from Shionogi B.V., across all EU member states.",
+      "The approved indication, quoted above from the EMA's official record, defines which patients the medicine can be used for."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "ensitrelvir"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Shionogi B.V."
+    },
+    {
+     "k": {
+      "it": "Codice ATC",
+      "en": "ATC code"
+     },
+     "v": "J05AE16"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "COVID-19 virus infection"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Zokovea · scheda del medicinale",
+      "en": "Zokovea · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/zokovea"
+    }
+   ],
+   "id": "ema-zokovea-authorisation-2026-09-18",
+   "key": "ema:ensitrelvir:authorisation:2026-09-18",
+   "type": "approval",
+   "date": "2026-09-18",
+   "tag": {
+    "it": "Autorizzazione UE",
+    "en": "EU authorisation"
+   },
+   "title": {
+    "it": "Autorizzazione UE per Zokovea (ensitrelvir)",
+    "en": "EU marketing authorisation for Zokovea (ensitrelvir)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "hematology"
+   ],
+   "drugs": [],
+   "companies": [
+    "Novo Nordisk A/S"
+   ],
+   "summary": {
+    "en": "Antihemorrhagics"
+   },
+   "indication": {
+    "en": "Prophylaxis of bleeding episodes in patients with haemophilia A"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "Il comitato scientifico dell'EMA ([[CHMP]]) ha espresso un parere positivo su Frehemgo, a base di denecimig, proposto da Novo Nordisk A/S.",
+      "Il parere non è ancora un'autorizzazione: la decisione legale spetta alla Commissione europea."
+     ],
+     "en": [
+      "The EMA's scientific committee ([[CHMP]]) adopted a positive opinion on Frehemgo (denecimig), submitted by Novo Nordisk A/S.",
+      "An opinion is not yet an authorisation: the legal decision rests with the European Commission."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "denecimig"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Novo Nordisk A/S"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Hemophilia A"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Frehemgo · scheda del medicinale",
+      "en": "Frehemgo · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/frehemgo"
+    }
+   ],
+   "id": "ema-frehemgo-opinion-2026-09-17",
+   "key": "ema:denecimig:opinion:2026-09-17",
+   "type": "opinion",
+   "negative": false,
+   "date": "2026-09-17",
+   "tag": {
+    "it": "Parere positivo CHMP",
+    "en": "Positive CHMP opinion"
+   },
+   "title": {
+    "it": "Parere positivo del CHMP per Frehemgo (denecimig)",
+    "en": "Positive CHMP opinion for Frehemgo (denecimig)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "oncology",
+    "rare"
+   ],
+   "drugs": [],
+   "companies": [
+    "Corcept Therapeutics Netherlands B.V."
+   ],
+   "summary": {
+    "en": "Endocrine therapy"
+   },
+   "indication": {
+    "en": "Treatment of adult patients with platinum-resistant epithelial ovarian, fallopian tube, or primary peritoneal cancer"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "Il comitato scientifico dell'EMA ([[CHMP]]) ha espresso un parere positivo su Lifyorli, a base di relacorilant, proposto da Corcept Therapeutics Netherlands B.V..",
+      "Il parere non è ancora un'autorizzazione: la decisione legale spetta alla Commissione europea."
+     ],
+     "en": [
+      "The EMA's scientific committee ([[CHMP]]) adopted a positive opinion on Lifyorli (relacorilant), submitted by Corcept Therapeutics Netherlands B.V..",
+      "An opinion is not yet an authorisation: the legal decision rests with the European Commission."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "relacorilant"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Corcept Therapeutics Netherlands B.V."
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Fallopian Tube Neoplasms, Peritoneal Neoplasms, Carcinoma, Ovarian Epithelial"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Lifyorli · scheda del medicinale",
+      "en": "Lifyorli · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/lifyorli"
+    }
+   ],
+   "brief": {
+    "it": [
+     "Medicinale orfano"
+    ],
+    "en": [
+     "Orphan medicine"
+    ]
+   },
+   "id": "ema-lifyorli-opinion-2026-09-17",
+   "key": "ema:relacorilant:opinion:2026-09-17",
+   "type": "opinion",
+   "negative": false,
+   "date": "2026-09-17",
+   "tag": {
+    "it": "Parere positivo CHMP",
+    "en": "Positive CHMP opinion"
+   },
+   "title": {
+    "it": "Parere positivo del CHMP per Lifyorli (relacorilant)",
+    "en": "Positive CHMP opinion for Lifyorli (relacorilant)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "other"
+   ],
+   "drugs": [],
+   "companies": [
+    "MaaT PHARMA"
+   ],
+   "indication": {
+    "en": "Treatment of adult patients with acute-graft-versus-host disease (aGvHD)"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "Il comitato scientifico dell'EMA ([[CHMP]]) ha espresso un parere negativo su Xervyteg, a base di Allogeneic faecal microbiota, pooled, proposto da MaaT PHARMA.",
+      "Con un parere negativo il medicinale non può essere autorizzato nella UE, salvo esito diverso di un eventuale riesame."
+     ],
+     "en": [
+      "The EMA's scientific committee ([[CHMP]]) adopted a negative opinion on Xervyteg (Allogeneic faecal microbiota, pooled), submitted by MaaT PHARMA.",
+      "After a negative opinion the medicine cannot be authorised in the EU unless a re-examination reaches a different outcome."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "Allogeneic faecal microbiota, pooled"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "MaaT PHARMA"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Graft vs Host Disease"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Xervyteg · scheda del medicinale",
+      "en": "Xervyteg · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/xervyteg"
+    }
+   ],
+   "id": "ema-xervyteg-opinion-2026-09-17",
+   "key": "ema:allogeneic faecal microbiota, pooled:opinion:2026-09-17",
+   "type": "opinion",
+   "negative": true,
+   "date": "2026-09-17",
+   "tag": {
+    "it": "Parere negativo CHMP",
+    "en": "Negative CHMP opinion"
+   },
+   "title": {
+    "it": "Parere negativo del CHMP per Xervyteg (Allogeneic faecal microbiota, pooled)",
+    "en": "Negative CHMP opinion for Xervyteg (Allogeneic faecal microbiota, pooled)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "oncology"
+   ],
+   "drugs": [],
+   "companies": [
+    "SFL Pharmaceuticals Deutschland GmbH"
+   ],
+   "indication": {
+    "en": "The treatment of adult patients with anaplastic lymphoma kinase (ALK)-positive advanced non-small cell lung cancer (NSCLC)"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "Il comitato scientifico dell'EMA ([[CHMP]]) ha espresso un parere positivo su Gevalka, a base di ensartinib, proposto da SFL Pharmaceuticals Deutschland GmbH.",
+      "Il parere non è ancora un'autorizzazione: la decisione legale spetta alla Commissione europea."
+     ],
+     "en": [
+      "The EMA's scientific committee ([[CHMP]]) adopted a positive opinion on Gevalka (ensartinib), submitted by SFL Pharmaceuticals Deutschland GmbH.",
+      "An opinion is not yet an authorisation: the legal decision rests with the European Commission."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "ensartinib"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "SFL Pharmaceuticals Deutschland GmbH"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Carcinoma, Non-Small-Cell Lung"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Gevalka · scheda del medicinale",
+      "en": "Gevalka · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/gevalka"
+    }
+   ],
+   "id": "ema-gevalka-opinion-2026-09-17",
+   "key": "ema:ensartinib:opinion:2026-09-17",
+   "type": "opinion",
+   "negative": false,
+   "date": "2026-09-17",
+   "tag": {
+    "it": "Parere positivo CHMP",
+    "en": "Positive CHMP opinion"
+   },
+   "title": {
+    "it": "Parere positivo del CHMP per Gevalka (ensartinib)",
+    "en": "Positive CHMP opinion for Gevalka (ensartinib)"
+   }
+  },
+  {
+   "authority": "EMA",
+   "areas": [
+    "neurology"
+   ],
+   "drugs": [],
+   "companies": [
+    "Alexion Europe"
+   ],
+   "summary": {
+    "en": "Immunosuppressants"
+   },
+   "indication": {
+    "en": "Treatment of adult patients with generalised myasthemia gravis (gMG)"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "Il comitato scientifico dell'EMA ([[CHMP]]) ha espresso un parere positivo su Klygefa, a base di gefurulimab, proposto da Alexion Europe.",
+      "Il parere non è ancora un'autorizzazione: la decisione legale spetta alla Commissione europea."
+     ],
+     "en": [
+      "The EMA's scientific committee ([[CHMP]]) adopted a positive opinion on Klygefa (gefurulimab), submitted by Alexion Europe.",
+      "An opinion is not yet an authorisation: the legal decision rests with the European Commission."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Principio attivo",
+      "en": "Active substance"
+     },
+     "v": "gefurulimab"
+    },
+    {
+     "k": {
+      "it": "Titolare",
+      "en": "Holder"
+     },
+     "v": "Alexion Europe"
+    },
+    {
+     "k": {
+      "it": "Area (MeSH)",
+      "en": "Area (MeSH)"
+     },
+     "v": "Myasthenia Gravis"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EMA",
+     "detail": {
+      "it": "Klygefa · scheda del medicinale",
+      "en": "Klygefa · medicine overview"
+     },
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/klygefa"
+    }
+   ],
+   "id": "ema-klygefa-opinion-2026-09-17",
+   "key": "ema:gefurulimab:opinion:2026-09-17",
+   "type": "opinion",
+   "negative": false,
+   "date": "2026-09-17",
+   "tag": {
+    "it": "Parere positivo CHMP",
+    "en": "Positive CHMP opinion"
+   },
+   "title": {
+    "it": "Parere positivo del CHMP per Klygefa (gefurulimab)",
+    "en": "Positive CHMP opinion for Klygefa (gefurulimab)"
+   }
+  },
+  {
+   "id": "fda-nda218592-2026-09-11",
+   "key": "fda:floretyrosine f18:2026-09-11",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-09-11",
+   "areas": [
+    "oncology"
+   ],
+   "drugs": [],
+   "companies": [
+    "Telix"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Pixclara (floretyrosine f18)",
+    "en": "FDA approves Pixclara (floretyrosine f18)"
+   },
+   "indication": {
+    "en": "PIXCLARA is indicated for use with positron emission tomography (PET) to differentiate recurrent or progressive glioma from treatment-related change, in conjunction with other diagnostic evaluations, in adults and pediatric patients 1 month of age and older. PIXCLARA is a radioactive diagnostic drug indicated for use with positron emission tomography (PET) to differentiate recurrent or progressive glioma from treatment-related change, in conjunction with other diagnostic evaluations, in adults and pediatric patients 1 month of age and older. ( 1 )"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Pixclara, a base di floretyrosine f18, di Telix.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato. Il meccanismo d'azione è nella spiegazione Tecnica."
+     ],
+     "en": [
+      "The US FDA approved Pixclara (floretyrosine f18) from Telix.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for. The mechanism of action is in the Technical explanation."
+     ]
+    },
+    "technical": {
+     "en": [
+      "## Mechanism of action",
+      "Floretyrosine F 18 is a radiolabeled derivative of tyrosine and a substrate for the Large Neutral Amino Acid Transporter 1 and 2 (LAT). LAT is a sodium-independent exchanger protein that transports large neutral amino acids (e.g., tyrosine, phenylalanine) across cell membranes, and it is highly expressed in the blood-brain barrier and glioma tumor tissue. Consequently, floretyrosine F 18 accumulates in cells that express LAT on their surface. Fluorine-18 is a β+ emitting radionuclide that enables positron emission tomography."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "NDA218592"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · NDA218592",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218592"
+    }
+   ]
+  },
+  {
+   "id": "fda-bla761463-2026-09-11",
+   "key": "fda:apitegromab-mstn:2026-09-11",
+   "type": "approval",
+   "authority": "FDA",
+   "date": "2026-09-11",
+   "areas": [
+    "neurology"
+   ],
+   "drugs": [],
+   "companies": [
+    "Scholar Rock Inc"
+   ],
+   "tag": {
+    "it": "Approvazione FDA",
+    "en": "FDA approval"
+   },
+   "title": {
+    "it": "La FDA approva Isembyld (apitegromab-mstn)",
+    "en": "FDA approves Isembyld (apitegromab-mstn)"
+   },
+   "indication": {
+    "en": "ISEMBYLD is indicated for the treatment of spinal muscular atrophy (SMA) in adults and pediatric patients 2 years of age and older who are currently receiving a survival motor neuron 2 (SMN2)-targeted treatment. ISEMBYLD is a recombinant monoclonal antibody targeting proforms of myostatin, indicated for the treatment of spinal muscular atrophy (SMA) in adults and pediatric patients 2 years of age and older who are currently receiving a survival motor neuron 2 (SMN2)-targeted treatment. ( 1 )"
+   },
+   "explain": {
+    "simple": {
+     "it": [
+      "La FDA statunitense ha approvato Isembyld, a base di apitegromab-mstn, di Scholar Rock Inc.",
+      "L'indicazione approvata, riportata qui sopra dal foglietto ufficiale FDA, definisce per quali pazienti il farmaco può essere usato. Il meccanismo d'azione è nella spiegazione Tecnica."
+     ],
+     "en": [
+      "The US FDA approved Isembyld (apitegromab-mstn) from Scholar Rock Inc.",
+      "The approved indication, quoted above from the official FDA label, defines which patients the drug can be used for. The mechanism of action is in the Technical explanation."
+     ]
+    },
+    "technical": {
+     "en": [
+      "## Mechanism of action",
+      "ISEMBYLD is a fully human monoclonal IgG4 antibody that binds to promyostatin and latent myostatin and inhibits the activation of myostatin, blocking myostatin signaling."
+     ]
+    }
+   },
+   "facts": [
+    {
+     "k": {
+      "it": "Domanda",
+      "en": "Application"
+     },
+     "v": "BLA761463"
+    },
+    {
+     "k": {
+      "it": "Classe",
+      "en": "Class"
+     },
+     "v": "Type 1 - New Molecular Entity"
+    }
+   ],
+   "sources": [
+    {
+     "name": "FDA",
+     "detail": "Drugs@FDA · BLA761463",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761463"
+    }
+   ]
+  }
+ ]
+}

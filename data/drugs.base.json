@@ -1,0 +1,149 @@
+{
+  "_note": "Farmaci monitorati. Lo script scripts/update_data.py aggiunge stato FDA/EMA, studi da ClinicalTrials.gov e fase attuale, e scrive data/drugs.json.",
+  "drugs": [
+    {
+      "id": "orforglipron",
+      "inn": "orforglipron",
+      "brands": ["Foundayo"],
+      "company": "Eli Lilly",
+      "companies": ["Eli Lilly"],
+      "areas": ["metabolic"],
+      "modality": { "it": "Piccola molecola orale", "en": "Oral small molecule" },
+      "target": { "it": "Recettore del GLP-1", "en": "GLP-1 receptor" },
+      "mechanism": {
+        "it": "[[GLP-1|Agonista del recettore GLP-1]] non peptidico, assunto per bocca una volta al giorno.",
+        "en": "Non-peptide [[GLP-1|GLP-1 receptor agonist]] taken orally once a day."
+      },
+      "query": { "fda": "orforglipron", "ema": "orforglipron", "ctgov": "orforglipron" },
+      "milestones": [
+        { "date": "2025-09-18", "authority": "PUBMED", "label": { "it": "ACHIEVE-1 (Fase 3, diabete di tipo 2) pubblicato sul NEJM", "en": "ACHIEVE-1 (phase 3, type 2 diabetes) published in NEJM" }, "url": "https://pubmed.ncbi.nlm.nih.gov/40544435/" }
+      ]
+    },
+    {
+      "id": "lenacapavir",
+      "inn": "lenacapavir",
+      "brands": ["Yeztugo", "Sunlenca", "Yeytuo"],
+      "company": "Gilead Sciences",
+      "companies": ["Gilead Sciences"],
+      "areas": ["infectious"],
+      "modality": { "it": "Piccola molecola, iniettabile a lunga durata", "en": "Small molecule, long-acting injectable" },
+      "target": { "it": "Capside di HIV-1", "en": "HIV-1 capsid" },
+      "mechanism": {
+        "it": "Inibitore del [[capside]] di HIV-1: interferisce con trasporto nel nucleo, assemblaggio e rilascio del virus.",
+        "en": "HIV-1 [[capside|capsid]] inhibitor: interferes with nuclear import, assembly and release of the virus."
+      },
+      "query": { "fda": "lenacapavir", "ema": "lenacapavir", "ctgov": "lenacapavir" },
+      "milestones": [
+        { "date": "2024-10-03", "authority": "PUBMED", "label": { "it": "PURPOSE 1 (Fase 3, PrEP) pubblicato sul NEJM", "en": "PURPOSE 1 (phase 3, PrEP) published in NEJM" }, "url": "https://pubmed.ncbi.nlm.nih.gov/39046157/" }
+      ]
+    },
+    {
+      "id": "lecanemab",
+      "inn": "lecanemab",
+      "brands": ["Leqembi"],
+      "company": "Eisai · Biogen",
+      "companies": ["Eisai", "Biogen"],
+      "areas": ["neurology"],
+      "modality": { "it": "Anticorpo monoclonale IgG1", "en": "IgG1 monoclonal antibody" },
+      "target": { "it": "Protofibrille e aggregati di beta-amiloide", "en": "Amyloid beta protofibrils and aggregates" },
+      "mechanism": {
+        "it": "Lega forme aggregate solubili e insolubili di [[amiloide|beta-amiloide]] e ne favorisce la rimozione.",
+        "en": "Binds aggregated soluble and insoluble forms of [[amiloide|amyloid beta]] and promotes their clearance."
+      },
+      "query": { "fda": "lecanemab", "ema": "lecanemab", "ctgov": "lecanemab" },
+      "milestones": [
+        { "date": "2023-01-05", "authority": "PUBMED", "label": { "it": "Clarity AD (Fase 3) pubblicato sul NEJM", "en": "Clarity AD (phase 3) published in NEJM" }, "url": "https://pubmed.ncbi.nlm.nih.gov/36449413/" }
+      ]
+    },
+    {
+      "id": "donanemab",
+      "inn": "donanemab",
+      "brands": ["Kisunla"],
+      "company": "Eli Lilly",
+      "companies": ["Eli Lilly"],
+      "areas": ["neurology"],
+      "modality": { "it": "Anticorpo monoclonale IgG1", "en": "IgG1 monoclonal antibody" },
+      "target": { "it": "Beta-amiloide N3pG nelle placche", "en": "N3pG amyloid beta in plaques" },
+      "mechanism": {
+        "it": "Riconosce la forma [[N3pG]] della beta-amiloide, presente nelle placche consolidate, e ne favorisce la rimozione.",
+        "en": "Recognises the [[N3pG]] form of amyloid beta found in established plaques and promotes their clearance."
+      },
+      "query": { "fda": "donanemab", "ema": "donanemab", "ctgov": "donanemab" },
+      "milestones": [
+        { "date": "2023-08-08", "authority": "PUBMED", "label": { "it": "TRAILBLAZER-ALZ 2 (Fase 3) pubblicato su JAMA", "en": "TRAILBLAZER-ALZ 2 (phase 3) published in JAMA" }, "url": "https://pubmed.ncbi.nlm.nih.gov/37459141/" }
+      ]
+    },
+    {
+      "id": "zenocutuzumab",
+      "inn": "zenocutuzumab",
+      "brands": ["Bizengri"],
+      "company": "Merus",
+      "companies": ["Merus"],
+      "areas": ["oncology", "rare"],
+      "modality": { "it": "Anticorpo bispecifico", "en": "Bispecific antibody" },
+      "target": { "it": "HER2 × HER3", "en": "HER2 × HER3" },
+      "mechanism": {
+        "it": "Lega HER2 e blocca il legame di NRG1 a HER3, spegnendo la via PI3K–AKT nei tumori con [[NRG1|fusione di NRG1]].",
+        "en": "Binds HER2 and blocks NRG1 binding to HER3, shutting down PI3K–AKT signalling in [[NRG1|NRG1 fusion]]-positive tumours."
+      },
+      "query": { "fda": "zenocutuzumab", "ema": "zenocutuzumab", "ctgov": "zenocutuzumab" },
+      "milestones": [
+        { "date": "2025-02-06", "authority": "PUBMED", "label": { "it": "eNRGy (Fase 2) pubblicato sul NEJM", "en": "eNRGy (phase 2) published in NEJM" }, "url": "https://pubmed.ncbi.nlm.nih.gov/39908431/" }
+      ]
+    },
+    {
+      "id": "exa-cel",
+      "inn": "exagamglogene autotemcel",
+      "brands": ["Casgevy"],
+      "company": "Vertex · CRISPR Therapeutics",
+      "companies": ["Vertex Pharmaceuticals", "CRISPR Therapeutics"],
+      "areas": ["hematology", "rare"],
+      "modality": { "it": "Terapia cellulare autologa con editing CRISPR", "en": "Autologous CRISPR-edited cell therapy" },
+      "target": { "it": "Enhancer eritroide di BCL11A", "en": "BCL11A erythroid enhancer" },
+      "mechanism": {
+        "it": "Cellule staminali del paziente modificate con [[CRISPR]] per spegnere [[BCL11A]] e riattivare l'[[HbF|emoglobina fetale]].",
+        "en": "The patient's stem cells are edited with [[CRISPR]] to switch off [[BCL11A]] and reactivate [[HbF|fetal haemoglobin]]."
+      },
+      "query": { "fda": null, "ema": "exagamglogene autotemcel", "ctgov": "exagamglogene autotemcel OR CTX001" },
+      "fda": { "status": "approved", "date": "2023-12-08", "ref": "CBER", "url": "https://www.fda.gov/vaccines-blood-biologics/casgevy" },
+      "milestones": [
+        { "date": "2023-11-16", "authority": "MHRA", "label": { "it": "Prima autorizzazione al mondo (Regno Unito)", "en": "First authorisation worldwide (UK)" } },
+        { "date": "2023-12-08", "authority": "FDA", "label": { "it": "Approvazione FDA per l'anemia falciforme", "en": "FDA approval for sickle cell disease" }, "url": "https://www.fda.gov/vaccines-blood-biologics/casgevy" },
+        { "date": "2024-01-16", "authority": "FDA", "label": { "it": "Approvazione FDA per la beta-talassemia trasfusione-dipendente", "en": "FDA approval for transfusion-dependent beta thalassaemia" }, "url": "https://www.fda.gov/vaccines-blood-biologics/casgevy" },
+        { "date": "2024-05-09", "authority": "PUBMED", "label": { "it": "CLIMB SCD-121 pubblicato sul NEJM", "en": "CLIMB SCD-121 published in NEJM" }, "url": "https://pubmed.ncbi.nlm.nih.gov/38661449/" }
+      ]
+    },
+    {
+      "id": "retatrutide",
+      "inn": "retatrutide",
+      "brands": [],
+      "company": "Eli Lilly",
+      "companies": ["Eli Lilly"],
+      "areas": ["metabolic"],
+      "modality": { "it": "Peptide iniettabile settimanale", "en": "Once-weekly injectable peptide" },
+      "target": { "it": "Recettori GIP, GLP-1 e glucagone", "en": "GIP, GLP-1 and glucagon receptors" },
+      "mechanism": {
+        "it": "Triplo agonista dei recettori di GIP, [[GLP-1]] e glucagone, in sviluppo per obesità e malattie correlate.",
+        "en": "Triple agonist of the GIP, [[GLP-1]] and glucagon receptors, in development for obesity and related conditions."
+      },
+      "query": { "fda": "retatrutide", "ema": "retatrutide", "ctgov": "retatrutide" },
+      "milestones": []
+    },
+    {
+      "id": "trontinemab",
+      "inn": "trontinemab",
+      "brands": [],
+      "company": "Roche",
+      "companies": ["Roche"],
+      "areas": ["neurology"],
+      "modality": { "it": "Anticorpo con navetta per la barriera ematoencefalica", "en": "Blood–brain barrier shuttle antibody" },
+      "target": { "it": "Beta-amiloide + recettore della transferrina 1", "en": "Amyloid beta + transferrin receptor 1" },
+      "mechanism": {
+        "it": "Anticorpo anti-[[amiloide]] legato a un modulo che sfrutta il recettore della transferrina per attraversare la barriera ematoencefalica.",
+        "en": "Anti-[[amiloide|amyloid]] antibody fused to a module that uses the transferrin receptor to cross the blood–brain barrier."
+      },
+      "query": { "fda": "trontinemab", "ema": "trontinemab", "ctgov": "trontinemab" },
+      "milestones": []
+    }
+  ]
+}

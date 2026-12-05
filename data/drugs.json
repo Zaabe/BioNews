@@ -1,0 +1,999 @@
+{
+ "generatedAt": "2026-12-05T10:29:33Z",
+ "drugs": [
+  {
+   "id": "orforglipron",
+   "inn": "orforglipron",
+   "brands": [
+    "Foundayo"
+   ],
+   "company": "Eli Lilly",
+   "companies": [
+    "Eli Lilly"
+   ],
+   "areas": [
+    "metabolic"
+   ],
+   "modality": {
+    "it": "Piccola molecola orale",
+    "en": "Oral small molecule"
+   },
+   "target": {
+    "it": "Recettore del GLP-1",
+    "en": "GLP-1 receptor"
+   },
+   "mechanism": {
+    "it": "[[GLP-1|Agonista del recettore GLP-1]] non peptidico, assunto per bocca una volta al giorno.",
+    "en": "Non-peptide [[GLP-1|GLP-1 receptor agonist]] taken orally once a day."
+   },
+   "milestones": [
+    {
+     "date": "2025-09-18",
+     "authority": "PUBMED",
+     "label": {
+      "it": "ACHIEVE-1 (Fase 3, diabete di tipo 2) pubblicato sul NEJM",
+      "en": "ACHIEVE-1 (phase 3, type 2 diabetes) published in NEJM"
+     },
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40544435/"
+    },
+    {
+     "date": "2026-04-01",
+     "authority": "FDA",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934",
+     "label": {
+      "it": "Foundayo: approvazione FDA (NDA220934)",
+      "en": "Foundayo: FDA approval (NDA220934)"
+     }
+    },
+    {
+     "date": "2026-10-15",
+     "authority": "EMA",
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/foundayo",
+     "label": {
+      "it": "Foundayo: parere positivo del CHMP",
+      "en": "Foundayo: positive CHMP opinion"
+     }
+    }
+   ],
+   "fda": {
+    "status": "approved",
+    "date": "2026-04-01",
+    "ref": "NDA220934",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934"
+   },
+   "ema": {
+    "status": "opinion",
+    "date": "2026-10-15",
+    "ref": "Foundayo",
+    "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/foundayo"
+   },
+   "trials": [
+    {
+     "nct": "NCT06672549",
+     "acronym": "ADVANCE",
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT06672939",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07202884",
+     "acronym": "RESTRAIN-SUI",
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07223593",
+     "acronym": "ATTAIN-PAD",
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07241390",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07613307",
+     "acronym": "ACHIEVE-RAM",
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    }
+   ],
+   "phase": "approved",
+   "asOf": "2026-12-05"
+  },
+  {
+   "id": "lenacapavir",
+   "inn": "lenacapavir",
+   "brands": [
+    "Yeztugo",
+    "Sunlenca",
+    "Yeytuo"
+   ],
+   "company": "Gilead Sciences",
+   "companies": [
+    "Gilead Sciences"
+   ],
+   "areas": [
+    "infectious"
+   ],
+   "modality": {
+    "it": "Piccola molecola, iniettabile a lunga durata",
+    "en": "Small molecule, long-acting injectable"
+   },
+   "target": {
+    "it": "Capside di HIV-1",
+    "en": "HIV-1 capsid"
+   },
+   "mechanism": {
+    "it": "Inibitore del [[capside]] di HIV-1: interferisce con trasporto nel nucleo, assemblaggio e rilascio del virus.",
+    "en": "HIV-1 [[capside|capsid]] inhibitor: interferes with nuclear import, assembly and release of the virus."
+   },
+   "milestones": [
+    {
+     "date": "2022-06-23",
+     "authority": "EMA",
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/sunlenca",
+     "label": {
+      "it": "Sunlenca: parere positivo del CHMP",
+      "en": "Sunlenca: positive CHMP opinion"
+     }
+    },
+    {
+     "date": "2022-08-17",
+     "authority": "EMA",
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/sunlenca",
+     "label": {
+      "it": "Sunlenca: autorizzazione della Commissione europea",
+      "en": "Sunlenca: European Commission authorisation"
+     }
+    },
+    {
+     "date": "2022-12-22",
+     "authority": "FDA",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215973",
+     "label": {
+      "it": "Sunlenca: approvazione FDA (NDA215973)",
+      "en": "Sunlenca: FDA approval (NDA215973)"
+     }
+    },
+    {
+     "date": "2022-12-22",
+     "authority": "FDA",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215974",
+     "label": {
+      "it": "Sunlenca: approvazione FDA (NDA215974)",
+      "en": "Sunlenca: FDA approval (NDA215974)"
+     }
+    },
+    {
+     "date": "2024-10-03",
+     "authority": "PUBMED",
+     "label": {
+      "it": "PURPOSE 1 (Fase 3, PrEP) pubblicato sul NEJM",
+      "en": "PURPOSE 1 (phase 3, PrEP) published in NEJM"
+     },
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39046157/"
+    },
+    {
+     "date": "2025-06-18",
+     "authority": "FDA",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220018",
+     "label": {
+      "it": "Yeztugo: approvazione FDA (NDA220018)",
+      "en": "Yeztugo: FDA approval (NDA220018)"
+     }
+    },
+    {
+     "date": "2025-06-18",
+     "authority": "FDA",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220020",
+     "label": {
+      "it": "Yeztugo: approvazione FDA (NDA220020)",
+      "en": "Yeztugo: FDA approval (NDA220020)"
+     }
+    },
+    {
+     "date": "2025-07-24",
+     "authority": "EMA",
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/yeytuo",
+     "label": {
+      "it": "Yeytuo: parere positivo del CHMP",
+      "en": "Yeytuo: positive CHMP opinion"
+     }
+    },
+    {
+     "date": "2025-08-25",
+     "authority": "EMA",
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/yeytuo",
+     "label": {
+      "it": "Yeytuo: autorizzazione della Commissione europea",
+      "en": "Yeytuo: European Commission authorisation"
+     }
+    },
+    {
+     "date": "2026-08-27",
+     "authority": "FDA",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221104",
+     "label": {
+      "it": "Bixlenvo: approvazione FDA (NDA221104)",
+      "en": "Bixlenvo: FDA approval (NDA221104)"
+     }
+    },
+    {
+     "date": "2026-08-27",
+     "authority": "FDA",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221443",
+     "label": {
+      "it": "Bixlenvo Sunlenca Starter Pack: approvazione FDA (NDA221443)",
+      "en": "Bixlenvo Sunlenca Starter Pack: FDA approval (NDA221443)"
+     }
+    }
+   ],
+   "fda": {
+    "status": "approved",
+    "date": "2022-12-22",
+    "ref": "NDA215973",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215973"
+   },
+   "ema": {
+    "status": "authorised",
+    "date": "2022-08-17",
+    "ref": "Sunlenca",
+    "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/sunlenca"
+   },
+   "trials": [
+    {
+     "nct": "NCT07218211",
+     "acronym": "INCLUSION",
+     "phases": [
+      "PHASE4"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07682961",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07683000",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07708727",
+     "acronym": null,
+     "phases": [
+      "PHASE2",
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07908446",
+     "acronym": "ARTISTRY-3",
+     "phases": [
+      "PHASE4"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT04150068",
+     "acronym": "CAPELLA",
+     "phases": [
+      "PHASE2",
+      "PHASE3"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 3
+    }
+   ],
+   "phase": "approved",
+   "asOf": "2026-12-05"
+  },
+  {
+   "id": "lecanemab",
+   "inn": "lecanemab",
+   "brands": [
+    "Leqembi"
+   ],
+   "company": "Eisai · Biogen",
+   "companies": [
+    "Eisai",
+    "Biogen"
+   ],
+   "areas": [
+    "neurology"
+   ],
+   "modality": {
+    "it": "Anticorpo monoclonale IgG1",
+    "en": "IgG1 monoclonal antibody"
+   },
+   "target": {
+    "it": "Protofibrille e aggregati di beta-amiloide",
+    "en": "Amyloid beta protofibrils and aggregates"
+   },
+   "mechanism": {
+    "it": "Lega forme aggregate solubili e insolubili di [[amiloide|beta-amiloide]] e ne favorisce la rimozione.",
+    "en": "Binds aggregated soluble and insoluble forms of [[amiloide|amyloid beta]] and promotes their clearance."
+   },
+   "milestones": [
+    {
+     "date": "2023-01-05",
+     "authority": "PUBMED",
+     "label": {
+      "it": "Clarity AD (Fase 3) pubblicato sul NEJM",
+      "en": "Clarity AD (phase 3) published in NEJM"
+     },
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36449413/"
+    },
+    {
+     "date": "2023-01-06",
+     "authority": "FDA",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761269",
+     "label": {
+      "it": "Leqembi: approvazione FDA (BLA761269)",
+      "en": "Leqembi: FDA approval (BLA761269)"
+     }
+    },
+    {
+     "date": "2024-11-14",
+     "authority": "EMA",
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/leqembi",
+     "label": {
+      "it": "Leqembi: parere positivo del CHMP",
+      "en": "Leqembi: positive CHMP opinion"
+     }
+    },
+    {
+     "date": "2025-04-15",
+     "authority": "EMA",
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/leqembi",
+     "label": {
+      "it": "Leqembi: autorizzazione della Commissione europea",
+      "en": "Leqembi: European Commission authorisation"
+     }
+    },
+    {
+     "date": "2025-08-29",
+     "authority": "FDA",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761375",
+     "label": {
+      "it": "Lecanemab Autoinjector: approvazione FDA (BLA761375)",
+      "en": "Lecanemab Autoinjector: FDA approval (BLA761375)"
+     }
+    }
+   ],
+   "fda": {
+    "status": "approved",
+    "date": "2023-01-06",
+    "ref": "BLA761269",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761269"
+   },
+   "ema": {
+    "status": "authorised",
+    "date": "2025-04-15",
+    "ref": "Leqembi",
+    "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/leqembi"
+   },
+   "trials": [
+    {
+     "nct": "NCT06530732",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07604896",
+     "acronym": null,
+     "phases": [
+      "PHASE4"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07688460",
+     "acronym": "ECL-Lecanemab",
+     "phases": [
+      "PHASE4"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT01760005",
+     "acronym": "DIAN-TU",
+     "phases": [
+      "PHASE2",
+      "PHASE3"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT03887455",
+     "acronym": "Clarity AD",
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT04468659",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 3
+    }
+   ],
+   "phase": "approved",
+   "asOf": "2026-12-05"
+  },
+  {
+   "id": "donanemab",
+   "inn": "donanemab",
+   "brands": [
+    "Kisunla"
+   ],
+   "company": "Eli Lilly",
+   "companies": [
+    "Eli Lilly"
+   ],
+   "areas": [
+    "neurology"
+   ],
+   "modality": {
+    "it": "Anticorpo monoclonale IgG1",
+    "en": "IgG1 monoclonal antibody"
+   },
+   "target": {
+    "it": "Beta-amiloide N3pG nelle placche",
+    "en": "N3pG amyloid beta in plaques"
+   },
+   "mechanism": {
+    "it": "Riconosce la forma [[N3pG]] della beta-amiloide, presente nelle placche consolidate, e ne favorisce la rimozione.",
+    "en": "Recognises the [[N3pG]] form of amyloid beta found in established plaques and promotes their clearance."
+   },
+   "milestones": [
+    {
+     "date": "2023-08-08",
+     "authority": "PUBMED",
+     "label": {
+      "it": "TRAILBLAZER-ALZ 2 (Fase 3) pubblicato su JAMA",
+      "en": "TRAILBLAZER-ALZ 2 (phase 3) published in JAMA"
+     },
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37459141/"
+    },
+    {
+     "date": "2024-07-02",
+     "authority": "FDA",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761248",
+     "label": {
+      "it": "Kisunla: approvazione FDA (BLA761248)",
+      "en": "Kisunla: FDA approval (BLA761248)"
+     }
+    },
+    {
+     "date": "2025-07-24",
+     "authority": "EMA",
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/kisunla",
+     "label": {
+      "it": "Kisunla: parere positivo del CHMP",
+      "en": "Kisunla: positive CHMP opinion"
+     }
+    },
+    {
+     "date": "2025-09-24",
+     "authority": "EMA",
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/kisunla",
+     "label": {
+      "it": "Kisunla: autorizzazione della Commissione europea",
+      "en": "Kisunla: European Commission authorisation"
+     }
+    }
+   ],
+   "fda": {
+    "status": "approved",
+    "date": "2024-07-02",
+    "ref": "BLA761248",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761248"
+   },
+   "ema": {
+    "status": "authorised",
+    "date": "2025-09-24",
+    "ref": "Kisunla",
+    "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/kisunla"
+   },
+   "trials": [
+    {
+     "nct": "NCT06911944",
+     "acronym": "ALADDIN",
+     "phases": [
+      "PHASE4"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT06996730",
+     "acronym": null,
+     "phases": [
+      "PHASE2",
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07571161",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07602582",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT04437511",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT05026866",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 3
+    }
+   ],
+   "phase": "approved",
+   "asOf": "2026-12-05"
+  },
+  {
+   "id": "zenocutuzumab",
+   "inn": "zenocutuzumab",
+   "brands": [
+    "Bizengri"
+   ],
+   "company": "Merus",
+   "companies": [
+    "Merus"
+   ],
+   "areas": [
+    "oncology",
+    "rare"
+   ],
+   "modality": {
+    "it": "Anticorpo bispecifico",
+    "en": "Bispecific antibody"
+   },
+   "target": {
+    "it": "HER2 × HER3",
+    "en": "HER2 × HER3"
+   },
+   "mechanism": {
+    "it": "Lega HER2 e blocca il legame di NRG1 a HER3, spegnendo la via PI3K–AKT nei tumori con [[NRG1|fusione di NRG1]].",
+    "en": "Binds HER2 and blocks NRG1 binding to HER3, shutting down PI3K–AKT signalling in [[NRG1|NRG1 fusion]]-positive tumours."
+   },
+   "milestones": [
+    {
+     "date": "2024-12-04",
+     "authority": "FDA",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761352",
+     "label": {
+      "it": "Bizengri: approvazione FDA (BLA761352)",
+      "en": "Bizengri: FDA approval (BLA761352)"
+     }
+    },
+    {
+     "date": "2025-02-06",
+     "authority": "PUBMED",
+     "label": {
+      "it": "eNRGy (Fase 2) pubblicato sul NEJM",
+      "en": "eNRGy (phase 2) published in NEJM"
+     },
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39908431/"
+    }
+   ],
+   "fda": {
+    "status": "approved",
+    "date": "2024-12-04",
+    "ref": "BLA761352",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761352"
+   },
+   "trials": [
+    {
+     "nct": "NCT02912949",
+     "acronym": null,
+     "phases": [
+      "PHASE2"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 2
+    },
+    {
+     "nct": "NCT03321981",
+     "acronym": null,
+     "phases": [
+      "PHASE2"
+     ],
+     "status": "COMPLETED",
+     "rank": 2
+    },
+    {
+     "nct": "NCT05588609",
+     "acronym": null,
+     "phases": [
+      "PHASE2"
+     ],
+     "status": "TERMINATED",
+     "rank": 2
+    }
+   ],
+   "phase": "approved",
+   "asOf": "2026-12-05"
+  },
+  {
+   "id": "exa-cel",
+   "inn": "exagamglogene autotemcel",
+   "brands": [
+    "Casgevy"
+   ],
+   "company": "Vertex · CRISPR Therapeutics",
+   "companies": [
+    "Vertex Pharmaceuticals",
+    "CRISPR Therapeutics"
+   ],
+   "areas": [
+    "hematology",
+    "rare"
+   ],
+   "modality": {
+    "it": "Terapia cellulare autologa con editing CRISPR",
+    "en": "Autologous CRISPR-edited cell therapy"
+   },
+   "target": {
+    "it": "Enhancer eritroide di BCL11A",
+    "en": "BCL11A erythroid enhancer"
+   },
+   "mechanism": {
+    "it": "Cellule staminali del paziente modificate con [[CRISPR]] per spegnere [[BCL11A]] e riattivare l'[[HbF|emoglobina fetale]].",
+    "en": "The patient's stem cells are edited with [[CRISPR]] to switch off [[BCL11A]] and reactivate [[HbF|fetal haemoglobin]]."
+   },
+   "fda": {
+    "status": "approved",
+    "date": "2023-12-08",
+    "ref": "CBER",
+    "url": "https://www.fda.gov/vaccines-blood-biologics/casgevy"
+   },
+   "milestones": [
+    {
+     "date": "2023-11-16",
+     "authority": "MHRA",
+     "label": {
+      "it": "Prima autorizzazione al mondo (Regno Unito)",
+      "en": "First authorisation worldwide (UK)"
+     }
+    },
+    {
+     "date": "2023-12-08",
+     "authority": "FDA",
+     "label": {
+      "it": "Approvazione FDA per l'anemia falciforme",
+      "en": "FDA approval for sickle cell disease"
+     },
+     "url": "https://www.fda.gov/vaccines-blood-biologics/casgevy"
+    },
+    {
+     "date": "2023-12-14",
+     "authority": "EMA",
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/casgevy",
+     "label": {
+      "it": "Casgevy: parere positivo del CHMP",
+      "en": "Casgevy: positive CHMP opinion"
+     }
+    },
+    {
+     "date": "2024-01-16",
+     "authority": "FDA",
+     "label": {
+      "it": "Approvazione FDA per la beta-talassemia trasfusione-dipendente",
+      "en": "FDA approval for transfusion-dependent beta thalassaemia"
+     },
+     "url": "https://www.fda.gov/vaccines-blood-biologics/casgevy"
+    },
+    {
+     "date": "2024-02-09",
+     "authority": "EMA",
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/casgevy",
+     "label": {
+      "it": "Casgevy: autorizzazione della Commissione europea",
+      "en": "Casgevy: European Commission authorisation"
+     }
+    },
+    {
+     "date": "2024-05-09",
+     "authority": "PUBMED",
+     "label": {
+      "it": "CLIMB SCD-121 pubblicato sul NEJM",
+      "en": "CLIMB SCD-121 published in NEJM"
+     },
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38661449/"
+    }
+   ],
+   "ema": {
+    "status": "authorised",
+    "date": "2024-02-09",
+    "ref": "Casgevy",
+    "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/casgevy"
+   },
+   "trials": [
+    {
+     "nct": "NCT05477563",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT03655678",
+     "acronym": null,
+     "phases": [
+      "PHASE2",
+      "PHASE3"
+     ],
+     "status": "COMPLETED",
+     "rank": 3
+    },
+    {
+     "nct": "NCT03745287",
+     "acronym": null,
+     "phases": [
+      "PHASE2",
+      "PHASE3"
+     ],
+     "status": "COMPLETED",
+     "rank": 3
+    },
+    {
+     "nct": "NCT04208529",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "ENROLLING_BY_INVITATION",
+     "rank": 3
+    },
+    {
+     "nct": "NCT05329649",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT05356195",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 3
+    }
+   ],
+   "phase": "approved",
+   "asOf": "2026-12-05"
+  },
+  {
+   "id": "retatrutide",
+   "inn": "retatrutide",
+   "brands": [],
+   "company": "Eli Lilly",
+   "companies": [
+    "Eli Lilly"
+   ],
+   "areas": [
+    "metabolic"
+   ],
+   "modality": {
+    "it": "Peptide iniettabile settimanale",
+    "en": "Once-weekly injectable peptide"
+   },
+   "target": {
+    "it": "Recettori GIP, GLP-1 e glucagone",
+    "en": "GIP, GLP-1 and glucagon receptors"
+   },
+   "mechanism": {
+    "it": "Triplo agonista dei recettori di GIP, [[GLP-1]] e glucagone, in sviluppo per obesità e malattie correlate.",
+    "en": "Triple agonist of the GIP, [[GLP-1]] and glucagon receptors, in development for obesity and related conditions."
+   },
+   "milestones": [],
+   "trials": [
+    {
+     "nct": "NCT07165028",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT05882045",
+     "acronym": "TRIUMPH-3",
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "COMPLETED",
+     "rank": 3
+    },
+    {
+     "nct": "NCT05929066",
+     "acronym": "TRIUMPH-1",
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "COMPLETED",
+     "rank": 3
+    },
+    {
+     "nct": "NCT05929079",
+     "acronym": "TRIUMPH-2",
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "COMPLETED",
+     "rank": 3
+    },
+    {
+     "nct": "NCT05931367",
+     "acronym": "TRIUMPH-4",
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "COMPLETED",
+     "rank": 3
+    },
+    {
+     "nct": "NCT06260722",
+     "acronym": null,
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 3
+    }
+   ],
+   "phase": "p3",
+   "asOf": "2026-12-05"
+  },
+  {
+   "id": "trontinemab",
+   "inn": "trontinemab",
+   "brands": [],
+   "company": "Roche",
+   "companies": [
+    "Roche"
+   ],
+   "areas": [
+    "neurology"
+   ],
+   "modality": {
+    "it": "Anticorpo con navetta per la barriera ematoencefalica",
+    "en": "Blood–brain barrier shuttle antibody"
+   },
+   "target": {
+    "it": "Beta-amiloide + recettore della transferrina 1",
+    "en": "Amyloid beta + transferrin receptor 1"
+   },
+   "mechanism": {
+    "it": "Anticorpo anti-[[amiloide]] legato a un modulo che sfrutta il recettore della transferrina per attraversare la barriera ematoencefalica.",
+    "en": "Anti-[[amiloide|amyloid]] antibody fused to a module that uses the transferrin receptor to cross the blood–brain barrier."
+   },
+   "milestones": [],
+   "trials": [
+    {
+     "nct": "NCT07717411",
+     "acronym": "PrevenTRON",
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07169578",
+     "acronym": "TRONTIER 1",
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT07170150",
+     "acronym": "TRONTIER 2",
+     "phases": [
+      "PHASE3"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 3
+    },
+    {
+     "nct": "NCT04639050",
+     "acronym": null,
+     "phases": [
+      "PHASE1",
+      "PHASE2"
+     ],
+     "status": "ACTIVE_NOT_RECRUITING",
+     "rank": 2
+    }
+   ],
+   "phase": "p3",
+   "asOf": "2026-12-05"
+  }
+ ]
+}

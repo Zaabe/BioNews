@@ -1,0 +1,148 @@
+# BioNews
+
+Webapp per iPhone (PWA) con notizie verificate su farmaci e biotech: approvazioni FDA ed EMA, pareri del CHMP, avanzamenti degli studi clinici e nuove pubblicazioni. I dati arrivano dalle fonti ufficiali.
+
+Stile: **A · Clinico**, scelto dal [canvas di design](https://claude.ai/artifact/KVtvj96JSs2VcNYbs9GqFq).
+
+## Come è fatta
+
+| Parte | Cosa fa |
+|---|---|
+| App (`index.html`, `css/`, `js/`) | PWA statica, senza build: moduli JavaScript caricati direttamente dal browser |
+| `scripts/update_data.py` | Scarica i dati dalle fonti ufficiali, li traduce e scrive `feed.json`, `drugs.json`, `meta.json` |
+| `scripts/scheduler.py` | Rilancia l'aggiornamento a intervalli regolari (usato nel container) |
+| `data/curated.json`, `glossary.json`, `drugs.base.json` | Contenuti editoriali, versionati in git |
+| `docker-compose.yml` + `docker/` | Stack per Portainer: container `web` (nginx) e `updater` (Python) |
+
+Servono solo Python 3.9 o successivo e la sua libreria standard: nessuna dipendenza esterna.
+
+## Pubblicazione con Portainer e Nginx Proxy Manager
+
+Lo stack ha due container che condividono il volume `bionews-data`:
+
+- **`updater`**: all'avvio e poi ogni 12 ore scarica i dati, li traduce se c'è una chiave e li scrive nel volume. Lì conserva anche la cache delle traduzioni e lo stato degli studi clinici.
+- **`web`**: nginx serve l'app e legge i dati aggiornati dal volume, in sola lettura. Al primo avvio, finché l'updater non ha finito (circa un minuto), mostra gli articoli editoriali e la pipeline di base.
+
+### 1. Crea lo stack in Portainer
+
+1. **Stacks → Add stack**, scegli un nome (es. `bionews`) e il metodo **Repository**.
+2. **Repository URL**: l'indirizzo del repository Git. Se è privato, attiva **Authentication** e inserisci utente e token di accesso.
+3. **Repository reference**: `refs/heads/main`, o il nome del tuo branch.
+4. **Compose path**: `docker-compose.yml`.
+5. In **Environment variables** aggiungi le variabili che ti servono (vedi `.env.example`):
+
+| Variabile | Obbligatoria | Valore |
+|---|---|---|
+| `GEMINI_API_KEY` | per tradurre | Chiave da Google AI Studio (aistudio.google.com) |
+| `DEEPL_API_KEY` | in alternativa a Gemini | Chiave "DeepL API Free" (termina con `:fx`) |
+| `WEB_PORT` | no | Porta del server per l'app, predefinita `8095` |
+| `UPDATE_EVERY_HOURS` | no | Ogni quante ore aggiornare, predefinito `12` |
+| `UPDATE_WINDOW_DAYS` | no | Giorni di notizie da mostrare, predefinito `90` |
+| `GEMINI_MODEL` | no | Modello Gemini, predefinito `gemini-3.8-flash` |
+
+6. **Deploy the stack**. Portainer scarica il repository e costruisce le due immagini. Serve un ambiente Docker standalone: in modalità Swarm Portainer non costruisce immagini.
+
+Per vedere se l'aggiornamento è andato a buon fine, apri i log del container `updater`. Ogni esecuzione termina con "Terminato (codice 0)".
+
+### 2. Pubblica il dominio con Nginx Proxy Manager
+
+In NPM: **Hosts → Proxy Hosts → Add Proxy Host**.
+
+- **Details**:
+  - **Domain Names**: il tuo dominio, es. `bionews.tuodominio.it`
+  - **Scheme**: `http`
+  - **Forward Hostname / IP**: l'IP del server dove gira lo stack
+  - **Forward Port**: `8095` (o il valore di `WEB_PORT`)
+  - Attiva **Block Common Exploits**
+- **SSL**:
+  - **Request a new SSL Certificate** (Let's Encrypt)
+  - Attiva **Force SSL** e **HTTP/2 Support**
+
+HTTPS è indispensabile: senza, su iPhone l'app non si installa nella schermata Home e le notifiche non funzionano.
+
+Se NPM gira nello stesso Docker, puoi collegare `web` alla rete di NPM e usare `web` come Forward Hostname. In quel caso puoi togliere `ports` dallo stack.
+
+### 3. Aggiornare l'app
+
+Dopo un push sul repository, in Portainer apri lo stack e premi **Pull and redeploy**: le immagini vengono ricostruite. In alternativa attiva **GitOps updates** per farlo in automatico.
+
+I dati nel volume non si perdono. Dopo un aggiornamento del codice, cambia `VERSION` in `sw.js`: così gli iPhone scaricano la nuova versione invece di quella in cache.
+
+### Controlli dopo il primo deploy
+
+- `https://<dominio>/` apre l'app.
+- `https://<dominio>/data/meta.json` risponde con la data dell'ultimo aggiornamento. Prima della fine del primo aggiornamento risponde 404, ed è normale.
+- In **Impostazioni** dell'app, alla voce "Traduzione automatica", compare il servizio attivo.
+- Su iPhone: Safari → Condividi → **Aggiungi alla schermata Home**. L'app si apre a schermo intero.
+
+## Sviluppo in locale
+
+I dati generati non sono in git: al primo avvio vanno creati.
+
+```bash
+python scripts/update_data.py --days 90
+```
+
+```bash
+python scripts/serve.py
+```
+
+Poi apri http://localhost:8080 e usa la vista mobile del browser. In locale (su `localhost`) il service worker non usa la cache, così le modifiche si vedono subito.
+
+Per tradurre anche in locale, imposta la chiave come variabile d'ambiente di Windows, poi apri un nuovo terminale:
+
+```powershell
+setx GEMINI_API_KEY "la-tua-chiave"
+```
+
+## Fonti dei dati
+
+| Fonte | Cosa fornisce |
+|---|---|
+| EMA, dataset JSON dei medicinali | Pareri CHMP positivi e negativi, autorizzazioni UE, indicazioni |
+| openFDA (Drugs@FDA ed etichette) | Approvazioni originali FDA di nuove molecole e biologici, indicazioni, meccanismo, avvertenze |
+| ClinicalTrials.gov API v2 | Studi dei farmaci monitorati, fase attuale, nuovi studi di Fase 3, cambi di stato |
+| PubMed (E-utilities) | Nuovi studi clinici pubblicati sui farmaci monitorati |
+
+- Generici, biosimilari e nuove formulazioni di principi attivi già approvati vengono esclusi.
+- I cambi di stato degli studi si rilevano confrontando due esecuzioni, quindi compaiono dalla seconda in poi.
+
+## Contenuti editoriali
+
+- **`data/curated.json`**: articoli in italiano e inglese, con spiegazione "Semplice" e "Tecnico", grafici e fonti. Ogni numero è stato verificato sull'abstract PubMed o sul dataset ufficiale il 5 dicembre 2026. Quando un articolo copre lo stesso evento di una notizia automatica (campo `keys`), la notizia automatica viene nascosta.
+- **`data/drugs.base.json`**: farmaci monitorati nella Pipeline. Per aggiungerne uno, inserisci una voce con `id`, `inn`, `query` e le altre informazioni.
+- **`data/glossary.json`**: termini del glossario. Nei testi si richiamano con `[[chiave]]` oppure `[[chiave|testo mostrato]]`.
+
+Dopo aver modificato questi file, sul server serve **Pull and redeploy**.
+
+## Traduzione in italiano (Gemini o DeepL)
+
+I testi ufficiali delle notizie automatiche sono in inglese: indicazioni, meccanismo d'azione, avvertenze e titoli di studi e pubblicazioni. L'updater li traduce con il servizio di cui trova la chiave. Se ci sono entrambe usa Gemini, a meno che `BIONEWS_TRANSLATOR=deepl`. Il consumo è di circa 14.000 caratteri ogni 90 giorni di notizie, quindi bastano i piani gratuiti.
+
+- **Traduzione fedele**: a Gemini si chiede di non riassumere né aggiungere nulla, mantenendo invariati nomi dei farmaci, sigle degli studi e identificativi.
+- **Controllo automatico**: ogni numero del testo originale (dosi, percentuali, date, riferimenti) deve comparire nella traduzione, e la lunghezza deve essere plausibile. Se il controllo fallisce, il testo resta in inglese e viene ritentato all'aggiornamento successivo.
+- **Una sola volta**: ogni testo si traduce una volta sola. La cache (`state/translations.json`) sta nel volume.
+- **Nell'app**: gli articoli tradotti mostrano un avviso e il pulsante **Mostra il testo originale**.
+- **Testi già in italiano**: titoli e spiegazioni "Semplice" di approvazioni e pareri sono scritti in italiano da modelli fissi, senza traduzione.
+- **Dati inviati**: sul piano gratuito di Gemini, Google può usare i testi inviati per migliorare i suoi prodotti. Qui si inviano solo testi pubblici di FDA, EMA, ClinicalTrials.gov e PubMed.
+
+## Funzionalità
+
+- **Feed**: ricerca, filtri per tipo, autorità e area terapeutica, sezione "Per te" basata sulla watchlist
+- **Articolo**: livelli Semplice/Tecnico, glossario toccabile, grafici dei risultati, percorso di sviluppo, fonti primarie
+- **Pipeline**: scheda per ogni farmaco con fase, stato FDA/EMA, tappe e studi registrati
+- **Watchlist**: farmaci e aziende seguiti, badge con le novità, notifiche
+- **Digest**: riepilogo di oggi, degli ultimi 7 o 30 giorni
+- **Impostazioni**: lingua italiano/inglese, tema chiaro/scuro/sistema, livello di spiegazione predefinito, fonti dei dati
+
+## Notifiche su iPhone
+
+Le notifiche web funzionano su iOS 16.4 e successivi, e solo con l'app aggiunta alla schermata Home.
+
+- **Già funzionanti**: avvisi all'apertura dell'app per le novità della watchlist, e numero sul badge dell'icona.
+- **Ancora da fare**: le notifiche ad app chiusa (Web Push). Serve un servizio in più nello stack, che salvi le iscrizioni e invii i messaggi con chiavi VAPID. Il lato app è pronto: basta impostare `vapidPublicKey` e `pushEndpoint` in `js/config.js`.
+
+## Altro
+
+- Le icone si rigenerano con `python scripts/make_icons.py`.
+- BioNews offre informazione scientifica, non consulenza medica.

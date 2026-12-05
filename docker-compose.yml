@@ -1,0 +1,38 @@
+# Stack BioNews per Portainer (Stacks → Add stack → Repository).
+# Le variabili ${...} si impostano nella sezione "Environment variables" dello stack in Portainer
+# (oppure in un file .env accanto a questo, per provare in locale).
+services:
+  updater:
+    build:
+      context: .
+      dockerfile: docker/updater/Dockerfile
+    image: bionews-updater:latest
+    restart: unless-stopped
+    environment:
+      # Traduzione in italiano: basta una delle due chiavi (se ci sono entrambe si usa Gemini).
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      DEEPL_API_KEY: ${DEEPL_API_KEY:-}
+      BIONEWS_TRANSLATOR: ${BIONEWS_TRANSLATOR:-}
+      UPDATE_EVERY_HOURS: ${UPDATE_EVERY_HOURS:-12}
+      UPDATE_WINDOW_DAYS: ${UPDATE_WINDOW_DAYS:-90}
+    volumes:
+      - bionews-data:/srv/live
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+    image: bionews-web:latest
+    restart: unless-stopped
+    # Avviato dopo l'updater, così è l'updater a creare il volume con i permessi giusti.
+    depends_on:
+      - updater
+    ports:
+      # Nginx Proxy Manager inoltra il dominio (con HTTPS) a questa porta del server.
+      - "${WEB_PORT:-8095}:80"
+    volumes:
+      - bionews-data:/srv/live:ro
+
+volumes:
+  bionews-data:

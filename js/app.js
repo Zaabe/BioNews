@@ -1,0 +1,208 @@
+// Avvio dell'app: router, tab bar, gestione degli eventi.
+import { html, icon, toString, debounce, pick } from './util.js';
+import { t } from './i18n.js';
+import { loadData, getDB } from './data.js';
+import { getState, setState, toggleIn, isWatchedDrug, isWatchedCompany } from './store.js';
+import { closeSheet, openTerm, toast } from './ui.js';
+import { renderFeed, setType, setQuery, openFilters, toggleFilter, resetFilters } from './views/feed.js';
+import { renderArticle, toggleOriginal } from './views/article.js';
+import { renderPipeline, renderDrug } from './views/pipeline.js';
+import { renderWatch } from './views/watch.js';
+import { renderDigest, setDigestPeriod } from './views/digest.js';
+import { renderSettings } from './views/settings.js';
+import { enableNotifications, disableNotifications, notifyNewWatchItems, unseenWatchItems, markSeen } from './notify.js';
+
+const view = document.getElementById('view');
+const tabbar = document.getElementById('tabbar');
+
+const TABS = [
+  { key: 'feed', icon: 'feed', label: 'tab.feed' },
+  { key: 'pipeline', icon: 'pipeline', label: 'tab.pipeline' },
+  { key: 'watch', icon: 'star', label: 'tab.watch' },
+  { key: 'digest', icon: 'digest', label: 'tab.digest' },
+  { key: 'settings', icon: 'settings', label: 'tab.settings' },
+];
+
+/* ---------- Router ---------- */
+
+function parseRoute() {
+  const [, name = 'feed', param] = (location.hash || '#/feed').split('/');
+  return { name, param: param ? decodeURIComponent(param) : null };
+}
+
+const scrollMemory = new Map();
+let goingBack = false;
+let depth = 0;
+
+function render({ keepScroll = false } = {}) {
+  const { name, param } = parseRoute();
+  const views = {
+    feed: renderFeed,
+    article: () => renderArticle(param),
+    pipeline: renderPipeline,
+    drug: () => renderDrug(param),
+    watch: renderWatch,
+    digest: renderDigest,
+    settings: renderSettings,
+  };
+  const fn = views[name] || renderFeed;
+  view.innerHTML = toString(fn());
+  renderTabbar(name);
+
+  if (name === 'watch') { markSeen(); renderTabbar(name); }
+
+  const titleText = view.querySelector('h1')?.textContent?.trim();
+  document.title = titleText && titleText !== 'BioNews' ? `${titleText} · BioNews` : 'BioNews';
+
+  if (!keepScroll) {
+    const y = goingBack ? (scrollMemory.get(location.hash) || 0) : 0;
+    window.scrollTo(0, y);
+  }
+  goingBack = false;
+}
+
+function renderTabbar(routeName) {
+  const active = { article: 'feed', drug: 'pipeline' }[routeName] || routeName;
+  const unseen = unseenWatchItems().length;
+  tabbar.innerHTML = toString(TABS.map((tab) => html`
+    <a href="#/${tab.key}" ${tab.key === active ? html`aria-current="page"` : ''}>
+      ${icon(tab.icon, { size: 24, fill: tab.key === 'watch' && tab.key === active })}
+      ${tab.key === 'watch' && unseen ? html`<span class="badge" aria-label="${unseen}">${unseen}</span>` : ''}
+      ${t(tab.label)}
+    </a>`));
+}
+
+let lastHash = location.hash;
+window.addEventListener('hashchange', () => {
+  scrollMemory.set(lastHash, window.scrollY);
+  lastHash = location.hash;
+  closeSheet();
+  render();
+  view.focus({ preventScroll: true });
+});
+
+/* ---------- Tema e lingua ---------- */
+
+function applyPrefs() {
+  const s = getState();
+  const root = document.documentElement;
+  if (s.theme === 'light' || s.theme === 'dark') root.dataset.theme = s.theme;
+  else delete root.dataset.theme;
+  root.lang = s.lang;
+}
+
+/* ---------- Eventi ---------- */
+
+const actions = {
+  'feed-type': (el) => { setType(el.dataset.type); render({ keepScroll: true }); },
+  'open-filters': () => openFilters(),
+  'toggle-filter': (el) => { toggleFilter(el.dataset.group, el.dataset.key); rerenderBehindSheet(); },
+  'reset-filters': () => { resetFilters(); rerenderBehindSheet(); },
+  'close-sheet': () => closeSheet(),
+  term: (el) => openTerm(el.dataset.term),
+  level: (el) => { setState({ level: el.dataset.level }); render({ keepScroll: true }); },
+  back: () => {
+    goingBack = true;
+    if (depth > 0) history.back();
+    else location.hash = parseRoute().name === 'drug' ? '#/pipeline' : '#/feed';
+  },
+  share: async (el) => {
+    const item = getDB().byId.get(el.dataset.id);
+    const url = location.href;
+    const title = pick(item?.title, getState().lang);
+    if (navigator.share) {
+      try { await navigator.share({ title, url }); } catch { /* annullato */ }
+    } else {
+      try { await navigator.clipboard.writeText(url); toast(t('toast.copied')); } catch { /* non disponibile */ }
+    }
+  },
+  'follow-drug': (el) => {
+    const id = el.dataset.drug;
+    const was = isWatchedDrug(id);
+    toggleIn('watch', 'drugs', id);
+    toast(was ? t('toast.unfollowed') : t('toast.followed'));
+    render({ keepScroll: true });
+  },
+  'follow-company': (el) => {
+    const c = el.dataset.company;
+    const was = isWatchedCompany(c);
+    toggleIn('watch', 'companies', c);
+    toast(was ? t('toast.unfollowed') : t('toast.followed'));
+    render({ keepScroll: true });
+  },
+  'enable-notifications': async () => {
+    const res = await enableNotifications();
+    render({ keepScroll: true });
+    if (res === 'on') notifyNewWatchItems();
+  },
+  'digest-period': (el) => { setDigestPeriod(el.dataset.period); render({ keepScroll: true }); },
+  'toggle-original': (el) => { toggleOriginal(el.dataset.id); render({ keepScroll: true }); },
+};
+
+function rerenderBehindSheet() {
+  if (parseRoute().name === 'feed') render({ keepScroll: true });
+}
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const fn = actions[el.dataset.action];
+  if (fn) { e.preventDefault(); fn(el); }
+});
+
+// Navigazione interna: conta la profondità per sapere se "Indietro" può usare la cronologia.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#/"]');
+  if (a && !a.closest('#tabbar')) depth += 1;
+  if (a && a.closest('#tabbar')) depth = 0;
+});
+window.addEventListener('popstate', () => { if (depth > 0) depth -= 1; });
+
+// Tocco sullo sfondo del bottom sheet → chiude.
+document.getElementById('sheet').addEventListener('click', (e) => {
+  if (e.target.id === 'sheet') closeSheet();
+});
+
+const onSearch = debounce((v) => setQuery(v), 150);
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'feed-q') onSearch(e.target.value);
+});
+
+document.addEventListener('change', async (e) => {
+  const el = e.target.closest('[data-change]');
+  if (!el) return;
+  const v = el.value;
+  switch (el.dataset.change) {
+    case 'lang': setState({ lang: v }); break;
+    case 'theme': setState({ theme: v }); break;
+    case 'level': setState({ level: v }); break;
+    case 'digest-freq': setState((s) => ({ digest: { ...s.digest, period: v } })); break;
+    case 'digest-hour': setState((s) => ({ digest: { ...s.digest, hour: Number(v) } })); break;
+    case 'notifications':
+      if (el.checked) await enableNotifications();
+      else disableNotifications();
+      break;
+    default: return;
+  }
+  applyPrefs();
+  render({ keepScroll: true });
+});
+
+/* ---------- Avvio ---------- */
+
+async function start() {
+  applyPrefs();
+  await loadData();
+  if (!getState().lastSeen) markSeen(); // primo avvio: nessuna notifica arretrata
+  render();
+  notifyNewWatchItems();
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Service worker non registrato', err));
+    navigator.serviceWorker.addEventListener('message', (e) => {
+      if (e.data?.type === 'navigate' && e.data.url) location.hash = e.data.url.replace(/^.*#/, '#');
+    });
+  }
+}
+
+start();
